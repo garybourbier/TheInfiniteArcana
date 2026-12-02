@@ -2,16 +2,16 @@
 config_version=5
 
 [application]
-config/name="The Infinite Arcana"
-config/description="First-person tarot roguelike prototype"
-run/main_scene="res://scenes/table/table.tscn"
+config/name="The Infinite Arcana — Duel prototype"
+config/description="Prototype 2D jouable de duel de tarot contre une IA"
+run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 
 [display]
-window/size/viewport_width=1280
-window/size/viewport_height=720
+window/size/viewport_width=1440
+window/size/viewport_height=900
 window/size/window_width_override=1280
-window/size/window_height_override=720
+window/size/window_height_override=800
 window/stretch/mode="canvas_items"
 
 [rendering]
@@ -20,4 +20,3 @@ renderer/rendering_method.mobile="gl_compatibility"
 textures/default_filters/use_nearest_mipmap_filter=false
 textures/canvas_textures/default_texture_filter=0
 environment/defaults/default_clear_color=Color(0.025, 0.02, 0.035, 1)
-

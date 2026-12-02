@@ -1,0 +1,125 @@
+class_name TarotGame
+extends RefCounted
+
+const Deck = preload("res://scripts/core/tarot_deck.gd")
+const Rules = preload("res://scripts/core/tarot_rules.gd")
+
+const MODES := {"A1": 18, "A2": 39, "B": 18}
+
+var mode := "A1"
+var player_hand: Array[Dictionary] = []
+var ai_hand: Array[Dictionary] = []
+var draw_pile: Array[Dictionary] = []
+var active_deck: Array[Dictionary] = []
+var current_trick: Array[Dictionary] = []
+var captured := {"player": [], "ai": []}
+var points := {"player": 0, "ai": 0}
+var leader := "player"
+var trick_number := 0
+var last_result := ""
+var finished := false
+
+func start_game(selected_mode: String) -> void:
+	mode = selected_mode if MODES.has(selected_mode) else "A1"
+	var shuffled := Deck.create_deck()
+	shuffled.shuffle()
+	active_deck = []
+	draw_pile = []
+	if mode == "A1":
+		active_deck = shuffled.slice(0, 36)
+		player_hand.assign(active_deck.slice(0, 18))
+		ai_hand.assign(active_deck.slice(18, 36))
+	elif mode == "A2":
+		active_deck = shuffled.duplicate()
+		player_hand.assign(active_deck.slice(0, 39))
+		ai_hand.assign(active_deck.slice(39, 78))
+	else:
+		active_deck = shuffled.duplicate()
+		player_hand.assign(active_deck.slice(0, 18))
+		ai_hand.assign(active_deck.slice(18, 36))
+		draw_pile.assign(active_deck.slice(36, 78))
+	current_trick.clear()
+	captured = {"player": [], "ai": []}
+	points = {"player": 0, "ai": 0}
+	leader = "player"
+	trick_number = 0
+	last_result = "Tu entames. Fournis la couleur demandée si tu peux."
+	finished = false
+
+func can_player_play() -> bool:
+	if finished:
+		return false
+	if current_trick.is_empty():
+		return leader == "player"
+	return current_trick.size() == 1 and current_trick[0]["player"] == "ai"
+
+func legal_player_indices() -> Array[int]:
+	if not can_player_play():
+		return []
+	return Rules.legal_indices(player_hand, current_trick)
+
+func play_card(who: String, hand_index: int) -> bool:
+	if finished or (who != "player" and who != "ai"):
+		return false
+	var hand: Array[Dictionary] = player_hand if who == "player" else ai_hand
+	if hand_index < 0 or hand_index >= hand.size():
+		return false
+	var legal := Rules.legal_indices(hand, current_trick)
+	if not legal.has(hand_index):
+		return false
+	var card: Dictionary = hand[hand_index]
+	hand.remove_at(hand_index)
+	if who == "player":
+		player_hand = hand
+	else:
+		ai_hand = hand
+	current_trick.append({"player": who, "card": card})
+	return true
+
+func play_ai_card() -> bool:
+	var legal := Rules.legal_indices(ai_hand, current_trick)
+	var choice := Rules.ai_choose_index(ai_hand, legal, current_trick)
+	return play_card("ai", choice)
+
+func resolve_trick() -> Dictionary:
+	if current_trick.size() != 2:
+		return {}
+	var winner_slot := Rules.winner_index(current_trick[0]["card"], current_trick[1]["card"])
+	var winner: String = current_trick[winner_slot]["player"]
+	var trick_points := 0
+	var trick_labels: Array[String] = []
+	for play in current_trick:
+		var card: Dictionary = play["card"]
+		trick_labels.append("%s : %s" % [_player_label(play["player"]), card["label"]])
+		var point_owner: String = play["player"] if card["suit"] == "excuse" else winner
+		points[point_owner] += int(card["points"])
+		captured[point_owner].append(card)
+		trick_points += int(card["points"])
+	last_result = "%s remporte le pli (%s pts) — %s" % [_player_label(winner), Deck.points_text(trick_points), " | ".join(trick_labels)]
+	leader = winner
+	trick_number += 1
+	current_trick.clear()
+	if mode == "B" and not draw_pile.is_empty():
+		player_hand.append(draw_pile.pop_front())
+		ai_hand.append(draw_pile.pop_front())
+	if player_hand.is_empty() and ai_hand.is_empty() and draw_pile.is_empty():
+		finished = true
+		if points["player"] > points["ai"]:
+			last_result += "\nDONNE TERMINÉE — tu gagnes."
+		elif points["player"] < points["ai"]:
+			last_result += "\nDONNE TERMINÉE — l'IA gagne."
+		else:
+			last_result += "\nDONNE TERMINÉE — égalité."
+	return {"winner": winner, "points": trick_points, "cards": trick_labels}
+
+func total_points() -> int:
+	var total := 0
+	for card in active_deck:
+		total += int(card["points"])
+	return total
+
+func tricks_total() -> int:
+	return int(active_deck.size() / 2)
+
+func _player_label(who: String) -> String:
+	return "Toi" if who == "player" else "L'IA"
