@@ -16,4 +16,5 @@ Thumbs.db
 *.jks
 /build/
 /dist/
+/modal/.env
 
