@@ -31,6 +31,10 @@ Les règles du duel sont des hypothèses de prototype, décrites dans
 pas une reproduction du règlement officiel. Le jeu utilise tout de même la
 structure et les valeurs de cartes françaises.
 
+Chaque donne affiche sa graine. « Nouvelle donne » en tire une autre ;
+« Rejouer cette graine » reproduit la donne dans le même mode. Tu peux aussi
+saisir une graine entière et comparer la même distribution entre A1, A2 et B.
+
 ## Jouabilité actuelle
 
 - paquet logique complet, couleurs, atouts, bouts et valeur de score ;

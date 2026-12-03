@@ -10,12 +10,16 @@ var score_label: Label
 var hand_row: HBoxContainer
 var draw_label: Label
 var mode_label: Label
+var seed_input: LineEdit
 var play_buttons: Array[Button] = []
 var busy := false
+var seed_rng := RandomNumberGenerator.new()
+var current_seed := 0
 
 func _ready() -> void:
+	seed_rng.randomize()
 	_build_interface()
-	_start_mode("A1")
+	_start_mode("A1", true)
 
 func _build_interface() -> void:
 	var background := ColorRect.new()
@@ -51,6 +55,26 @@ func _build_interface() -> void:
 		button.custom_minimum_size = Vector2(118, 42)
 		button.pressed.connect(_start_mode.bind(mode))
 		mode_row.add_child(button)
+
+	var seed_row := HBoxContainer.new()
+	seed_row.add_theme_constant_override("separation", 10)
+	page.add_child(seed_row)
+	var seed_caption := Label.new()
+	seed_caption.text = "Graine de donne"
+	seed_row.add_child(seed_caption)
+	seed_input = LineEdit.new()
+	seed_input.custom_minimum_size.x = 220
+	seed_input.placeholder_text = "nombre entier"
+	seed_input.tooltip_text = "Une même graine et un même mode recréent la même donne."
+	seed_row.add_child(seed_input)
+	var new_deal_button := Button.new()
+	new_deal_button.text = "Nouvelle donne"
+	new_deal_button.pressed.connect(_on_new_deal_pressed)
+	seed_row.add_child(new_deal_button)
+	var replay_button := Button.new()
+	replay_button.text = "Rejouer cette graine"
+	replay_button.pressed.connect(_on_replay_pressed)
+	seed_row.add_child(replay_button)
 
 	score_label = Label.new()
 	score_label.add_theme_font_size_override("font_size", 21)
@@ -106,11 +130,24 @@ func _build_interface() -> void:
 	footer.add_theme_color_override("font_color", Color("9f92aa"))
 	page.add_child(footer)
 
-func _start_mode(selected_mode: String) -> void:
-	game.start_game(selected_mode)
-	mode_label.text = _mode_description()
+func _start_mode(selected_mode: String, randomize_seed: bool = false) -> void:
+	if randomize_seed or not seed_input.text.strip_edges().is_valid_int():
+		current_seed = seed_rng.randi_range(1, 2147483647)
+	else:
+		current_seed = int(seed_input.text.strip_edges())
+		if current_seed == 0:
+			current_seed = seed_rng.randi_range(1, 2147483647)
+	seed_input.text = str(current_seed)
+	game.start_game_with_seed(selected_mode, current_seed)
+	mode_label.text = "%s  ·  Graine : %d" % [_mode_description(), current_seed]
 	busy = false
 	_refresh()
+
+func _on_new_deal_pressed() -> void:
+	_start_mode(game.mode, true)
+
+func _on_replay_pressed() -> void:
+	_start_mode(game.mode)
 
 func _mode_description() -> String:
 	match game.mode:
