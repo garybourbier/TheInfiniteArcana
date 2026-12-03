@@ -119,10 +119,17 @@ func _build_interface() -> void:
 	status_label.add_theme_color_override("font_color", Color("d0c3d8"))
 	table_content.add_child(status_label)
 
+	var hand_header := HBoxContainer.new()
+	page.add_child(hand_header)
 	var hand_title := Label.new()
 	hand_title.text = "TA MAIN — clique une carte légale"
+	hand_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hand_title.add_theme_color_override("font_color", Color("e8c982"))
-	page.add_child(hand_title)
+	hand_header.add_child(hand_title)
+	var sort_button := Button.new()
+	sort_button.text = "Trier la main"
+	sort_button.pressed.connect(_on_sort_hand_pressed)
+	hand_header.add_child(sort_button)
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size.y = 178
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
@@ -167,6 +174,12 @@ func _on_new_deal_pressed() -> void:
 
 func _on_replay_pressed() -> void:
 	_start_mode(game.mode)
+
+func _on_sort_hand_pressed() -> void:
+	if busy:
+		return
+	game.sort_player_hand()
+	_refresh()
 
 func _mode_description() -> String:
 	match game.mode:
