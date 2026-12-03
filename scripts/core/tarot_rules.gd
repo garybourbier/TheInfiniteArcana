@@ -6,39 +6,42 @@ extends RefCounted
 
 static func legal_indices(hand: Array, current_trick: Array) -> Array[int]:
 	var legal: Array[int] = []
+	
 	if current_trick.is_empty():
-		for i in hand.size():
+		for i in range(hand.size()):
 			legal.append(i)
 		return legal
 
-	var lead: Dictionary = current_trick[0]["card"]
-	if lead["suit"] == "excuse":
+	var lead_card: Dictionary = current_trick[0]["card"]
+	if lead_card["suit"] == "excuse":
 		# L'Excuse dispense de fournir la couleur ou de couper.
-		for i in hand.size():
+		for i in range(hand.size()):
 			legal.append(i)
 		return legal
 
-	var led_suit: String = lead["suit"]
+	var led_suit: String = lead_card["suit"]
 	var following_suit: Array[int] = []
-	for i in hand.size():
+	for i in range(hand.size()):
 		if hand[i]["suit"] == led_suit:
 			following_suit.append(i)
+	
 	if not following_suit.is_empty():
 		if led_suit == "trump":
 			var overtrumps: Array[int] = []
 			for i in following_suit:
-				if int(hand[i]["rank"]) > int(lead["rank"]):
+				if int(hand[i]["rank"]) > int(lead_card["rank"]):
 					overtrumps.append(i)
 			if not overtrumps.is_empty():
 				return overtrumps
 		return following_suit
 
 	var trumps: Array[int] = []
-	for i in hand.size():
+	for i in range(hand.size()):
 		if hand[i]["suit"] == "trump":
 			trumps.append(i)
+	
 	if trumps.is_empty():
-		for i in hand.size():
+		for i in range(hand.size()):
 			legal.append(i)
 		return legal
 
@@ -47,10 +50,12 @@ static func legal_indices(hand: Array, current_trick: Array) -> Array[int]:
 		var played: Dictionary = play["card"]
 		if played["suit"] == "trump":
 			highest_trump = maxi(highest_trump, int(played["rank"]))
+	
 	var overtrumps: Array[int] = []
 	for i in trumps:
 		if int(hand[i]["rank"]) > highest_trump:
 			overtrumps.append(i)
+	
 	if not overtrumps.is_empty():
 		return overtrumps
 	return trumps
