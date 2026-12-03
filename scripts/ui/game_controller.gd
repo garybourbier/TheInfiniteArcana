@@ -157,7 +157,7 @@ func _build_interface() -> void:
 	scroll.add_child(hand_row)
 
 	var footer := Label.new()
-	footer.text = "Règles de prototype : suivre la couleur, couper si l'on est chicane, surcouper à l'atout si possible. L'Excuse ne gagne pas le pli."
+	footer.text = "Règles de prototype : suivre la couleur, couper si l'on n'a pas la couleur, surcouper à l'atout si possible. L'Excuse ne gagne pas le pli."
 	footer.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	footer.add_theme_color_override("font_color", Color("9f92aa"))
 	page.add_child(footer)

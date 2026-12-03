@@ -20,7 +20,7 @@ Couvrir les fonctions core non testées : legal_indices, winner_index, create_de
 
 ### TarotRules.legal_indices
 - Entame : toutes cartes légales
-- Fourniture obligatoire :只有同花色
+- Fourniture obligatoire : uniquement les cartes de la même couleur
 - Coupe à l'atout si pas la couleur
 - Surcoupe obligatoire si atout supérieur détenu
 - Excuse : toujours légale, dispense fourniture/coupe
@@ -33,9 +33,9 @@ Couvrir les fonctions core non testées : legal_indices, winner_index, create_de
 - Excuse ne gagne jamais (sauf double Excuse → premier)
 
 ### TarotGame
-- Distribution A1/A2/B : bonnes tailles mains, talon
-- Graine reproductible : même seed = même distribution
-- Play full game sans crash
+- Distribution A1/A2/B : bonnes tailles de main et de talon
+- Graine reproductible : même graine = même distribution
+- Partie complète jouée sans plantage
 
 ## Validation
 ```bash

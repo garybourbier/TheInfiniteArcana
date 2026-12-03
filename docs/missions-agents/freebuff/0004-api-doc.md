@@ -7,7 +7,7 @@ TYPE: documentation
 ## Objectif
 Documentation API complète des classes publiques GDScript.
 
-## Fichier cible: `docs/API.md`
+## Fichier cible : `docs/API.md`
 
 ## Contenu requis
 

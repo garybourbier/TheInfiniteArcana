@@ -54,7 +54,7 @@ jobs:
           retention-days: 7
 ```
 
-## Fichier: `.github/workflows/build.yml`
+## Fichier : `.github/workflows/build.yml`
 
 ## Validation
 - Push sur main → workflow se lance

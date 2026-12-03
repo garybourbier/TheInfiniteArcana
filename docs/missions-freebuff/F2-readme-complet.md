@@ -14,7 +14,7 @@ README.md professionnel, complet, avec badges, installation, commandes, captures
 [![License](https://img.shields.io/badge/License-Proprietary-red)](LICENSE.md)
 [![Status](https://img.shields.io/badge/Status-Prototype-yellow)](ROADMAP.md)
 
-Prototype 2D de duel de tarot français (78 cartes) contre IA. Godot 4.6.
+Prototype 2D de duel de tarot français (78 cartes) contre une IA. Godot 4.6.
 
 ## 🎮 Jouer
 ```bash
@@ -39,7 +39,7 @@ godot --path infinite-arcana
 
 ## 📦 Installation
 1. Installer Godot 4.6
-2. Cloner repo
+2. Cloner le dépôt
 3. Ouvrir `project.godot`
 4. Lancer scène `scenes/main.tscn`
 

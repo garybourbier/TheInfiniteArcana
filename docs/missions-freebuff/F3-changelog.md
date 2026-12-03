@@ -3,7 +3,7 @@ DUREE: 0.2
 TYPE: documentation
 
 ## Objectif
-CHANGELOG.md format Keep a Changelog, retraçant missions 01-17.
+CHANGELOG.md au format Keep a Changelog, retraçant les missions 01 à 17.
 
 ## Format
 ```markdown

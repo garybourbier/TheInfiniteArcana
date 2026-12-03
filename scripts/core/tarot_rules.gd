@@ -274,7 +274,7 @@ static func ai_choose_index_mode_b(hand: Array[Dictionary], legal_indices: Array
 
 	# Phase 3 — Fin de donne (talon < 10 cartes)
 	else:
-		# Phase 3 — Fin de donne : On connaît presque tout.
+		# Phase 3 — Fin de donne : on connaît presque tout.
 		var candidates: Array[int] = []
 		for i in legal_indices:
 			if hand[i]["suit"] != "trump" and hand[i]["suit"] != "excuse":

@@ -1,4 +1,4 @@
-# Mission F1 — Nettoyage repo pour distribution
+# Mission F1 — Nettoyage du dépôt pour distribution
 DUREE: 0.3
 TYPE: cleanup
 
@@ -13,7 +13,7 @@ Nettoyer le dépôt pour qu'il soit distribuable (ZIP propre, pas de fichiers de
 - `.godot-config/` (config locale)
 - `.ai-orchestrator/` (orchestrateur local)
 - `.tools/godot` (binaire Godot 4.6.3 ~100 MB)
-- `build/` (builds locaux)
+- `build/` (compilations locales)
 - `dist/` (exports locaux)
 - `*.log`, `*.tmp`, `*.cache`
 

@@ -33,7 +33,7 @@ Remplacer les cartes texte-only par des visuels de base (SVG/programmatique) pou
 - Coin haut-gauche : rang (A, 2-10, V, C, D, R) + symbole petit
 - Centre : grand symbole couleur (♥♦♠♣) ou illustration simple
 - Coin bas-droite : rang inversé (lisible retournée)
-- **Bouts** (As, 21, Excuse) : petit badge ★ doré en coin
+- **Bouts** (Petit, 21, Excuse) : petit badge ★ doré en coin
 
 ### Implémentation technique (Godot)
 ```gdscript

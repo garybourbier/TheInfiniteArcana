@@ -59,4 +59,4 @@ var points_by_suit: Dictionary = {"spades": 0, "hearts": 0, "diamonds": 0, "club
 ```bash
 scripts/ia-modal.sh benchmark 200 20261203
 ```
-**Critères** : IA difficile Mode B > 60% winrate vs IA normale sur 200 parties.
+**Critères** : IA difficile Mode B > 60 % de victoires contre l'IA normale sur 200 parties.

@@ -7,7 +7,7 @@ TYPE: scripts
 ## Objectif
 `scripts/benchmark_local.sh` : lance Godot headless, génère CSV reproductible sans Modal.
 
-## Script: `scripts/benchmark_local.sh`
+## Script : `scripts/benchmark_local.sh`
 
 ```bash
 #!/usr/bin/env bash
@@ -63,7 +63,7 @@ fi
 ```
 
 ## Intégration `run_benchmark.gd`
-Accepter args: `count seed mode diff1 diff2`
+Accepter les arguments : `count seed mode diff1 diff2`
 
 ## Validation
 ```bash

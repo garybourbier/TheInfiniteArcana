@@ -1,6 +1,6 @@
 # Export — The Infinite Arcana
 
-Presets définis dans `export_presets.cfg` (Godot 4.6.3). Binaires générés dans `build/`, ignoré par Git.
+Presets définis dans `export_presets.cfg` (Godot 4.6.3). Binaires générés dans `build/`, ignorés par Git.
 
 ## Presets
 
@@ -39,7 +39,7 @@ cd build/windows && zip -r ../infinite-arcana-windows.zip .   && cd ../..
 `Cross-Origin-Opener-Policy` / `Cross-Origin-Embedder-Policy` n'est requis pour que
 `index.wasm` s'initialise. Aucun `SharedArrayBuffer` n'est utilisé.
 
-Sur itch.io : uploader `index.html`, `index.js`, `index.pck` et `index.wasm` dans un même
+Sur itch.io : téléverser `index.html`, `index.js`, `index.pck` et `index.wasm` dans un même
 projet, puce « This file will be played in the browser » cochée.
 
 Pour un hébergement autonome, servir ces en-têtes (compatibilité CORS + isolation si

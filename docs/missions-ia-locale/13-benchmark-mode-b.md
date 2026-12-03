@@ -1,7 +1,7 @@
 # Mission 13 — Benchmark Mode B (seeds fixes)
 
 ## Objectif
-Produire un benchmark fixe pour le Mode B avec des graine spécifiques.
+Produire un benchmark fixe pour le Mode B avec des graines spécifiques.
 
 ## Décisions
 - Utiliser la graine `20261202` pour les tests.

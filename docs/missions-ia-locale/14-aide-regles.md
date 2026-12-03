@@ -7,7 +7,7 @@ Overlay d'aide accessible pendant la partie (touche H / F1 / bouton "?").
 
 ## Contenu de l'aide
 1. **Règles du pli** : fourniture, coupe, surcoupe, résolution
-2. **Valeur des cartes** : tableau points (As=4.5, Roi=4.5, ..., As=0.5)
+2. **Valeur des cartes** : tableau des points (Roi = 4,5 ; Dame = 3,5 ; Cavalier = 2,5 ; Valet = 1,5 ; As à 10 = 0,5)
 3. **L'Excuse** : 4.5 pts, dispense fourniture/coupe, ne gagne jamais pli
 4. **Bouts** : Petit (1), 21, Excuse = 4.5 pts chacun
 5. **Mode B** : 18 cartes + pioche 1/pli (gagnant d'abord), 39 plis

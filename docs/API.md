@@ -1,8 +1,9 @@
 # API GDScript — Infinite Arcana
 
 Documentation des classes publiques du moteur de tarot à deux joueurs.
-Les valeurs de points sont stockées en **demi-points** (l'As vaut `10`,
-le Roi vaut `9`) ; `TarotDeck.points_text()` convertit en points affichables.
+Les valeurs de points sont stockées en **demi-points** (les cartes de l'As à 10
+valent `1`, le Roi vaut `9`) ; `TarotDeck.points_text()` convertit en points
+affichables.
 
 Tous les chemins ci-dessous sont relatifs à `res://`.
 

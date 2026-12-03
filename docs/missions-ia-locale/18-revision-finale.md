@@ -25,6 +25,6 @@ Vérifier que toutes les fonctionnalités sont correctement implémentées et qu
 
 - Ordre de pioche après chaque pli : le **gagnant du pli pioche en premier**.
 
-- Premier entameur (alternance) : Donne 1 : Joueur entame → Donne 2 : IA entame → Donne 3 : Joueur, etc.
+- Premier entameur (alternance) : donne 1, le joueur entame → donne 2, l'IA entame → donne 3, le joueur, etc.
 
-- Rythme de pioche : Une pioche par joueur **après chaque pli** (pas après chaque carte).
+- Rythme de pioche : une pioche par joueur **après chaque pli** (pas après chaque carte).

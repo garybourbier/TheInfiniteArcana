@@ -8,21 +8,21 @@ TYPE: config
 ## Presets requis
 
 ### Linux (x86_64)
-- Binary: `infinite-arcana.linux.x86_64`
-- Export filter: PCK + ZIP
+- Binaire : `infinite-arcana.linux.x86_64`
+- Filtre d'export : PCK + ZIP
 
 ### Windows (x86_64)
-- Binary: `infinite-arcana.windows.exe`
-- Export filter: PCK + ZIP
+- Binaire : `infinite-arcana.windows.exe`
+- Filtre d'export : PCK + ZIP
 
 ### macOS (universal)
-- Bundle: `infinite-arcana.macos.zip`
-- Export filter: DMG ou ZIP
+- Paquet : `infinite-arcana.macos.zip`
+- Filtre d'export : DMG ou ZIP
 
 ### Web
 - `index.html`, `index.js`, `index.pck`, `index.wasm`
-- Export filter: WebAssembly
-- Headers CORS pour itch.io
+- Filtre d'export : WebAssembly
+- En-têtes CORS pour itch.io
 
 ## Icônes & métadonnées
 - `icon.png` 256×256 (générique tarot)
@@ -32,7 +32,7 @@ TYPE: config
 - `company_name`: "Gary Bourbier"
 - `version`: "0.8.0-prototype"
 
-## Fichier: `export_presets.cfg`
+## Fichier : `export_presets.cfg`
 Format Godot 4.6, tous presets activés.
 
 ## Validation

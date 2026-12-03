@@ -33,8 +33,8 @@ assets/
 ```
 
 ## Placeholders acceptables
-- Sons : générés (bfxr, sfxr) ou silence 0.1s
-- Fonts : système (DejaVuSans) copiées localement
+- Sons : générés (bfxr, sfxr) ou silence de 0,1 s
+- Polices : copies locales de polices système (DejaVu Sans)
 - Shaders : basiques (pas d'effets complexes)
 
 ## Validation

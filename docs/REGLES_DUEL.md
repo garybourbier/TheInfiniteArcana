@@ -38,7 +38,7 @@ premier test.
 
 1. Le talon contient 42 cartes (78 - 18 * 2).
 2. Après chaque pli, le **gagnant du pli pioche en premier**.
-3. Alternance du joueur entamant : Donne 1 : Joueur entame → Donne 2 : IA entame → Donne 3 : Joueur, etc.
+3. Alternance du joueur entamant : donne 1, le joueur entame → donne 2, l'IA entame → donne 3, le joueur, etc.
 4. Pioche : 2 cartes par pli jusqu'à épuisement du talon.
 5. L'Excuse est jouable à tout moment (entame, réponse, défausse).
    Elle dispense de fournir la couleur demandée et de couper à l'atout.
@@ -54,9 +54,9 @@ premier test.
 
 - Ordre de pioche après chaque pli : le **gagnant du pli pioche en premier**.
 
-- Premier entameur (alternance) : Donne 1 : Joueur entame → Donne 2 : IA entame → Donne 3 : Joueur, etc.
+- Premier entameur (alternance) : donne 1, le joueur entame → donne 2, l'IA entame → donne 3, le joueur, etc.
 
-- Rythme de pioche : Une pioche par joueur **après chaque pli** (pas après chaque carte).
+- Rythme de pioche : une pioche par joueur **après chaque pli** (pas après chaque carte).
 
 ## Résumé des décisions
 
@@ -67,9 +67,9 @@ premier test.
 
 - Ordre de pioche après chaque pli : le **gagnant du pli pioche en premier**.
 
-- Premier entameur (alternance) : Donne 1 : Joueur entame → Donne 2 : IA entame → Donne 3 : Joueur, etc.
+- Premier entameur (alternance) : donne 1, le joueur entame → donne 2, l'IA entame → donne 3, le joueur, etc.
 
-- Rythme de pioche : Une pioche par joueur **après chaque pli** (pas après chaque carte).
+- Rythme de pioche : une pioche par joueur **après chaque pli** (pas après chaque carte).
 
 ## Formats testés
 
