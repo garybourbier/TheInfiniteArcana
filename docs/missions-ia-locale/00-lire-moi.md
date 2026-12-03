@@ -30,8 +30,8 @@ sur le L40S : `qwen3-coder:30b` (Q4, environ 19 GB). Vérifie qu'il est présent
 avec `scripts/ia-modal.sh modal-list` avant une mission ; le télécharger une
 fois avec `scripts/ia-modal.sh modal-pull` si nécessaire.
 
-Les missions représentent environ **5,2 heures GPU d'estimation** si elles
-utilisent toute leur durée : à environ 1,95 $/h, environ 10,15 $ de GPU brut,
+Les missions (01-17) représentent environ **9,5 heures GPU d'estimation** si elles
+utilisent toute leur durée : à environ 1,95 $/h, environ 18,50 $ de GPU brut,
 plus CPU/mémoire. Ce ne sont pas des plafonds techniques. Modal applique le
 crédit mensuel au workspace, partagé avec tes autres projets. Règle un budget
 dur mensuel de 30 $ dans Modal ; le déploiement du script règle 3 minutes
@@ -48,6 +48,15 @@ mission.
 | 06 — Simulateur d'équilibrage | 0,9 h | `scripts/ia-modal.sh proof benchmark` |
 | 07 — Aide aux règles | 0,4 h | `scripts/ia-modal.sh proof help` |
 | 08 — Revue gameplay finale | 0,6 h | `scripts/ia-modal.sh test` |
+| 09 — Règles Mode B figées | 0,6 h | `scripts/ia-modal.sh proof seed` |
+| 10 — IA Mode B difficile | 1,0 h | `scripts/ia-modal.sh proof difficulty` |
+| 11 — UX Pioche visible | 0,8 h | `scripts/ia-modal.sh test` |
+| 12 — Journal + Replay | 0,7 h | `scripts/ia-modal.sh proof log` |
+| 13 — Benchmark Mode B | 0,9 h | `scripts/ia-modal.sh proof benchmark` |
+| 14 — Aide règles in-game | 0,4 h | `scripts/ia-modal.sh proof help` |
+| 15 — Récapitulatif amélioré | 0,6 h | `scripts/ia-modal.sh proof summary` |
+| 16 — Tests finaux + validation | 0,6 h | `scripts/ia-modal.sh test` |
+| 17 — Cartes visuelles de base | 0,8 h | `scripts/ia-modal.sh test` |
 
 Les règles de duel restent celles de `docs/REGLES_DUEL.md`. Si une mission
 semble nécessiter une nouvelle règle, l'agent doit proposer l'option et garder
