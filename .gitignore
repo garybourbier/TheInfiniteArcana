@@ -11,6 +11,8 @@ export_presets.cfg
 .vscode/
 .DS_Store
 Thumbs.db
+*.swp
+*.swo
 
 # Local secrets and exports
 .env
@@ -22,3 +24,7 @@ Thumbs.db
 /.tools/
 /modal/.env
 
+# Temporary files
+*.log
+*.tmp
+*.cache
