@@ -37,8 +37,8 @@ premier test.
 ## Règles du Mode B
 
 1. Le talon contient 42 cartes (78 - 18 * 2).
-2. Après chaque pli, le gagnant du pli pioche en premier.
-3. Alternance du joueur entamant : Joueur → IA → Joueur → IA...
+2. Après chaque pli, le **gagnant du pli pioche en premier**.
+3. Alternance du joueur entamant : Donne 1 : Joueur entame → Donne 2 : IA entame → Donne 3 : Joueur, etc.
 4. Pioche : 2 cartes par pli jusqu'à épuisement du talon.
 5. L'Excuse est jouable à tout moment (entame, réponse, défausse).
    Elle dispense de fournir la couleur demandée et de couper à l'atout.
