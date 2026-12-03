@@ -89,9 +89,11 @@ case "${1:-help}" in
       exit 2
     fi
     if [[ "$target" == "next" ]]; then
-      ORCH_MISSION_MOTEUR=gpu ORCH_MODEL="$MODEL" "$AI_BIN" missions next "$ROOT"
+      PATH="$ROOT/.tools:$PATH" GODOT_BIN="$ROOT/.tools/godot" \
+        ORCH_MISSION_MOTEUR=gpu ORCH_MODEL="$MODEL" "$AI_BIN" missions next "$ROOT"
     elif [[ "$target" =~ ^[0-9]+$ ]]; then
-      ORCH_MISSION_MOTEUR=gpu ORCH_MODEL="$MODEL" "$AI_BIN" missions "$target" "$ROOT"
+      PATH="$ROOT/.tools:$PATH" GODOT_BIN="$ROOT/.tools/godot" \
+        ORCH_MISSION_MOTEUR=gpu ORCH_MODEL="$MODEL" "$AI_BIN" missions "$target" "$ROOT"
     else
       echo "Numéro de mission attendu (ex. 02) ou next." >&2
       exit 2

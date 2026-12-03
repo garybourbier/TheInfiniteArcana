@@ -19,6 +19,7 @@ var trick_number := 0
 var last_result := ""
 var finished := false
 var seed := 0
+var difficulty := "normal"
 
 func start_game(selected_mode: String) -> void:
 	start_game_with_seed(selected_mode, 0)
@@ -60,6 +61,10 @@ func start_game_with_seed(selected_mode: String, seed_value: int) -> void:
 	last_result = "Tu entames. Fournis la couleur demandée si tu peux."
 	finished = false
 
+func set_difficulty(level: String) -> void:
+	if ["easy", "normal", "hard"].has(level):
+		difficulty = level
+
 func can_player_play() -> bool:
 	if finished:
 		return false
@@ -92,7 +97,14 @@ func play_card(who: String, hand_index: int) -> bool:
 
 func play_ai_card() -> bool:
 	var legal := Rules.legal_indices(ai_hand, current_trick)
-	var choice := Rules.ai_choose_index(ai_hand, legal, current_trick)
+	var choice := -1
+	match difficulty:
+		"easy":
+			choice = legal[randi() % legal.size()]
+		"normal":
+			choice = Rules.ai_choose_index(ai_hand, legal, current_trick)
+		"hard":
+			choice = Rules.ai_choose_index_hard(ai_hand, legal, current_trick)
 	return play_card("ai", choice)
 
 func resolve_trick() -> Dictionary:
