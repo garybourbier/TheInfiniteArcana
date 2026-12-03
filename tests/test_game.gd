@@ -7,6 +7,11 @@ const Game = preload("res://scripts/core/tarot_game.gd")
 var failures: Array[String] = []
 
 func _initialize() -> void:
+	for script in [Deck, Rules, Game]:
+		if script == null or not script.can_instantiate():
+			push_error("Un script du moteur n'a pas pu être compilé.")
+			quit(1)
+			return
 	_test_deck()
 	_test_follow_and_cut()
 	_test_overtrump()
