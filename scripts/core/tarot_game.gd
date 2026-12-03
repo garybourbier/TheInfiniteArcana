@@ -73,8 +73,8 @@ func start_game_with_seed(selected_mode: String, seed_value: int) -> void:
 	tricks_won = {"player": 0, "ai": 0}
 	trick_history.clear()
 	# Alternance du premier joueur
-	leader = "player" if (trick_number % 2 == 0) else "ai"
 	trick_number = 0
+	leader = "player" if (trick_number % 2 == 0) else "ai"
 	last_result = "Tu entames. Fournis la couleur demandée si tu peux."
 	finished = false
 
