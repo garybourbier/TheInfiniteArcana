@@ -25,5 +25,6 @@ Thumbs.db
 
 # Temporary files
 *.log
+benchmark_*.csv
 *.tmp
 *.cache
