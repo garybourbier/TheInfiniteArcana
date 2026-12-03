@@ -12,6 +12,7 @@ Usage : scripts/ia-modal.sh <commande>
 Projet :
   status                 état Git et missions
   test                   import Godot headless + tests des règles et donnes
+  benchmark [nombre] [graine]  rapport CSV local A1/A2/B (sans GPU)
   run <NN|next>          lance UNE mission sur Modal, sur une branche dédiée
 
 Modal (réutilise ~/bin/ai et son compte déjà configuré) :
@@ -80,6 +81,18 @@ case "${1:-help}" in
       *) echo "Preuve attendue : seed, difficulty, sort, summary, log, benchmark, help." >&2; exit 2 ;;
     esac
     "$GODOT" --headless --path "$ROOT" --script "$TEST"
+    ;;
+  benchmark)
+    GODOT="$(need_godot)"
+    export XDG_DATA_HOME="${XDG_DATA_HOME:-$ROOT/.godot-user-data}"
+    export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$ROOT/.godot-config}"
+    count="${2:-100}"
+    seed="${3:-20261202}"
+    if [[ ! "$count" =~ ^[0-9]+$ || ! "$seed" =~ ^-?[0-9]+$ ]]; then
+      echo "Usage : scripts/ia-modal.sh benchmark [nombre_de_donnes] [graine]" >&2
+      exit 2
+    fi
+    "$GODOT" --headless --path "$ROOT" --script res://scripts/tools/run_benchmark.gd -- "$count" "$seed"
     ;;
   run)
     need_ai

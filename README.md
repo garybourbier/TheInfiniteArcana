@@ -17,6 +17,29 @@ Sans interface graphique, les tests se lancent avec :
 scripts/ia-modal.sh test
 ```
 
+## Comparer les variantes (simulateur local)
+
+Pour simuler 100 donnes seedées dans A1, A2 et B sans interface graphique,
+sans GPU et sans Modal (sortie CSV reproductible à graine) :
+
+```sh
+scripts/ia-modal.sh benchmark 100 20261202
+```
+
+Colonnes produites : `mode`, `seed_start`, `games`, `avg_tricks`,
+`avg_player_points`, `avg_ai_points`, `ties_percent`, `avg_player_bouts`,
+`avg_ai_bouts`, `avg_duration_ms`.
+
+Mesures brutes observées sur `benchmark 100 20261202` :
+- **A1** : 18,00 plis, 20,83 vs 22,07 pts, 3,00 % d'égalités, 0,71 vs 0,90 bouts ;
+- **A2** : 39,00 plis, 46,39 vs 44,61 pts, 2,00 % d'égalités, 1,59 vs 1,41 bouts ;
+- **B** : 39,00 plis, 44,89 vs 46,11 pts, 3,00 % d'égalités, 1,43 vs 1,57 bouts.
+
+Limites : le simulateur oppose deux IA « normales » heuristiques simples
+(`TarotRules.ai_choose_index`, sans mémoire des plis ni stratégie d'atout
+avancée) et le joueur 1 entame toujours le premier pli. Ces mesures brutes ne
+permettent pas à elles seules de conclure qu'une variante est équilibrée.
+
 ## Les trois variantes à comparer
 
 - **A1** : duel court : 18 cartes par joueur ; 36 cartes tirées au hasard dans
