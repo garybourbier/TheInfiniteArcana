@@ -72,6 +72,7 @@ func start_game_with_seed(selected_mode: String, seed_value: int) -> void:
 	points = {"player": 0, "ai": 0}
 	tricks_won = {"player": 0, "ai": 0}
 	trick_history.clear()
+	# Alternance du premier joueur
 	leader = "player" if (trick_number % 2 == 0) else "ai"
 	trick_number = 0
 	last_result = "Tu entames. Fournis la couleur demandée si tu peux."
@@ -128,6 +129,20 @@ func play_card(who: String, hand_index: int) -> bool:
 	else:
 		ai_hand = hand
 	current_trick.append({"player": who, "card": card})
+	
+	# Mettre à jour les trackers pour IA Mode B
+	if card["id"] not in known_played_cards:
+		known_played_cards.append(card["id"])
+	if card["suit"] == "trump":
+		trumps_played += 1
+	if card["suit"] == "excuse" or (card["suit"] == "trump" and int(card["rank"]) in [1, 21]):
+		bouts_played += 1
+	if card["suit"] == "excuse":
+		excuse_played = true
+	if card["suit"] != "excuse":
+		if points_by_suit.has(card["suit"]):
+			points_by_suit[card["suit"]] += int(card["points"])
+	
 	return true
 
 func play_ai_card() -> bool:
@@ -279,3 +294,54 @@ func _count_bouts(cards: Array) -> int:
 
 func export_trick_history() -> Dictionary:
 	return {"mode": mode, "seed": seed, "tricks": trick_history.duplicate(true)}
+
+# Nouvelles fonctions pour journal et replay
+func export_replay() -> Dictionary:
+	var bouts_player := []
+	var bouts_ai := []
+	for card in captured["player"]:
+		if card["suit"] == "excuse":
+			bouts_player.append("Excuse")
+		elif card["suit"] == "trump" and int(card["rank"]) == 1:
+			bouts_player.append("Petit")
+		elif card["suit"] == "trump" and int(card["rank"]) == 21:
+			bouts_player.append("21")
+	for card in captured["ai"]:
+		if card["suit"] == "excuse":
+			bouts_ai.append("Excuse")
+		elif card["suit"] == "trump" and int(card["rank"]) == 1:
+			bouts_ai.append("Petit")
+		elif card["suit"] == "trump" and int(card["rank"]) == 21:
+			bouts_ai.append("21")
+
+	var replay_data := {
+		"seed": seed,
+		"mode": mode,
+		"first_player": leader,
+		"tricks": [],
+		"final_score": points,
+		"bouts": {"player": bouts_player, "ai": bouts_ai}
+	}
+
+	for trick in trick_history:
+		var trick_data := {
+			"number": trick["number"],
+			"leader": trick["leader"],
+			"winner": trick["winner"],
+			"trick_points": trick["points"],
+			"player_draw": null,
+			"ai_draw": null,
+			"bouts_captured": {"player": [], "ai": []}
+		}
+
+		if trick["plays"].size() >= 2:
+			trick_data["player_card"] = trick["plays"][0]["card_id"]
+			trick_data["ai_card"] = trick["plays"][1]["card_id"]
+
+		replay_data["tricks"].append(trick_data)
+
+	return replay_data
+
+func load_replay(replay_data: Dictionary) -> void:
+	# Cette fonction est utilisée pour charger un fichier de replay
+	pass
