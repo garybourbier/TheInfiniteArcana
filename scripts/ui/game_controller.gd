@@ -514,8 +514,12 @@ func _summary_text() -> String:
 	var winner_label := "Tu remportes la donne." if result["winner"] == "player" else ("L'IA remporte la donne." if result["winner"] == "ai" else "Égalité.")
 	var player_suits: Dictionary = result["points_by_suit"]["player"]
 	var ai_suits: Dictionary = result["points_by_suit"]["ai"]
-	return "%s\nMode %s  ·  graine %d\n\nScore : toi %s — IA %s / %s points\nPlis gagnés : toi %d — IA %d\n\nTes points par famille : %s\nPoints par famille de l'IA : %s\nBouts remportés : toi %d/3 — IA %d/3\nExcuse : toi %s — IA %s\n\nTotal actif : %s points · contrôle : %s" % [
-		winner_label, result["mode"], result["seed"], Deck.points_text(result["player_points"]), Deck.points_text(result["ai_points"]), Deck.points_text(result["total_points"]),
+	var mode_desc := ""
+	if result["mode"] == "B":
+		mode_desc = "\n\nMode B : Excuse jouable à tout moment, pioche gagnant d'abord, alternance entameur."
+	return "%s\nMode %s  ·  graine %d%s\n\nScore : toi %s — IA %s / %s points\nPlis gagnés : toi %d — IA %d\n\nTes points par famille : %s\nPoints par famille de l'IA : %s\nBouts remportés : toi %d/3 — IA %d/3\nExcuse : toi %s — IA %s\n\nTotal actif : %s points · contrôle : %s" % [
+		winner_label, result["mode"], result["seed"], mode_desc,
+		Deck.points_text(result["player_points"]), Deck.points_text(result["ai_points"]), Deck.points_text(result["total_points"]),
 		result["player_tricks"], result["ai_tricks"], _format_suit_points(player_suits), _format_suit_points(ai_suits),
 		result["player_bouts"], result["ai_bouts"], "oui" if result["player_excuse"] else "non", "oui" if result["ai_excuse"] else "non",
 		Deck.points_text(result["total_points"]), "OK" if result["score_conserved"] else "ERREUR"

@@ -58,6 +58,19 @@ premier test.
 
 - Rythme de pioche : Une pioche par joueur **après chaque pli** (pas après chaque carte).
 
+## Résumé des décisions
+
+- L'Excuse est jouable à tout moment (entame, réponse, défausse).
+  Elle dispense de fournir la couleur demandée et de couper à l'atout.
+  Elle garde ses 4,5 points chez son propriétaire.
+  Si les deux joueurs posent l'Excuse dans le même pli, le premier joueur gagne le pli.
+
+- Ordre de pioche après chaque pli : le **gagnant du pli pioche en premier**.
+
+- Premier entameur (alternance) : Donne 1 : Joueur entame → Donne 2 : IA entame → Donne 3 : Joueur, etc.
+
+- Rythme de pioche : Une pioche par joueur **après chaque pli** (pas après chaque carte).
+
 ## Formats testés
 
 **A1** prélève 36 cartes au hasard du paquet complet, puis en distribue 18 à
