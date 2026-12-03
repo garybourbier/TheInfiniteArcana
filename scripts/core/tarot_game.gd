@@ -114,6 +114,16 @@ func play_ai_card() -> bool:
 			choice = Rules.ai_choose_index_hard(ai_hand, legal, current_trick)
 	return play_card("ai", choice)
 
+func sort_player_hand() -> void:
+	var order := {"spades": 0, "hearts": 1, "diamonds": 2, "clubs": 3, "trump": 4, "excuse": 5}
+	player_hand.sort_custom(func(a, b):
+		var suit_a: int = order[a["suit"]]
+		var suit_b: int = order[b["suit"]]
+		if suit_a == suit_b:
+			return int(a["rank"]) < int(b["rank"])
+		return suit_a < suit_b
+	)
+
 func resolve_trick() -> Dictionary:
 	if current_trick.size() != 2:
 		return {}
