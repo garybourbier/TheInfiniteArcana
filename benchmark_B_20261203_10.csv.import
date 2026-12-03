@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dwoe2oqg2ncio"
+
+[deps]
+
+files=["res://benchmark_B_20261203_10.seed.translation", "res://benchmark_B_20261203_10.games.translation", "res://benchmark_B_20261203_10.avg.translation", "res://benchmark_B_20261203_10.avg.translation", "res://benchmark_B_20261203_10.avg.translation", "res://benchmark_B_20261203_10.ties.translation", "res://benchmark_B_20261203_10.avg.translation", "res://benchmark_B_20261203_10.avg.translation", "res://benchmark_B_20261203_10.avg.translation"]
+
+source_file="res://benchmark_B_20261203_10.csv"
+dest_files=["res://benchmark_B_20261203_10.seed.translation", "res://benchmark_B_20261203_10.games.translation", "res://benchmark_B_20261203_10.avg.translation", "res://benchmark_B_20261203_10.avg.translation", "res://benchmark_B_20261203_10.avg.translation", "res://benchmark_B_20261203_10.ties.translation", "res://benchmark_B_20261203_10.avg.translation", "res://benchmark_B_20261203_10.avg.translation", "res://benchmark_B_20261203_10.avg.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

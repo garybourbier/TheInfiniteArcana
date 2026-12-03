@@ -1,0 +1,33 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: The Infinite Arcana 0.8.0\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || n%10>=5 && n%10<=9 || n%100>=11 && n%100<=14 ? 2 : 3);\n"
+
+msgid "Nouvelle donne"
+msgstr "Новая раздача"
+
+msgid "Rejouer cette graine"
+msgstr "Повторить это зерно"
+
+msgid "Trier la main"
+msgstr "Упорядочить руку"
+
+msgid "Journal des plis"
+msgstr "Журнал взяток"
+
+msgid "Aide règles"
+msgstr "Помощь по правилам"
+
+msgid "Fermer"
+msgstr "Закрыть"
+
+msgid "carte"
+msgid_plural "cartes"
+msgstr[0] "карта"
+msgstr[1] "карты"
+msgstr[2] "карт"
+msgstr[3] "карты"

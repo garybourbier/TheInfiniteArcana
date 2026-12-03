@@ -1,0 +1,25 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: The Infinite Arcana 0.8.0\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Nouvelle donne"
+msgstr "แจกไพ่ใหม่"
+
+msgid "Rejouer cette graine"
+msgstr "เล่นซ้ำเมล็ดนี้"
+
+msgid "Trier la main"
+msgstr "เรียงไพ่ในมือ"
+
+msgid "Journal des plis"
+msgstr "บันทึกหมาก"
+
+msgid "Aide règles"
+msgstr "ช่วยเหลือกติกา"
+
+msgid "Fermer"
+msgstr "ปิด"

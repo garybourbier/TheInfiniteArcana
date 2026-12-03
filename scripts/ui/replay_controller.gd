@@ -35,7 +35,7 @@ func start_replay(data: Dictionary) -> void:
 	current_trick_index = 0
 	auto_playing = false
 	paused = false
-	play_pause_button.text = "▶ Auto"
+	play_pause_button.text = tr("▶ Auto")
 
 	# Configurer la partie replay
 	replay_game.start_game_with_seed(data["mode"], data["seed"])
@@ -53,9 +53,9 @@ func _refresh_replay() -> void:
 
 	if current_trick_index >= total_tricks:
 		# Replay terminé
-		status_label.text = "Replay terminé"
-		trick_label.text = "Fin de la donne"
-		score_label.text = "Score final : Toi %s — IA %s" % [Deck.points_text(replay_data["final_score"]["player"]), Deck.points_text(replay_data["final_score"]["ai"])]
+		status_label.text = tr("Replay terminé")
+		trick_label.text = tr("Fin de la donne")
+		score_label.text = tr("Score final : Toi %s — IA %s") % [Deck.points_text(replay_data["final_score"]["player"]), Deck.points_text(replay_data["final_score"]["ai"])]
 		prev_button.disabled = current_trick_index <= 0
 		next_button.disabled = true
 		play_pause_button.disabled = true
@@ -66,7 +66,7 @@ func _refresh_replay() -> void:
 	var leader = "Toi" if trick["leader"] == "player" else "IA"
 	var winner = "Toi" if trick["winner"] == "player" else "IA"
 
-	status_label.text = "Replay · Pli %d / %d · Entame : %s" % [current_trick_index + 1, total_tricks, leader]
+	status_label.text = tr("Replay · Pli %d / %d · Entame : %s") % [current_trick_index + 1, total_tricks, leader]
 
 	var trick_text = ""
 	if trick.has("player_card"):
@@ -86,7 +86,7 @@ func _refresh_replay() -> void:
 		else:
 			ai_score += t["trick_points"]
 
-	score_label.text = "Score : Toi %s — IA %s" % [Deck.points_text(player_score), Deck.points_text(ai_score)]
+	score_label.text = tr("Score : Toi %s — IA %s") % [Deck.points_text(player_score), Deck.points_text(ai_score)]
 
 	# Boutons
 	prev_button.disabled = current_trick_index <= 0
@@ -107,7 +107,7 @@ func _on_next_pressed() -> void:
 func _on_play_pause_pressed() -> void:
 	auto_playing = not auto_playing
 	paused = not auto_playing
-	play_pause_button.text = "⏸ Pause" if auto_playing else "▶ Auto"
+	play_pause_button.text = tr("⏸ Pause") if auto_playing else tr("▶ Auto")
 
 func _on_close_pressed() -> void:
 	auto_playing = false

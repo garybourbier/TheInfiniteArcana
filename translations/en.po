@@ -1,0 +1,31 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: The Infinite Arcana 0.8.0\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Nouvelle donne"
+msgstr "New deal"
+
+msgid "Rejouer cette graine"
+msgstr "Replay this seed"
+
+msgid "Trier la main"
+msgstr "Sort the hand"
+
+msgid "Journal des plis"
+msgstr "Trick log"
+
+msgid "Aide règles"
+msgstr "Rules help"
+
+msgid "Fermer"
+msgstr "Close"
+
+msgid "carte"
+msgid_plural "cartes"
+msgstr[0] "card"
+msgstr[1] "cards"
