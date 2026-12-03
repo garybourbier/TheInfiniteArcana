@@ -18,11 +18,25 @@ var leader := "player"
 var trick_number := 0
 var last_result := ""
 var finished := false
+var seed := 0
 
 func start_game(selected_mode: String) -> void:
+	start_game_with_seed(selected_mode, 0)
+
+func start_game_with_seed(selected_mode: String, seed_value: int) -> void:
 	mode = selected_mode if MODES.has(selected_mode) else "A1"
+	seed = seed_value
 	var shuffled := Deck.create_deck()
-	shuffled.shuffle()
+	if seed_value != 0:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = seed_value
+		for i in range(shuffled.size() - 1, 0, -1):
+			var swap_index := rng.randi_range(0, i)
+			var card: Dictionary = shuffled[i]
+			shuffled[i] = shuffled[swap_index]
+			shuffled[swap_index] = card
+	else:
+		shuffled.shuffle()
 	active_deck = []
 	draw_pile = []
 	if mode == "A1":

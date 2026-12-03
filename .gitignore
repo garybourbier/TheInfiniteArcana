@@ -1,5 +1,7 @@
 # Godot generated files
 .godot/
+/.godot-user-data/
+/.godot-config/
 .import/
 export.cfg
 export_presets.cfg
@@ -16,5 +18,7 @@ Thumbs.db
 *.jks
 /build/
 /dist/
+/.ai-orchestrator/
+/.tools/
 /modal/.env
 

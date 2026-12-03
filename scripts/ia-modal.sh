@@ -39,6 +39,9 @@ need_godot() {
   if [[ -z "$godot_bin" ]]; then
     godot_bin="$(command -v godot || command -v godot4 || true)"
   fi
+  if [[ -z "$godot_bin" && -x "$ROOT/.tools/godot" ]]; then
+    godot_bin="$ROOT/.tools/godot"
+  fi
   if [[ -z "$godot_bin" || ! -x "$godot_bin" ]]; then
     echo "Godot 4.6 introuvable. Définis GODOT_BIN=/chemin/vers/godot pour le test." >&2
     exit 2
@@ -57,11 +60,15 @@ case "${1:-help}" in
     ;;
   test)
     GODOT="$(need_godot)"
+    export XDG_DATA_HOME="${XDG_DATA_HOME:-$ROOT/.godot-user-data}"
+    export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$ROOT/.godot-config}"
     "$GODOT" --headless --path "$ROOT" --quit-after 1
     "$GODOT" --headless --path "$ROOT" --script res://tests/test_game.gd
     ;;
   proof)
     GODOT="$(need_godot)"
+    export XDG_DATA_HOME="${XDG_DATA_HOME:-$ROOT/.godot-user-data}"
+    export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$ROOT/.godot-config}"
     case "${2:-}" in
       seed)      TEST=res://tests/proofs/test_seeded_deals.gd ;;
       difficulty) TEST=res://tests/proofs/test_ai_difficulty.gd ;;
