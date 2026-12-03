@@ -1,0 +1,77 @@
+name: Build & Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: "4.6"
+
+jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot ${{ env.GODOT_VERSION }}
+        uses: chickensoft-games/setup-godot@v1
+        with:
+          version: ${{ env.GODOT_VERSION }}
+          use-dotnet: false
+      - name: Run tests
+        run: ./scripts/ia-modal.sh test
+
+  build:
+    name: Export ${{ matrix.preset }}
+    needs: test
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - preset: Linux
+            dir: linux
+            target: build/linux/infinite-arcana.linux.x86_64
+          - preset: Windows
+            dir: windows
+            target: build/windows/infinite-arcana.windows.exe
+          - preset: Web
+            dir: web
+            target: build/web/index.html
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot ${{ env.GODOT_VERSION }} with export templates
+        uses: chickensoft-games/setup-godot@v1
+        with:
+          version: ${{ env.GODOT_VERSION }}
+          use-dotnet: false
+          include-templates: true
+      - name: Import project
+        run: godot --headless --path . --quit-after 1
+      - name: Export ${{ matrix.preset }}
+        run: godot --headless --path . --export-release "${{ matrix.preset }}" "${{ matrix.target }}"
+      - name: Package ${{ matrix.preset }} build
+        if: matrix.preset != 'Web'
+        run: |
+          cd "build/${{ matrix.dir }}"
+          zip -r "../infinite-arcana-${{ matrix.dir }}.zip" .
+      - name: Upload ${{ matrix.preset }} artifact
+        if: matrix.preset == 'Web'
+        uses: actions/upload-artifact@v4
+        with:
+          name: infinite-arcana-${{ matrix.dir }}
+          path: build/${{ matrix.dir }}/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload ${{ matrix.preset }} artifact
+        if: matrix.preset != 'Web'
+        uses: actions/upload-artifact@v4
+        with:
+          name: infinite-arcana-${{ matrix.dir }}
+          path: |
+            build/${{ matrix.dir }}/
+            build/infinite-arcana-${{ matrix.dir }}.zip
+          if-no-files-found: error
+          retention-days: 7
