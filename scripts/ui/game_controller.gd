@@ -16,6 +16,8 @@ var summary_overlay: ColorRect
 var summary_label: Label
 var history_overlay: ColorRect
 var history_label: Label
+var help_overlay: ColorRect
+var help_label: Label
 var play_buttons: Array[Button] = []
 var busy := false
 var seed_rng := RandomNumberGenerator.new()
@@ -138,6 +140,10 @@ func _build_interface() -> void:
 	history_button.text = "Journal des plis"
 	history_button.pressed.connect(_on_history_pressed)
 	hand_header.add_child(history_button)
+	var help_button := Button.new()
+	help_button.text = "Aide règles"
+	help_button.pressed.connect(open_rules_help)
+	hand_header.add_child(help_button)
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size.y = 178
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
@@ -154,6 +160,54 @@ func _build_interface() -> void:
 	page.add_child(footer)
 	_build_summary_overlay()
 	_build_history_overlay()
+	_build_help_overlay()
+
+func _build_help_overlay() -> void:
+	help_overlay = ColorRect.new()
+	help_overlay.color = Color(0.035, 0.025, 0.05, 0.92)
+	help_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	help_overlay.visible = false
+	help_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(help_overlay)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	help_overlay.add_child(center)
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(780, 620)
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color("211a2c")
+	panel_style.border_color = Color("bd9652")
+	panel_style.set_border_width_all(2)
+	panel_style.set_corner_radius_all(14)
+	panel.add_theme_stylebox_override("panel", panel_style)
+	center.add_child(panel)
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 12)
+	panel.add_child(content)
+	var title := Label.new()
+	title.text = "AIDE AUX RÈGLES — PROTOTYPE DUEL (RÈGLES MAISON)"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 22)
+	title.add_theme_color_override("font_color", Color("e8c982"))
+	content.add_child(title)
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	content.add_child(scroll)
+	help_label = Label.new()
+	help_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	help_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	help_label.add_theme_font_size_override("font_size", 15)
+	help_label.add_theme_color_override("font_color", Color("f2e8d5"))
+	help_label.text = rules_help_text()
+	scroll.add_child(help_label)
+	var actions := HBoxContainer.new()
+	actions.alignment = BoxContainer.ALIGNMENT_CENTER
+	content.add_child(actions)
+	var close_button := Button.new()
+	close_button.text = "Fermer et reprendre la donne"
+	close_button.custom_minimum_size = Vector2(220, 40)
+	close_button.pressed.connect(_on_help_close_pressed)
+	actions.add_child(close_button)
 
 func _build_summary_overlay() -> void:
 	summary_overlay = ColorRect.new()
@@ -264,6 +318,7 @@ func _start_mode(selected_mode: String, randomize_seed: bool = false) -> void:
 	seed_input.text = str(current_seed)
 	game.start_game_with_seed(selected_mode, current_seed)
 	history_overlay.visible = false
+	help_overlay.visible = false
 	mode_label.text = "%s  ·  Graine : %d  ·  %s" % [_mode_description(), current_seed, _difficulty_label()]
 	busy = false
 	_refresh()
@@ -299,6 +354,88 @@ func _on_history_pressed() -> void:
 func _on_history_close_pressed() -> void:
 	history_overlay.visible = false
 	summary_overlay.visible = game.finished
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not (event is InputEventKey) or not event.pressed or event.echo:
+		return
+	if seed_input != null and seed_input.has_focus():
+		return
+	match event.keycode:
+		KEY_F1, KEY_H:
+			if help_overlay.visible:
+				close_rules_help()
+			else:
+				open_rules_help()
+			get_viewport().set_input_as_handled()
+		KEY_ESCAPE:
+			if help_overlay.visible:
+				close_rules_help()
+				get_viewport().set_input_as_handled()
+			elif history_overlay.visible:
+				_on_history_close_pressed()
+				get_viewport().set_input_as_handled()
+		KEY_T:
+			if not help_overlay.visible and not history_overlay.visible and not summary_overlay.visible:
+				_on_sort_hand_pressed()
+				get_viewport().set_input_as_handled()
+		KEY_J:
+			if help_overlay.visible:
+				return
+			if history_overlay.visible:
+				_on_history_close_pressed()
+			else:
+				_on_history_pressed()
+			get_viewport().set_input_as_handled()
+
+func rules_help_text() -> String:
+	return """STATUT — RÈGLES MAISON DU PROTOTYPE (1 CONTRE 1)
+Ce duel reprend le paquet français de 78 cartes (91 points au total), mais applique des règles maison conçues pour tester le 1 contre 1.
+Le tarot officiel (FFT, 3 à 5 joueurs) n'est pas reproduit ici : pas d'enchères, pas de chien, pas de contrat, pas de seuils officiels liés au nombre de bouts, pas d'appel au Roi ni de primes. Le joueur qui cumule le plus de points à la fin de la donne gagne (égalité possible).
+
+OBLIGATIONS DE JEU (PLIS À 2 CARTES)
+• Entame : tu entames le premier pli, puis le gagnant de chaque pli entame le suivant.
+• Suivre la couleur : si une couleur (Pique, Cœur, Carreau, Trèfle) est demandée, tu dois la fournir si tu en as.
+• Couper : si tu n'as pas la couleur demandée, tu dois jouer un atout si tu en possèdes ; sinon tu défausses librement.
+• Surcouper : si un atout est demandé, tu dois jouer un atout supérieur si possible ; à défaut, tu dois jouer un atout inférieur.
+• Rang des cartes : les atouts sont classés de 1 (Petit) à 21 (le plus fort) et battent toute carte de couleur. Dans une même couleur, le rang le plus élevé gagne (As = 1, 2 à 10, Valet = 11, Cavalier = 12, Dame = 13, Roi = 14).
+
+VALEUR DES CARTES (PAQUET COMPLET = 91 POINTS)
+• 4,5 pts : Roi, Petit (Atout 1), 21 d'atout et Excuse (les 3 bouts).
+• 3,5 pts : Dame.
+• 2,5 pts : Cavalier.
+• 1,5 pts : Valet.
+• 0,5 pt : As à 10 de couleur et atouts ordinaires (2 à 20).
+
+L'EXCUSE (RÈGLE MAISON DU DUEL)
+• L'Excuse ne remporte jamais le pli.
+• Le joueur qui la pose garde ses 4,5 points dans son propre score (sans échange d'une petite carte comme au tarot officiel).
+• Si l'Excuse entame le pli, l'adversaire peut répondre librement.
+
+DIFFÉRENCES ENTRE LES VARIANTES A1, A2 ET B
+• A1 (duel court) : 36 cartes tirées au hasard (18 chacun), 18 plis ; les 42 autres cartes restent hors de la donne.
+• A2 (duel complet) : les 78 cartes sont distribuées d'emblée (39 chacun), 39 plis, 91 points en jeu.
+• B (pioche) : 18 cartes chacun au départ + talon de 42 cartes ; chaque joueur pioche 1 carte après chaque pli jusqu'à épuisement du talon (39 plis, 91 points en jeu).
+
+TOUCHES ET CONTRÔLES DISPONIBLES
+• Clic sur une carte non grisée : jouer la carte (les cartes illégales sont grisées).
+• Molette / barre de défilement : parcourir la main.
+• F1 ou H : ouvrir ou fermer cette fenêtre d'aide.
+• Échap : fermer l'aide (ou le journal des plis) et reprendre la donne sans modifier son état.
+• T : trier la main par famille et par rang.
+• J : ouvrir ou fermer le journal des plis déjà joués."""
+
+func open_rules_help() -> void:
+	help_label.text = rules_help_text()
+	summary_overlay.visible = false
+	history_overlay.visible = false
+	help_overlay.visible = true
+
+func close_rules_help() -> void:
+	help_overlay.visible = false
+	summary_overlay.visible = game.finished
+
+func _on_help_close_pressed() -> void:
+	close_rules_help()
 
 func _on_export_history_pressed() -> void:
 	var file_name := "user://infinite_arcana_%s_%d.json" % [game.mode.to_lower(), game.seed]

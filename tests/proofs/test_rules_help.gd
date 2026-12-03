@@ -10,6 +10,8 @@ func _initialize() -> void:
 
 	var controller: Control = Controller.new()
 	root.add_child(controller)
+	if not controller.is_node_ready():
+		controller._ready()
 
 	for method_name in ["rules_help_text", "open_rules_help", "close_rules_help"]:
 		if not controller.has_method(method_name):
@@ -39,6 +41,8 @@ func _initialize() -> void:
 		"officiel",
 		"contrat",
 		"91",
+		"18 plis",
+		"39 plis",
 	]
 	for token in required_tokens:
 		if not lower.contains(token):
@@ -54,8 +58,13 @@ func _initialize() -> void:
 		_cleanup_and_fail(controller, "Le texte d'aide doit distinguer clairement les règles maison du tarot officiel.")
 		return
 
-	# Snapshot de l'état de la donne avant ouverture/fermeture de l'aide
+	# Avance d'un coup pour vérifier l'ouverture/fermeture en pleine donne
 	var game = controller.game
+	game.start_game_with_seed("B", 20261202)
+	var legal: Array[int] = game.legal_player_indices()
+	if legal.is_empty() or not game.play_card("player", legal[0]):
+		_cleanup_and_fail(controller, "Impossible de jouer un coup légal avant d'ouvrir l'aide.")
+		return
 	var before_mode: String = game.mode
 	var before_seed: int = game.seed
 	var before_trick_num: int = game.trick_number
@@ -70,6 +79,10 @@ func _initialize() -> void:
 	controller.call("open_rules_help")
 	if not overlay.visible:
 		_cleanup_and_fail(controller, "open_rules_help() doit afficher help_overlay.")
+		return
+	var label = controller.get("help_label")
+	if label == null or not (label is Label) or label.text != text:
+		_cleanup_and_fail(controller, "help_label doit afficher exactement rules_help_text().")
 		return
 
 	controller.call("close_rules_help")
