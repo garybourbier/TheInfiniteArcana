@@ -337,8 +337,15 @@ func export_replay() -> Dictionary:
 		}
 
 		if trick["plays"].size() >= 2:
-			trick_data["player_card"] = trick["plays"][0]["card_id"]
-			trick_data["ai_card"] = trick["plays"][1]["card_id"]
+			var p_card = null
+			var a_card = null
+			for play in trick["plays"]:
+				if play["player"] == "player":
+					p_card = play["card_id"]
+				elif play["player"] == "ai":
+					a_card = play["card_id"]
+			trick_data["player_card"] = p_card
+			trick_data["ai_card"] = a_card
 
 		replay_data["tricks"].append(trick_data)
 
@@ -346,4 +353,5 @@ func export_replay() -> Dictionary:
 
 func load_replay(replay_data: Dictionary) -> void:
 	# Cette fonction est utilisée pour charger un fichier de replay
+	# TODO: Implémenter la logique de reconstruction de l'état du jeu à partir des données de replay
 	pass

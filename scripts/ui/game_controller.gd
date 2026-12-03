@@ -2,6 +2,7 @@ extends Control
 
 const Game = preload("res://scripts/core/tarot_game.gd")
 const Deck = preload("res://scripts/core/tarot_deck.gd")
+const ReplayController = preload("res://scripts/ui/replay_controller.gd")
 
 var game = Game.new()
 var status_label: Label
@@ -14,17 +15,21 @@ var seed_input: LineEdit
 var difficulty_selector: OptionButton
 var summary_overlay: ColorRect
 var summary_label: Label
-var history_overlay: ColorRect
 var history_label: Label
 var help_overlay: ColorRect
 var help_label: Label
-var play_buttons: Array[Button] = []
+var history_overlay: ColorRect
+var replay_overlay: ColorRect
+var replay_controller: ReplayController
+var replay_status_label: Label
+var replay_controls_container: VBoxContainer
 var busy := false
 var deal_generation := 0
 var seed_rng := RandomNumberGenerator.new()
 var current_seed := 0
 var player_hand: Array = []
 var ai_hand: Array = []
+var play_buttons: Array = []
 
 func _ready() -> void:
 	seed_rng.randomize()
