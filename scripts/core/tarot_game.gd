@@ -14,6 +14,7 @@ var active_deck: Array[Dictionary] = []
 var current_trick: Array[Dictionary] = []
 var captured := {"player": [], "ai": []}
 var points := {"player": 0, "ai": 0}
+var tricks_won := {"player": 0, "ai": 0}
 var leader := "player"
 var trick_number := 0
 var last_result := ""
@@ -61,6 +62,7 @@ func start_game_with_seed(selected_mode: String, seed_value: int) -> void:
 	current_trick.clear()
 	captured = {"player": [], "ai": []}
 	points = {"player": 0, "ai": 0}
+	tricks_won = {"player": 0, "ai": 0}
 	leader = "player"
 	trick_number = 0
 	last_result = "Tu entames. Fournis la couleur demandée si tu peux."
@@ -129,6 +131,7 @@ func resolve_trick() -> Dictionary:
 		return {}
 	var winner_slot := Rules.winner_index(current_trick[0]["card"], current_trick[1]["card"])
 	var winner: String = current_trick[winner_slot]["player"]
+	tricks_won[winner] += 1
 	var trick_points := 0
 	var trick_labels: Array[String] = []
 	for play in current_trick:
@@ -168,37 +171,44 @@ func _player_label(who: String) -> String:
 	return "Toi" if who == "player" else "L'IA"
 
 func summary() -> Dictionary:
+	var player_suit_points := _points_by_suit(captured["player"])
+	var ai_suit_points := _points_by_suit(captured["ai"])
+	var player_excuse := _owns_excuse(captured["player"])
+	var ai_excuse := _owns_excuse(captured["ai"])
 	var result := {
 		"mode": mode,
 		"seed": seed,
 		"player_points": points["player"],
 		"ai_points": points["ai"],
-		"player_tricks": tricks_total(),
-		"ai_tricks": tricks_total(),
-		"player_bouts": captured["player"].size(),
-		"ai_bouts": captured["ai"].size(),
+		"player_tricks": tricks_won["player"],
+		"ai_tricks": tricks_won["ai"],
+		"player_bouts": _count_bouts(captured["player"]),
+		"ai_bouts": _count_bouts(captured["ai"]),
 		"winner": "player" if points["player"] > points["ai"] else ("ai" if points["ai"] > points["player"] else "draw"),
-		"excuse": false
+		"player_excuse": player_excuse,
+		"ai_excuse": ai_excuse,
+		"points_by_suit": {"player": player_suit_points, "ai": ai_suit_points},
+		"total_points": total_points(),
+		"score_conserved": points["player"] + points["ai"] == total_points()
 	}
-	
-	var suit_points := {"spades": 0, "hearts": 0, "diamonds": 0, "clubs": 0, "trump": 0}
-	for card in captured["player"]:
-		if card["suit"] != "excuse":
-			suit_points[card["suit"]] += int(card["points"])
-	result["player_spades"] = suit_points["spades"]
-	result["player_hearts"] = suit_points["hearts"]
-	result["player_diamonds"] = suit_points["diamonds"]
-	result["player_clubs"] = suit_points["clubs"]
-	result["player_trump"] = suit_points["trump"]
-	
-	suit_points = {"spades": 0, "hearts": 0, "diamonds": 0, "clubs": 0, "trump": 0}
-	for card in captured["ai"]:
-		if card["suit"] != "excuse":
-			suit_points[card["suit"]] += int(card["points"])
-	result["ai_spades"] = suit_points["spades"]
-	result["ai_hearts"] = suit_points["hearts"]
-	result["ai_diamonds"] = suit_points["diamonds"]
-	result["ai_clubs"] = suit_points["clubs"]
-	result["ai_trump"] = suit_points["trump"]
-	
 	return result
+
+func _points_by_suit(cards: Array) -> Dictionary:
+	var suit_points := {"spades": 0, "hearts": 0, "diamonds": 0, "clubs": 0, "trump": 0}
+	for card in cards:
+		if card["suit"] != "excuse":
+			suit_points[card["suit"]] += int(card["points"])
+	return suit_points
+
+func _owns_excuse(cards: Array) -> bool:
+	for card in cards:
+		if card["suit"] == "excuse":
+			return true
+	return false
+
+func _count_bouts(cards: Array) -> int:
+	var count := 0
+	for card in cards:
+		if card["suit"] == "excuse" or (card["suit"] == "trump" and int(card["rank"]) in [1, 21]):
+			count += 1
+	return count

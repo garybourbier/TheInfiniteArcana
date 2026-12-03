@@ -12,6 +12,8 @@ var draw_label: Label
 var mode_label: Label
 var seed_input: LineEdit
 var difficulty_selector: OptionButton
+var summary_overlay: ColorRect
+var summary_label: Label
 var play_buttons: Array[Button] = []
 var busy := false
 var seed_rng := RandomNumberGenerator.new()
@@ -144,6 +146,53 @@ func _build_interface() -> void:
 	footer.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	footer.add_theme_color_override("font_color", Color("9f92aa"))
 	page.add_child(footer)
+	_build_summary_overlay()
+
+func _build_summary_overlay() -> void:
+	summary_overlay = ColorRect.new()
+	summary_overlay.color = Color(0.035, 0.025, 0.05, 0.92)
+	summary_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	summary_overlay.visible = false
+	summary_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(summary_overlay)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	summary_overlay.add_child(center)
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(620, 480)
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color("211a2c")
+	panel_style.border_color = Color("bd9652")
+	panel_style.set_border_width_all(2)
+	panel_style.set_corner_radius_all(14)
+	panel.add_theme_stylebox_override("panel", panel_style)
+	center.add_child(panel)
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 14)
+	panel.add_child(content)
+	var title := Label.new()
+	title.text = "RÉSULTAT DE LA DONNE"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 26)
+	title.add_theme_color_override("font_color", Color("e8c982"))
+	content.add_child(title)
+	summary_label = Label.new()
+	summary_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	summary_label.add_theme_font_size_override("font_size", 17)
+	summary_label.add_theme_color_override("font_color", Color("f2e8d5"))
+	content.add_child(summary_label)
+	var actions := HBoxContainer.new()
+	actions.alignment = BoxContainer.ALIGNMENT_CENTER
+	actions.add_theme_constant_override("separation", 12)
+	content.add_child(actions)
+	var replay := Button.new()
+	replay.text = "Rejouer cette graine"
+	replay.pressed.connect(_on_replay_pressed)
+	actions.add_child(replay)
+	var new_deal := Button.new()
+	new_deal.text = "Nouvelle donne"
+	new_deal.pressed.connect(_on_new_deal_pressed)
+	actions.add_child(new_deal)
 
 func _start_mode(selected_mode: String, randomize_seed: bool = false) -> void:
 	if randomize_seed or not seed_input.text.strip_edges().is_valid_int():
@@ -193,6 +242,9 @@ func _refresh() -> void:
 	draw_label.text = "Cartes restantes — toi : %d   ·   IA : %d   ·   pioche : %d" % [game.player_hand.size(), game.ai_hand.size(), game.draw_pile.size()]
 	status_label.text = _turn_status()
 	trick_label.text = _trick_text()
+	summary_overlay.visible = game.finished
+	if game.finished:
+		summary_label.text = _summary_text()
 	for child in hand_row.get_children():
 		child.queue_free()
 	play_buttons.clear()
@@ -216,6 +268,24 @@ func _refresh() -> void:
 		button.pressed.connect(_on_card_pressed.bind(i))
 		hand_row.add_child(button)
 		play_buttons.append(button)
+
+func _summary_text() -> String:
+	var result: Dictionary = game.summary()
+	var winner_label := "Tu remportes la donne." if result["winner"] == "player" else ("L'IA remporte la donne." if result["winner"] == "ai" else "Égalité.")
+	var player_suits: Dictionary = result["points_by_suit"]["player"]
+	var ai_suits: Dictionary = result["points_by_suit"]["ai"]
+	return "%s\nMode %s  ·  graine %d\n\nScore : toi %s — IA %s / %s points\nPlis gagnés : toi %d — IA %d\n\nTes points par famille : %s\nPoints par famille de l'IA : %s\nBouts remportés : toi %d/3 — IA %d/3\nExcuse : toi %s — IA %s\n\nTotal actif : %s points · contrôle : %s" % [
+		winner_label, result["mode"], result["seed"], Deck.points_text(result["player_points"]), Deck.points_text(result["ai_points"]), Deck.points_text(result["total_points"]),
+		result["player_tricks"], result["ai_tricks"], _format_suit_points(player_suits), _format_suit_points(ai_suits),
+		result["player_bouts"], result["ai_bouts"], "oui" if result["player_excuse"] else "non", "oui" if result["ai_excuse"] else "non",
+		Deck.points_text(result["total_points"]), "OK" if result["score_conserved"] else "ERREUR"
+	]
+
+func _format_suit_points(suit_points: Dictionary) -> String:
+	var labels := []
+	for suit in ["spades", "hearts", "diamonds", "clubs", "trump"]:
+		labels.append("%s %s" % [_suit_name(suit), Deck.points_text(int(suit_points[suit]))])
+	return " · ".join(labels)
 
 func _on_card_pressed(index: int) -> void:
 	if busy or not game.play_card("player", index):
