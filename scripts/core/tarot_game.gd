@@ -160,9 +160,11 @@ func play_ai_card() -> bool:
 				# Préparer l'état pour l'IA Mode B
 				var game_state := {
 					"talon_size": draw_pile.size(),
-					"trump_count": trumps_played,
+					"trumps_played": trumps_played,
+					"bouts_played": bouts_played,
 					"excuse_played": excuse_played,
-					"points_by_suit": points_by_suit.duplicate()
+					"points_by_suit": points_by_suit.duplicate(),
+					"trick_history": trick_history.duplicate(true)
 				}
 				choice = Rules.ai_choose_index_mode_b(ai_hand, legal, current_trick, game_state)
 			else:

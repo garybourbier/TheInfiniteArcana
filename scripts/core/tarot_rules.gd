@@ -168,6 +168,17 @@ static func ai_choose_index_mode_b(hand: Array[Dictionary], legal_indices: Array
 	if legal_indices.is_empty():
 		return -1
 
+	# Calcul des cartes inconnues (total - connues jouées - talon - main IA)
+	var cards_in_hand = hand.size()
+	var cards_in_talon = game_state["talon_size"]
+	var cards_played = 0
+	for t in game_state["trick_history"]:
+		cards_played += t["plays"].size()
+	
+	# Estimation des cartes inconnues (ce qui est dans la main de l'adversaire)
+	var unknown_cards_count = 78 - cards_in_hand - cards_in_talon - cards_played
+	var trumps_remaining = 21 - game_state["trumps_played"]
+
 	# Phase 1 — Début de donne (talon > 30 cartes)
 	if game_state["talon_size"] > 30:
 		# Économie atouts : ne jouer atout que si forcé ou pour gagner pli important
@@ -192,13 +203,13 @@ static func ai_choose_index_mode_b(hand: Array[Dictionary], legal_indices: Array
 
 	# Phase 2 — Milieu de donne (talon 10-30 cartes)
 	elif game_state["talon_size"] > 10:
-		var trump_count := 0
+		var trumps_in_hand = 0
 		for card in hand:
 			if card["suit"] == "trump":
-				trump_count += 1
+				trumps_in_hand += 1
 
 		# Si IA a peu d'atouts restants → ne pas surcouper inutilement
-		if trump_count < 3:
+		if trumps_in_hand < 3 and trumps_remaining < 5:
 			var candidates: Array[int] = []
 			for i in legal_indices:
 				if hand[i]["suit"] != "trump":
@@ -253,7 +264,7 @@ static func ai_choose_index_mode_b(hand: Array[Dictionary], legal_indices: Array
 
 	# Phase 3 — Fin de donne (talon < 10 cartes)
 	else:
-		# Comptage exact : connaître main IA par déduction
+		# Phase 3 — Fin de donne : On connaît presque tout.
 		var candidates: Array[int] = []
 		for i in legal_indices:
 			if hand[i]["suit"] != "trump" and hand[i]["suit"] != "excuse":
@@ -266,8 +277,13 @@ static func ai_choose_index_mode_b(hand: Array[Dictionary], legal_indices: Array
 			)
 			return candidates[0]
 
-		# Jouer "parfait" : maximiser points, capturer bouts adverses
+		# Si on doit jouer un atout ou une excuse (car pas de choix de couleur)
+		# On essaie de ne pas gaspiller les gros atouts si on peut gagner avec un petit.
 		legal_indices.sort_custom(func(a: int, b: int) -> bool:
+			if hand[a]["suit"] == "trump" and int(hand[a]["rank"]) > 15:
+				return false
+			if hand[b]["suit"] == "trump" and int(hand[b]["rank"]) > 15:
+				return true
 			if int(hand[a]["points"]) != int(hand[b]["points"]):
 				return int(hand[a]["points"]) < int(hand[b]["points"])
 			return int(hand[a]["rank"]) < int(hand[b]["rank"])

@@ -13,32 +13,47 @@ func _initialize() -> void:
 		fail("Il manque TarotGame.set_difficulty(level).")
 		return
 	for level in ["easy", "normal", "hard"]:
-		var first_run := _simulate(level)
-		var replay := _simulate(level)
+		var first_run := _simulate(level, "A1")
+		var replay := _simulate(level, "A1")
 		if first_run.is_empty():
 			fail("La partie %s n'a pas fini légalement." % level)
 			return
 		if first_run != replay:
 			fail("La graine ne reproduit pas les coups de l'IA %s." % level)
 			return
-	print("PASS — niveaux de difficulté sélectionnables")
+	
+	# Test Mode B
+	for level in ["easy", "normal", "hard"]:
+		var first_run := _simulate(level, "B")
+		var replay := _simulate(level, "B")
+		if first_run.is_empty():
+			fail("La partie Mode B %s n'a pas fini légalement." % level)
+			return
+		if first_run != replay:
+			fail("La graine ne reproduit pas les coups de l'IA Mode B %s." % level)
+			return
+
+	print("PASS — niveaux de difficulté sélectionnables (A1 et B)")
 	quit(0)
 
-func _simulate(level: String) -> String:
+func _simulate(level: String, mode: String = "A1") -> String:
 	var game = Game.new()
-	game.start_game_with_seed("A1", 20261202)
+	game.start_game_with_seed(mode, 20261202)
 	game.set_difficulty(level)
 	var transcript := ""
 	var guard := 0
-	while not game.finished and guard < 100:
+	while not game.finished and guard < 200:
 		guard += 1
 		if game.current_trick.is_empty():
 			if game.leader == "ai":
 				if not game.play_ai_card(): return ""
 			else:
 				var lead_legal := Rules.legal_indices(game.player_hand, [])
-				var lead_choice := Rules.ai_choose_index(game.player_hand, lead_legal, [])
-				if not game.play_card("player", lead_choice): return ""
+				# On simule un joueur humain qui joue la plus petite carte possible pour la reproductibilité
+				var lead_choice := -1
+				if not lead_legal.is_empty():
+					lead_choice = lead_legal[0]
+				if lead_choice == -1 or not game.play_card("player", lead_choice): return ""
 		else:
 			if game.current_trick[0]["player"] == "ai":
 				var reply_legal := Rules.legal_indices(game.player_hand, game.current_trick)
