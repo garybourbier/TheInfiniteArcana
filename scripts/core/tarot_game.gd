@@ -166,3 +166,39 @@ func tricks_total() -> int:
 
 func _player_label(who: String) -> String:
 	return "Toi" if who == "player" else "L'IA"
+
+func summary() -> Dictionary:
+	var result := {
+		"mode": mode,
+		"seed": seed,
+		"player_points": points["player"],
+		"ai_points": points["ai"],
+		"player_tricks": tricks_total(),
+		"ai_tricks": tricks_total(),
+		"player_bouts": captured["player"].size(),
+		"ai_bouts": captured["ai"].size(),
+		"winner": "player" if points["player"] > points["ai"] else ("ai" if points["ai"] > points["player"] else "draw"),
+		"excuse": false
+	}
+	
+	var suit_points := {"spades": 0, "hearts": 0, "diamonds": 0, "clubs": 0, "trump": 0}
+	for card in captured["player"]:
+		if card["suit"] != "excuse":
+			suit_points[card["suit"]] += int(card["points"])
+	result["player_spades"] = suit_points["spades"]
+	result["player_hearts"] = suit_points["hearts"]
+	result["player_diamonds"] = suit_points["diamonds"]
+	result["player_clubs"] = suit_points["clubs"]
+	result["player_trump"] = suit_points["trump"]
+	
+	suit_points = {"spades": 0, "hearts": 0, "diamonds": 0, "clubs": 0, "trump": 0}
+	for card in captured["ai"]:
+		if card["suit"] != "excuse":
+			suit_points[card["suit"]] += int(card["points"])
+	result["ai_spades"] = suit_points["spades"]
+	result["ai_hearts"] = suit_points["hearts"]
+	result["ai_diamonds"] = suit_points["diamonds"]
+	result["ai_clubs"] = suit_points["clubs"]
+	result["ai_trump"] = suit_points["trump"]
+	
+	return result
