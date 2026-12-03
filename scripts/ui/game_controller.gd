@@ -20,6 +20,7 @@ var help_overlay: ColorRect
 var help_label: Label
 var play_buttons: Array[Button] = []
 var busy := false
+var deal_generation := 0
 var seed_rng := RandomNumberGenerator.new()
 var current_seed := 0
 
@@ -309,6 +310,7 @@ func _build_history_overlay() -> void:
 	actions.add_child(close_button)
 
 func _start_mode(selected_mode: String, randomize_seed: bool = false) -> void:
+	deal_generation += 1
 	if randomize_seed or not seed_input.text.strip_edges().is_valid_int():
 		current_seed = seed_rng.randi_range(1, 2147483647)
 	else:
@@ -348,6 +350,7 @@ func _on_sort_hand_pressed() -> void:
 
 func _on_history_pressed() -> void:
 	summary_overlay.visible = false
+	help_overlay.visible = false
 	history_overlay.visible = true
 	history_label.text = _history_text()
 
@@ -475,7 +478,7 @@ func _refresh() -> void:
 	draw_label.text = "Cartes restantes — toi : %d   ·   IA : %d   ·   pioche : %d" % [game.player_hand.size(), game.ai_hand.size(), game.draw_pile.size()]
 	status_label.text = _turn_status()
 	trick_label.text = _trick_text()
-	summary_overlay.visible = game.finished
+	summary_overlay.visible = game.finished and not history_overlay.visible and not help_overlay.visible
 	if game.finished:
 		summary_label.text = _summary_text()
 	if history_overlay.visible:
@@ -525,10 +528,15 @@ func _format_suit_points(suit_points: Dictionary) -> String:
 func _on_card_pressed(index: int) -> void:
 	if busy or not game.play_card("player", index):
 		return
+	var gen := deal_generation
 	busy = true
 	_refresh()
 	await get_tree().create_timer(0.35).timeout
+	if gen != deal_generation:
+		return
 	if game.finished:
+		busy = false
+		_refresh()
 		return
 	if game.current_trick.size() == 1:
 		game.play_ai_card()
@@ -538,6 +546,8 @@ func _on_card_pressed(index: int) -> void:
 	_refresh()
 	if not game.finished and game.leader == "ai":
 		await get_tree().create_timer(0.45).timeout
+		if gen != deal_generation:
+			return
 		if not game.finished:
 			game.play_ai_card()
 	busy = false

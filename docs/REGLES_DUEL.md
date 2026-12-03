@@ -27,8 +27,12 @@ premier test.
    l'on a un atout supérieur ; sinon on joue un atout inférieur.
 6. Un atout bat une carte de couleur ; entre deux cartes de même famille, le
    rang le plus élevé gagne.
-7. L'Excuse ne peut pas remporter le pli. Si les deux joueurs posent l'Excuse
-   dans le même pli, le premier joueur gagne le pli.
+7. L'Excuse ne peut pas remporter le pli. Si l'Excuse entame le pli, la réponse
+   est libre. Dans le prototype actuel, elle ne dispense pas de fournir la
+   couleur ou de couper lorsqu'une autre carte a été entamée ; elle reste
+   jouable à l'entame, en réponse à une Excuse ou lors d'une défausse libre. Si
+   les deux joueurs posent l'Excuse dans le même pli, le premier joueur gagne le
+   pli.
 8. La donne se termine quand les mains et, en mode B, le talon sont vides.
    Celui qui a remporté le plus de points gagne ; une égalité est possible.
 
@@ -47,9 +51,16 @@ Les mains reviennent alors à 18 cartes et le duel continue jusqu'à la fin.
 
 - L'Excuse garde-t-elle ses points chez son propriétaire comme actuellement,
   ou le duel doit-il reproduire l'échange d'une petite carte du tarot classique ?
+- L'Excuse doit-elle pouvoir être jouée à tout moment (en dispensant de fournir
+  ou couper, comme au tarot officiel) plutôt que seulement à l'entame ou en
+  défausse ?
 - A1 doit-il utiliser un sous-paquet construit, un échantillon aléatoire, ou une
   distribution avec un objectif de points adapté au sous-paquet ?
 - A2 doit-il rester un duel de levées pur, ou intégrer une enchère/contrat ?
-- B doit-il piocher après chaque pli, ou après chaque carte jouée ?
+- B doit-il piocher après chaque pli, ou après chaque carte jouée ? Et en mode
+  B, le gagnant du pli doit-il piocher en premier ou dans un ordre fixe (joueur
+  puis IA) ?
+- Qui entame le premier pli d'une donne (toujours le joueur, ou alternance /
+  tirage au sort) ?
 - Faut-il compter seulement les points, ou donner aussi une valeur aux plis,
   aux bouts et au contrôle des séries ?

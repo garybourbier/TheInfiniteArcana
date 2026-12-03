@@ -89,6 +89,12 @@ func legal_player_indices() -> Array[int]:
 func play_card(who: String, hand_index: int) -> bool:
 	if finished or (who != "player" and who != "ai"):
 		return false
+	if current_trick.size() >= 2:
+		return false
+	if current_trick.is_empty() and who != leader:
+		return false
+	if current_trick.size() == 1 and current_trick[0]["player"] == who:
+		return false
 	var hand: Array[Dictionary] = player_hand if who == "player" else ai_hand
 	if hand_index < 0 or hand_index >= hand.size():
 		return false
@@ -138,15 +144,20 @@ func resolve_trick() -> Dictionary:
 	var trick_points := 0
 	var trick_labels: Array[String] = []
 	var played_cards: Array[Dictionary] = []
+	var excuse_keeper := ""
 	for play in current_trick:
 		var card: Dictionary = play["card"]
 		trick_labels.append("%s : %s" % [_player_label(play["player"]), card["label"]])
 		played_cards.append({"player": play["player"], "card_id": card["id"], "label": card["label"]})
 		var point_owner: String = play["player"] if card["suit"] == "excuse" else winner
+		if card["suit"] == "excuse" and point_owner != winner:
+			excuse_keeper = _player_label(point_owner)
 		points[point_owner] += int(card["points"])
 		captured[point_owner].append(card)
 		trick_points += int(card["points"])
 	last_result = "%s remporte le pli (%s pts) — %s" % [_player_label(winner), Deck.points_text(trick_points), " | ".join(trick_labels)]
+	if not excuse_keeper.is_empty():
+		last_result += " (Excuse 4.5 pts conservée par %s)" % excuse_keeper
 	leader = winner
 	trick_number += 1
 	trick_history.append({
@@ -159,8 +170,10 @@ func resolve_trick() -> Dictionary:
 	})
 	current_trick.clear()
 	if mode == "B" and not draw_pile.is_empty():
-		player_hand.append(draw_pile.pop_front())
-		ai_hand.append(draw_pile.pop_front())
+		if not draw_pile.is_empty():
+			player_hand.append(draw_pile.pop_front())
+		if not draw_pile.is_empty():
+			ai_hand.append(draw_pile.pop_front())
 	if player_hand.is_empty() and ai_hand.is_empty() and draw_pile.is_empty():
 		finished = true
 		if points["player"] > points["ai"]:
