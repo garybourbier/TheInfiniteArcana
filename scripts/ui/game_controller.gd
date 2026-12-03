@@ -14,6 +14,8 @@ var seed_input: LineEdit
 var difficulty_selector: OptionButton
 var summary_overlay: ColorRect
 var summary_label: Label
+var history_overlay: ColorRect
+var history_label: Label
 var play_buttons: Array[Button] = []
 var busy := false
 var seed_rng := RandomNumberGenerator.new()
@@ -132,6 +134,10 @@ func _build_interface() -> void:
 	sort_button.text = "Trier la main"
 	sort_button.pressed.connect(_on_sort_hand_pressed)
 	hand_header.add_child(sort_button)
+	var history_button := Button.new()
+	history_button.text = "Journal des plis"
+	history_button.pressed.connect(_on_history_pressed)
+	hand_header.add_child(history_button)
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size.y = 178
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
@@ -147,6 +153,7 @@ func _build_interface() -> void:
 	footer.add_theme_color_override("font_color", Color("9f92aa"))
 	page.add_child(footer)
 	_build_summary_overlay()
+	_build_history_overlay()
 
 func _build_summary_overlay() -> void:
 	summary_overlay = ColorRect.new()
@@ -193,6 +200,59 @@ func _build_summary_overlay() -> void:
 	new_deal.text = "Nouvelle donne"
 	new_deal.pressed.connect(_on_new_deal_pressed)
 	actions.add_child(new_deal)
+	var history_button := Button.new()
+	history_button.text = "Voir le journal"
+	history_button.pressed.connect(_on_history_pressed)
+	actions.add_child(history_button)
+
+func _build_history_overlay() -> void:
+	history_overlay = ColorRect.new()
+	history_overlay.color = Color(0.035, 0.025, 0.05, 0.92)
+	history_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	history_overlay.visible = false
+	history_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(history_overlay)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	history_overlay.add_child(center)
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(760, 620)
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color("211a2c")
+	panel_style.border_color = Color("bd9652")
+	panel_style.set_border_width_all(2)
+	panel_style.set_corner_radius_all(14)
+	panel.add_theme_stylebox_override("panel", panel_style)
+	center.add_child(panel)
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 12)
+	panel.add_child(content)
+	var title := Label.new()
+	title.text = "JOURNAL DES PLIS — CARTES DÉJÀ JOUÉES"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 22)
+	title.add_theme_color_override("font_color", Color("e8c982"))
+	content.add_child(title)
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	content.add_child(scroll)
+	history_label = Label.new()
+	history_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	history_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	history_label.add_theme_color_override("font_color", Color("f2e8d5"))
+	scroll.add_child(history_label)
+	var actions := HBoxContainer.new()
+	actions.alignment = BoxContainer.ALIGNMENT_CENTER
+	actions.add_theme_constant_override("separation", 12)
+	content.add_child(actions)
+	var export_button := Button.new()
+	export_button.text = "Exporter en JSON local"
+	export_button.pressed.connect(_on_export_history_pressed)
+	actions.add_child(export_button)
+	var close_button := Button.new()
+	close_button.text = "Fermer"
+	close_button.pressed.connect(_on_history_close_pressed)
+	actions.add_child(close_button)
 
 func _start_mode(selected_mode: String, randomize_seed: bool = false) -> void:
 	if randomize_seed or not seed_input.text.strip_edges().is_valid_int():
@@ -203,6 +263,7 @@ func _start_mode(selected_mode: String, randomize_seed: bool = false) -> void:
 			current_seed = seed_rng.randi_range(1, 2147483647)
 	seed_input.text = str(current_seed)
 	game.start_game_with_seed(selected_mode, current_seed)
+	history_overlay.visible = false
 	mode_label.text = "%s  ·  Graine : %d  ·  %s" % [_mode_description(), current_seed, _difficulty_label()]
 	busy = false
 	_refresh()
@@ -230,6 +291,41 @@ func _on_sort_hand_pressed() -> void:
 	game.sort_player_hand()
 	_refresh()
 
+func _on_history_pressed() -> void:
+	summary_overlay.visible = false
+	history_overlay.visible = true
+	history_label.text = _history_text()
+
+func _on_history_close_pressed() -> void:
+	history_overlay.visible = false
+	summary_overlay.visible = game.finished
+
+func _on_export_history_pressed() -> void:
+	var file_name := "user://infinite_arcana_%s_%d.json" % [game.mode.to_lower(), game.seed]
+	var file := FileAccess.open(file_name, FileAccess.WRITE)
+	if file == null:
+		status_label.text = "Impossible d'écrire l'historique localement."
+		return
+	file.store_string(JSON.stringify(game.export_trick_history(), "\t"))
+	file.close()
+	status_label.text = "Journal exporté localement : %s" % file_name
+
+func _history_text() -> String:
+	if game.trick_history.is_empty():
+		return "Aucun pli terminé pour le moment. Les cartes de la main adverse restent cachées."
+	var lines: Array[String] = ["Mode %s · graine %d" % [game.mode, game.seed], ""]
+	for entry in game.trick_history:
+		var opening := "Toi" if entry["leader"] == "player" else "IA"
+		var winner := "Toi" if entry["winner"] == "player" else "IA"
+		var plays: Array[String] = []
+		for play in entry["plays"]:
+			var player := "Toi" if play["player"] == "player" else "IA"
+			plays.append("%s : %s" % [player, play["label"]])
+		lines.append("Pli %d · entame %s · gagne %s · %s pts" % [entry["number"], opening, winner, Deck.points_text(entry["points"])])
+		lines.append("   " + "  |  ".join(plays))
+		lines.append("   Score : toi %s — IA %s" % [Deck.points_text(entry["score_after"]["player"]), Deck.points_text(entry["score_after"]["ai"])])
+	return "\n".join(lines)
+
 func _mode_description() -> String:
 	match game.mode:
 		"A1": return "A1 — duel court : 18 cartes chacun, 36 cartes actives tirées au hasard."
@@ -245,6 +341,8 @@ func _refresh() -> void:
 	summary_overlay.visible = game.finished
 	if game.finished:
 		summary_label.text = _summary_text()
+	if history_overlay.visible:
+		history_label.text = _history_text()
 	for child in hand_row.get_children():
 		child.queue_free()
 	play_buttons.clear()

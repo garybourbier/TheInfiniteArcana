@@ -15,6 +15,7 @@ var current_trick: Array[Dictionary] = []
 var captured := {"player": [], "ai": []}
 var points := {"player": 0, "ai": 0}
 var tricks_won := {"player": 0, "ai": 0}
+var trick_history: Array[Dictionary] = []
 var leader := "player"
 var trick_number := 0
 var last_result := ""
@@ -63,6 +64,7 @@ func start_game_with_seed(selected_mode: String, seed_value: int) -> void:
 	captured = {"player": [], "ai": []}
 	points = {"player": 0, "ai": 0}
 	tricks_won = {"player": 0, "ai": 0}
+	trick_history.clear()
 	leader = "player"
 	trick_number = 0
 	last_result = "Tu entames. Fournis la couleur demandée si tu peux."
@@ -129,14 +131,17 @@ func sort_player_hand() -> void:
 func resolve_trick() -> Dictionary:
 	if current_trick.size() != 2:
 		return {}
+	var opening_player: String = current_trick[0]["player"]
 	var winner_slot := Rules.winner_index(current_trick[0]["card"], current_trick[1]["card"])
 	var winner: String = current_trick[winner_slot]["player"]
 	tricks_won[winner] += 1
 	var trick_points := 0
 	var trick_labels: Array[String] = []
+	var played_cards: Array[Dictionary] = []
 	for play in current_trick:
 		var card: Dictionary = play["card"]
 		trick_labels.append("%s : %s" % [_player_label(play["player"]), card["label"]])
+		played_cards.append({"player": play["player"], "card_id": card["id"], "label": card["label"]})
 		var point_owner: String = play["player"] if card["suit"] == "excuse" else winner
 		points[point_owner] += int(card["points"])
 		captured[point_owner].append(card)
@@ -144,6 +149,14 @@ func resolve_trick() -> Dictionary:
 	last_result = "%s remporte le pli (%s pts) — %s" % [_player_label(winner), Deck.points_text(trick_points), " | ".join(trick_labels)]
 	leader = winner
 	trick_number += 1
+	trick_history.append({
+		"number": trick_number,
+		"leader": opening_player,
+		"plays": played_cards,
+		"winner": winner,
+		"points": trick_points,
+		"score_after": {"player": points["player"], "ai": points["ai"]}
+	})
 	current_trick.clear()
 	if mode == "B" and not draw_pile.is_empty():
 		player_hand.append(draw_pile.pop_front())
@@ -189,7 +202,8 @@ func summary() -> Dictionary:
 		"ai_excuse": ai_excuse,
 		"points_by_suit": {"player": player_suit_points, "ai": ai_suit_points},
 		"total_points": total_points(),
-		"score_conserved": points["player"] + points["ai"] == total_points()
+		"score_conserved": points["player"] + points["ai"] == total_points(),
+		"trick_log": trick_history.duplicate(true)
 	}
 	return result
 
@@ -212,3 +226,6 @@ func _count_bouts(cards: Array) -> int:
 		if card["suit"] == "excuse" or (card["suit"] == "trump" and int(card["rank"]) in [1, 21]):
 			count += 1
 	return count
+
+func export_trick_history() -> Dictionary:
+	return {"mode": mode, "seed": seed, "tricks": trick_history.duplicate(true)}
