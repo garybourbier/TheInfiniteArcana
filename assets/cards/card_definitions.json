@@ -1,82 +1,871 @@
 {
+  "atlas": {
+    "file": "atlas_cards.png",
+    "columns": 13,
+    "rows": 6,
+    "cell_width": 140,
+    "cell_height": 240,
+    "image_width": 1820,
+    "image_height": 1440
+  },
   "cards": {
-    "0": {"name": "Le Bateleur", "type": "major_arcana", "suit": "major"},
-    "1": {"name": "La Papesse", "type": "major_arcana", "suit": "major"},
-    "2": {"name": "L'Impératrice", "type": "major_arcana", "suit": "major"},
-    "3": {"name": "L'Empereur", "type": "major_arcana", "suit": "major"},
-    "4": {"name": "Le Pape", "type": "major_arcana", "suit": "major"},
-    "5": {"name": "L'Amoureux", "type": "major_arcana", "suit": "major"},
-    "6": {"name": "Le Char", "type": "major_arcana", "suit": "major"},
-    "7": {"name": "La Force", "type": "major_arcana", "suit": "major"},
-    "8": {"name": "L'Ermitage", "type": "major_arcana", "suit": "major"},
-    "9": {"name": "La Roue de Fortune", "type": "major_arcana", "suit": "major"},
-    "10": {"name": "Justice", "type": "major_arcana", "suit": "major"},
-    "11": {"name": "Le Pendu", "type": "major_arcana", "suit": "major"},
-    "12": {"name": "Mort", "type": "major_arcana", "suit": "major"},
-    "13": {"name": "Tempérance", "type": "major_arcana", "suit": "major"},
-    "14": {"name": "Le Diable", "type": "major_arcana", "suit": "major"},
-    "15": {"name": "La Maison Dieu", "type": "major_arcana", "suit": "major"},
-    "16": {"name": "L'Étoile", "type": "major_arcana", "suit": "major"},
-    "17": {"name": "La Lune", "type": "major_arcana", "suit": "major"},
-    "18": {"name": "Le Soleil", "type": "major_arcana", "suit": "major"},
-    "19": {"name": "Le Jugement", "type": "major_arcana", "suit": "major"},
-    "20": {"name": "Le Monde", "type": "major_arcana", "suit": "major"},
-    "21": {"name": "L'Excuse", "type": "major_arcana", "suit": "major"},
-    "22": {"name": "Le Roi de Cœurs", "type": "court", "suit": "hearts"},
-    "23": {"name": "La Dame de Cœurs", "type": "court", "suit": "hearts"},
-    "24": {"name": "Le Cavalier de Cœurs", "type": "court", "suit": "hearts"},
-    "25": {"name": "Le Valet de Cœurs", "type": "court", "suit": "hearts"},
-    "26": {"name": "10 de Cœurs", "type": "number", "suit": "hearts"},
-    "27": {"name": "9 de Cœurs", "type": "number", "suit": "hearts"},
-    "28": {"name": "8 de Cœurs", "type": "number", "suit": "hearts"},
-    "29": {"name": "7 de Cœurs", "type": "number", "suit": "hearts"},
-    "30": {"name": "6 de Cœurs", "type": "number", "suit": "hearts"},
-    "31": {"name": "5 de Cœurs", "type": "number", "suit": "hearts"},
-    "32": {"name": "4 de Cœurs", "type": "number", "suit": "hearts"},
-    "33": {"name": "3 de Cœurs", "type": "number", "suit": "hearts"},
-    "34": {"name": "2 de Cœurs", "type": "number", "suit": "hearts"},
-    "35": {"name": "As de Cœurs", "type": "number", "suit": "hearts"},
-    "36": {"name": "Le Roi de Carreaux", "type": "court", "suit": "diamonds"},
-    "37": {"name": "La Dame de Carreaux", "type": "court", "suit": "diamonds"},
-    "38": {"name": "Le Cavalier de Carreaux", "type": "court", "suit": "diamonds"},
-    "39": {"name": "Le Valet de Carreaux", "type": "court", "suit": "diamonds"},
-    "40": {"name": "10 de Carreaux", "type": "number", "suit": "diamonds"},
-    "41": {"name": "9 de Carreaux", "type": "number", "suit": "diamonds"},
-    "42": {"name": "8 de Carreaux", "type": "number", "suit": "diamonds"},
-    "43": {"name": "7 de Carreaux", "type": "number", "suit": "diamonds"},
-    "44": {"name": "6 de Carreaux", "type": "number", "suit": "diamonds"},
-    "45": {"name": "5 de Carreaux", "type": "number", "suit": "diamonds"},
-    "46": {"name": "4 de Carreaux", "type": "number", "suit": "diamonds"},
-    "47": {"name": "3 de Carreaux", "type": "number", "suit": "diamonds"},
-    "48": {"name": "2 de Carreaux", "type": "number", "suit": "diamonds"},
-    "49": {"name": "As de Carreaux", "type": "number", "suit": "diamonds"},
-    "50": {"name": "Le Roi de Piques", "type": "court", "suit": "spades"},
-    "51": {"name": "La Dame de Piques", "type": "court", "suit": "spades"},
-    "52": {"name": "Le Cavalier de Piques", "type": "court", "suit": "spades"},
-    "53": {"name": "Le Valet de Piques", "type": "court", "suit": "spades"},
-    "54": {"name": "10 de Piques", "type": "number", "suit": "spades"},
-    "55": {"name": "9 de Piques", "type": "number", "suit": "spades"},
-    "56": {"name": "8 de Piques", "type": "number", "suit": "spades"},
-    "57": {"name": "7 de Piques", "type": "number", "suit": "spades"},
-    "58": {"name": "6 de Piques", "type": "number", "suit": "spades"},
-    "59": {"name": "5 de Piques", "type": "number", "suit": "spades"},
-    "60": {"name": "4 de Piques", "type": "number", "suit": "spades"},
-    "61": {"name": "3 de Piques", "type": "number", "suit": "spades"},
-    "62": {"name": "2 de Piques", "type": "number", "suit": "spades"},
-    "63": {"name": "As de Piques", "type": "number", "suit": "spades"},
-    "64": {"name": "Le Roi de Trèfles", "type": "court", "suit": "clubs"},
-    "65": {"name": "La Dame de Trèfles", "type": "court", "suit": "clubs"},
-    "66": {"name": "Le Cavalier de Trèfles", "type": "court", "suit": "clubs"},
-    "67": {"name": "Le Valet de Trèfles", "type": "court", "suit": "clubs"},
-    "68": {"name": "10 de Trèfles", "type": "number", "suit": "clubs"},
-    "69": {"name": "9 de Trèfles", "type": "number", "suit": "clubs"},
-    "70": {"name": "8 de Trèfles", "type": "number", "suit": "clubs"},
-    "71": {"name": "7 de Trèfles", "type": "number", "suit": "clubs"},
-    "72": {"name": "6 de Trèfles", "type": "number", "suit": "clubs"},
-    "73": {"name": "5 de Trèfles", "type": "number", "suit": "clubs"},
-    "74": {"name": "4 de Trèfles", "type": "number", "suit": "clubs"},
-    "75": {"name": "3 de Trèfles", "type": "number", "suit": "clubs"},
-    "76": {"name": "2 de Trèfles", "type": "number", "suit": "clubs"},
-    "77": {"name": "As de Trèfles", "type": "number", "suit": "clubs"}
+    "0": {
+      "name": "Le Bateleur",
+      "type": "major_arcana",
+      "suit": "major",
+      "atlas": {
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "1": {
+      "name": "La Papesse",
+      "type": "major_arcana",
+      "suit": "major",
+      "atlas": {
+        "x": 140,
+        "y": 0,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "2": {
+      "name": "L'Impératrice",
+      "type": "major_arcana",
+      "suit": "major",
+      "atlas": {
+        "x": 280,
+        "y": 0,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "3": {
+      "name": "L'Empereur",
+      "type": "major_arcana",
+      "suit": "major",
+      "atlas": {
+        "x": 420,
+        "y": 0,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "4": {
+      "name": "Le Pape",
+      "type": "major_arcana",
+      "suit": "major",
+      "atlas": {
+        "x": 560,
+        "y": 0,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "5": {
+      "name": "L'Amoureux",
+      "type": "major_arcana",
+      "suit": "major",
+      "atlas": {
+        "x": 700,
+        "y": 0,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "6": {
+      "name": "Le Char",
+      "type": "major_arcana",
+      "suit": "major",
+      "atlas": {
+        "x": 840,
+        "y": 0,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "7": {
+      "name": "La Force",
+      "type": "major_arcana",
+      "suit": "major",
+      "atlas": {
+        "x": 980,
+        "y": 0,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "8": {
+      "name": "L'Ermitage",
+      "type": "major_arcana",
+      "suit": "major",
+      "atlas": {
+        "x": 1120,
+        "y": 0,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "9": {
+      "name": "La Roue de Fortune",
+      "type": "major_arcana",
+      "suit": "major",
+      "atlas": {
+        "x": 1260,
+        "y": 0,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "10": {
+      "name": "Justice",
+      "type": "major_arcana",
+      "suit": "major",
+      "atlas": {
+        "x": 1400,
+        "y": 0,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "11": {
+      "name": "Le Pendu",
+      "type": "major_arcana",
+      "suit": "major",
+      "atlas": {
+        "x": 1540,
+        "y": 0,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "12": {
+      "name": "Mort",
+      "type": "major_arcana",
+      "suit": "major",
+      "atlas": {
+        "x": 1680,
+        "y": 0,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "13": {
+      "name": "Tempérance",
+      "type": "major_arcana",
+      "suit": "major",
+      "atlas": {
+        "x": 0,
+        "y": 240,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "14": {
+      "name": "Le Diable",
+      "type": "major_arcana",
+      "suit": "major",
+      "atlas": {
+        "x": 140,
+        "y": 240,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "15": {
+      "name": "La Maison Dieu",
+      "type": "major_arcana",
+      "suit": "major",
+      "atlas": {
+        "x": 280,
+        "y": 240,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "16": {
+      "name": "L'Étoile",
+      "type": "major_arcana",
+      "suit": "major",
+      "atlas": {
+        "x": 420,
+        "y": 240,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "17": {
+      "name": "La Lune",
+      "type": "major_arcana",
+      "suit": "major",
+      "atlas": {
+        "x": 560,
+        "y": 240,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "18": {
+      "name": "Le Soleil",
+      "type": "major_arcana",
+      "suit": "major",
+      "atlas": {
+        "x": 700,
+        "y": 240,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "19": {
+      "name": "Le Jugement",
+      "type": "major_arcana",
+      "suit": "major",
+      "atlas": {
+        "x": 840,
+        "y": 240,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "20": {
+      "name": "Le Monde",
+      "type": "major_arcana",
+      "suit": "major",
+      "atlas": {
+        "x": 980,
+        "y": 240,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "21": {
+      "name": "L'Excuse",
+      "type": "major_arcana",
+      "suit": "major",
+      "atlas": {
+        "x": 1120,
+        "y": 240,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "22": {
+      "name": "Le Roi de Cœurs",
+      "type": "court",
+      "suit": "hearts",
+      "atlas": {
+        "x": 1260,
+        "y": 240,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "23": {
+      "name": "La Dame de Cœurs",
+      "type": "court",
+      "suit": "hearts",
+      "atlas": {
+        "x": 1400,
+        "y": 240,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "24": {
+      "name": "Le Cavalier de Cœurs",
+      "type": "court",
+      "suit": "hearts",
+      "atlas": {
+        "x": 1540,
+        "y": 240,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "25": {
+      "name": "Le Valet de Cœurs",
+      "type": "court",
+      "suit": "hearts",
+      "atlas": {
+        "x": 1680,
+        "y": 240,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "26": {
+      "name": "10 de Cœurs",
+      "type": "number",
+      "suit": "hearts",
+      "atlas": {
+        "x": 0,
+        "y": 480,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "27": {
+      "name": "9 de Cœurs",
+      "type": "number",
+      "suit": "hearts",
+      "atlas": {
+        "x": 140,
+        "y": 480,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "28": {
+      "name": "8 de Cœurs",
+      "type": "number",
+      "suit": "hearts",
+      "atlas": {
+        "x": 280,
+        "y": 480,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "29": {
+      "name": "7 de Cœurs",
+      "type": "number",
+      "suit": "hearts",
+      "atlas": {
+        "x": 420,
+        "y": 480,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "30": {
+      "name": "6 de Cœurs",
+      "type": "number",
+      "suit": "hearts",
+      "atlas": {
+        "x": 560,
+        "y": 480,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "31": {
+      "name": "5 de Cœurs",
+      "type": "number",
+      "suit": "hearts",
+      "atlas": {
+        "x": 700,
+        "y": 480,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "32": {
+      "name": "4 de Cœurs",
+      "type": "number",
+      "suit": "hearts",
+      "atlas": {
+        "x": 840,
+        "y": 480,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "33": {
+      "name": "3 de Cœurs",
+      "type": "number",
+      "suit": "hearts",
+      "atlas": {
+        "x": 980,
+        "y": 480,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "34": {
+      "name": "2 de Cœurs",
+      "type": "number",
+      "suit": "hearts",
+      "atlas": {
+        "x": 1120,
+        "y": 480,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "35": {
+      "name": "As de Cœurs",
+      "type": "number",
+      "suit": "hearts",
+      "atlas": {
+        "x": 1260,
+        "y": 480,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "36": {
+      "name": "Le Roi de Carreaux",
+      "type": "court",
+      "suit": "diamonds",
+      "atlas": {
+        "x": 1400,
+        "y": 480,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "37": {
+      "name": "La Dame de Carreaux",
+      "type": "court",
+      "suit": "diamonds",
+      "atlas": {
+        "x": 1540,
+        "y": 480,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "38": {
+      "name": "Le Cavalier de Carreaux",
+      "type": "court",
+      "suit": "diamonds",
+      "atlas": {
+        "x": 1680,
+        "y": 480,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "39": {
+      "name": "Le Valet de Carreaux",
+      "type": "court",
+      "suit": "diamonds",
+      "atlas": {
+        "x": 0,
+        "y": 720,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "40": {
+      "name": "10 de Carreaux",
+      "type": "number",
+      "suit": "diamonds",
+      "atlas": {
+        "x": 140,
+        "y": 720,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "41": {
+      "name": "9 de Carreaux",
+      "type": "number",
+      "suit": "diamonds",
+      "atlas": {
+        "x": 280,
+        "y": 720,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "42": {
+      "name": "8 de Carreaux",
+      "type": "number",
+      "suit": "diamonds",
+      "atlas": {
+        "x": 420,
+        "y": 720,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "43": {
+      "name": "7 de Carreaux",
+      "type": "number",
+      "suit": "diamonds",
+      "atlas": {
+        "x": 560,
+        "y": 720,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "44": {
+      "name": "6 de Carreaux",
+      "type": "number",
+      "suit": "diamonds",
+      "atlas": {
+        "x": 700,
+        "y": 720,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "45": {
+      "name": "5 de Carreaux",
+      "type": "number",
+      "suit": "diamonds",
+      "atlas": {
+        "x": 840,
+        "y": 720,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "46": {
+      "name": "4 de Carreaux",
+      "type": "number",
+      "suit": "diamonds",
+      "atlas": {
+        "x": 980,
+        "y": 720,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "47": {
+      "name": "3 de Carreaux",
+      "type": "number",
+      "suit": "diamonds",
+      "atlas": {
+        "x": 1120,
+        "y": 720,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "48": {
+      "name": "2 de Carreaux",
+      "type": "number",
+      "suit": "diamonds",
+      "atlas": {
+        "x": 1260,
+        "y": 720,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "49": {
+      "name": "As de Carreaux",
+      "type": "number",
+      "suit": "diamonds",
+      "atlas": {
+        "x": 1400,
+        "y": 720,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "50": {
+      "name": "Le Roi de Piques",
+      "type": "court",
+      "suit": "spades",
+      "atlas": {
+        "x": 1540,
+        "y": 720,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "51": {
+      "name": "La Dame de Piques",
+      "type": "court",
+      "suit": "spades",
+      "atlas": {
+        "x": 1680,
+        "y": 720,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "52": {
+      "name": "Le Cavalier de Piques",
+      "type": "court",
+      "suit": "spades",
+      "atlas": {
+        "x": 0,
+        "y": 960,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "53": {
+      "name": "Le Valet de Piques",
+      "type": "court",
+      "suit": "spades",
+      "atlas": {
+        "x": 140,
+        "y": 960,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "54": {
+      "name": "10 de Piques",
+      "type": "number",
+      "suit": "spades",
+      "atlas": {
+        "x": 280,
+        "y": 960,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "55": {
+      "name": "9 de Piques",
+      "type": "number",
+      "suit": "spades",
+      "atlas": {
+        "x": 420,
+        "y": 960,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "56": {
+      "name": "8 de Piques",
+      "type": "number",
+      "suit": "spades",
+      "atlas": {
+        "x": 560,
+        "y": 960,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "57": {
+      "name": "7 de Piques",
+      "type": "number",
+      "suit": "spades",
+      "atlas": {
+        "x": 700,
+        "y": 960,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "58": {
+      "name": "6 de Piques",
+      "type": "number",
+      "suit": "spades",
+      "atlas": {
+        "x": 840,
+        "y": 960,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "59": {
+      "name": "5 de Piques",
+      "type": "number",
+      "suit": "spades",
+      "atlas": {
+        "x": 980,
+        "y": 960,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "60": {
+      "name": "4 de Piques",
+      "type": "number",
+      "suit": "spades",
+      "atlas": {
+        "x": 1120,
+        "y": 960,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "61": {
+      "name": "3 de Piques",
+      "type": "number",
+      "suit": "spades",
+      "atlas": {
+        "x": 1260,
+        "y": 960,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "62": {
+      "name": "2 de Piques",
+      "type": "number",
+      "suit": "spades",
+      "atlas": {
+        "x": 1400,
+        "y": 960,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "63": {
+      "name": "As de Piques",
+      "type": "number",
+      "suit": "spades",
+      "atlas": {
+        "x": 1540,
+        "y": 960,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "64": {
+      "name": "Le Roi de Trèfles",
+      "type": "court",
+      "suit": "clubs",
+      "atlas": {
+        "x": 1680,
+        "y": 960,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "65": {
+      "name": "La Dame de Trèfles",
+      "type": "court",
+      "suit": "clubs",
+      "atlas": {
+        "x": 0,
+        "y": 1200,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "66": {
+      "name": "Le Cavalier de Trèfles",
+      "type": "court",
+      "suit": "clubs",
+      "atlas": {
+        "x": 140,
+        "y": 1200,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "67": {
+      "name": "Le Valet de Trèfles",
+      "type": "court",
+      "suit": "clubs",
+      "atlas": {
+        "x": 280,
+        "y": 1200,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "68": {
+      "name": "10 de Trèfles",
+      "type": "number",
+      "suit": "clubs",
+      "atlas": {
+        "x": 420,
+        "y": 1200,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "69": {
+      "name": "9 de Trèfles",
+      "type": "number",
+      "suit": "clubs",
+      "atlas": {
+        "x": 560,
+        "y": 1200,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "70": {
+      "name": "8 de Trèfles",
+      "type": "number",
+      "suit": "clubs",
+      "atlas": {
+        "x": 700,
+        "y": 1200,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "71": {
+      "name": "7 de Trèfles",
+      "type": "number",
+      "suit": "clubs",
+      "atlas": {
+        "x": 840,
+        "y": 1200,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "72": {
+      "name": "6 de Trèfles",
+      "type": "number",
+      "suit": "clubs",
+      "atlas": {
+        "x": 980,
+        "y": 1200,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "73": {
+      "name": "5 de Trèfles",
+      "type": "number",
+      "suit": "clubs",
+      "atlas": {
+        "x": 1120,
+        "y": 1200,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "74": {
+      "name": "4 de Trèfles",
+      "type": "number",
+      "suit": "clubs",
+      "atlas": {
+        "x": 1260,
+        "y": 1200,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "75": {
+      "name": "3 de Trèfles",
+      "type": "number",
+      "suit": "clubs",
+      "atlas": {
+        "x": 1400,
+        "y": 1200,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "76": {
+      "name": "2 de Trèfles",
+      "type": "number",
+      "suit": "clubs",
+      "atlas": {
+        "x": 1540,
+        "y": 1200,
+        "w": 140,
+        "h": 240
+      }
+    },
+    "77": {
+      "name": "As de Trèfles",
+      "type": "number",
+      "suit": "clubs",
+      "atlas": {
+        "x": 1680,
+        "y": 1200,
+        "w": 140,
+        "h": 240
+      }
+    }
   }
 }

@@ -104,7 +104,7 @@ infinite-arcana/
 ├── scripts/tools/      # Entrée CLI du benchmark
 ├── scripts/ia-modal.sh # Tests, benchmark et missions
 ├── scenes/             # Scènes Godot (main, cartes)
-├── assets/cards/       # Définitions des 78 cartes (JSON)
+├── assets/             # Placeholders : cartes, sons, polices, shaders
 ├── tests/              # Tests (test_game.gd et tests/proofs/)
 ├── docs/               # Règles, feuille de route, missions, décisions
 └── export_presets.cfg  # Presets d'export (Linux)
