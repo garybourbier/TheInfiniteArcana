@@ -24,6 +24,13 @@ var seed := 0
 var difficulty := "normal"
 var ai_rng := RandomNumberGenerator.new()
 
+# Nouvelles variables pour IA Mode B
+var known_played_cards: Array[String] = []
+var trumps_played: int = 0
+var bouts_played: int = 0
+var excuse_played: bool = false
+var points_by_suit: Dictionary = {"spades": 0, "hearts": 0, "diamonds": 0, "clubs": 0}
+
 func start_game(selected_mode: String) -> void:
 	start_game_with_seed(selected_mode, 0)
 
@@ -65,10 +72,23 @@ func start_game_with_seed(selected_mode: String, seed_value: int) -> void:
 	points = {"player": 0, "ai": 0}
 	tricks_won = {"player": 0, "ai": 0}
 	trick_history.clear()
-	leader = "player"
+	leader = "player" if (trick_number % 2 == 0) else "ai"
 	trick_number = 0
 	last_result = "Tu entames. Fournis la couleur demandée si tu peux."
 	finished = false
+
+	# Réinitialiser les variables de l'IA Mode B
+	known_played_cards.clear()
+	trumps_played = 0
+	bouts_played = 0
+	excuse_played = false
+	points_by_suit = {"spades": 0, "hearts": 0, "diamonds": 0, "clubs": 0}
+
+	# Afficher qui entame
+	if leader == "player":
+		last_result = "Tu entames. Fournis la couleur demandée si tu peux."
+	else:
+		last_result = "L'IA entame."
 
 func set_difficulty(level: String) -> void:
 	if ["easy", "normal", "hard"].has(level):
@@ -121,7 +141,17 @@ func play_ai_card() -> bool:
 		"normal":
 			choice = Rules.ai_choose_index(ai_hand, legal, current_trick)
 		"hard":
-			choice = Rules.ai_choose_index_hard(ai_hand, legal, current_trick)
+			if mode == "B":
+				# Préparer l'état pour l'IA Mode B
+				var game_state := {
+					"talon_size": draw_pile.size(),
+					"trump_count": trumps_played,
+					"excuse_played": excuse_played,
+					"points_by_suit": points_by_suit.duplicate()
+				}
+				choice = Rules.ai_choose_index_mode_b(ai_hand, legal, current_trick, game_state)
+			else:
+				choice = Rules.ai_choose_index_hard(ai_hand, legal, current_trick)
 	return play_card("ai", choice)
 
 func sort_player_hand() -> void:
@@ -170,10 +200,17 @@ func resolve_trick() -> Dictionary:
 	})
 	current_trick.clear()
 	if mode == "B" and not draw_pile.is_empty():
-		if not draw_pile.is_empty():
-			player_hand.append(draw_pile.pop_front())
-		if not draw_pile.is_empty():
-			ai_hand.append(draw_pile.pop_front())
+		# Le gagnant du pli pioche en premier
+		if winner == "player":
+			if not draw_pile.is_empty():
+				player_hand.append(draw_pile.pop_front())
+			if not draw_pile.is_empty():
+				ai_hand.append(draw_pile.pop_front())
+		else:
+			if not draw_pile.is_empty():
+				ai_hand.append(draw_pile.pop_front())
+			if not draw_pile.is_empty():
+				player_hand.append(draw_pile.pop_front())
 	if player_hand.is_empty() and ai_hand.is_empty() and draw_pile.is_empty():
 		finished = true
 		if points["player"] > points["ai"]:

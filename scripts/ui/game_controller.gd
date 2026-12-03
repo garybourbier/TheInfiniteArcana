@@ -23,6 +23,8 @@ var busy := false
 var deal_generation := 0
 var seed_rng := RandomNumberGenerator.new()
 var current_seed := 0
+var player_hand: Array = []
+var ai_hand: Array = []
 
 func _ready() -> void:
 	seed_rng.randomize()
@@ -544,6 +546,12 @@ func _on_card_pressed(index: int) -> void:
 	else:
 		game.resolve_trick()
 	_refresh()
+	
+	# Gestion de la pioche après chaque pli
+	if not game.finished and game.draw_pile.size() > 0:
+		var winner_is_player: bool = game.leader == "player"
+		await _on_trick_ended(winner_is_player)
+	
 	if not game.finished and game.leader == "ai":
 		await get_tree().create_timer(0.45).timeout
 		if gen != deal_generation:
@@ -580,3 +588,16 @@ func _suit_name(suit: String) -> String:
 		"trump": return "Atout"
 		"excuse": return "Excuse"
 	return suit
+
+func _on_trick_ended(winner_is_player: bool) -> void:
+	# Ordre : gagnant pioche en premier
+	if winner_is_player:
+		await _animate_draw(player_hand, true)
+		await _animate_draw(ai_hand, false)
+	else:
+		await _animate_draw(ai_hand, false)
+		await _animate_draw(player_hand, true)
+
+func _animate_draw(hand: Array, is_player: bool) -> void:
+	# Placeholder pour l'animation
+	pass

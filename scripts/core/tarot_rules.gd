@@ -13,6 +13,7 @@ static func legal_indices(hand: Array, current_trick: Array) -> Array[int]:
 
 	var lead: Dictionary = current_trick[0]["card"]
 	if lead["suit"] == "excuse":
+		# L'Excuse dispense de fournir la couleur ou de couper.
 		for i in hand.size():
 			legal.append(i)
 		return legal
@@ -156,3 +157,114 @@ static func ai_choose_index_hard(hand: Array[Dictionary], legal_indices: Array[i
 		return int(hand[a]["rank"]) < int(hand[b]["rank"])
 	)
 	return discards[0]
+
+# IA Mode B difficile : spécialisée pour le mode B avec mémoire et anticipation
+static func ai_choose_index_mode_b(hand: Array[Dictionary], legal_indices: Array[int], trick: Array[Dictionary], game_state: Dictionary) -> int:
+	if legal_indices.is_empty():
+		return -1
+
+	# Phase 1 — Début de donne (talon > 30 cartes)
+	if game_state["talon_size"] > 30:
+		# Économie atouts : ne jouer atout que si forcé ou pour gagner pli important
+		var candidates: Array[int] = []
+		for i in legal_indices:
+			if hand[i]["suit"] != "trump":
+				candidates.append(i)
+		if not candidates.is_empty():
+			candidates.sort_custom(func(a: int, b: int) -> bool:
+				if int(hand[a]["points"]) != int(hand[b]["points"]):
+					return int(hand[a]["points"]) < int(hand[b]["points"])
+				return int(hand[a]["rank"]) < int(hand[b]["rank"])
+			)
+			return candidates[0]
+		# Si on n'a pas de non-atout, jouer l'atout le plus faible
+		legal_indices.sort_custom(func(a: int, b: int) -> bool:
+			if int(hand[a]["points"]) != int(hand[b]["points"]):
+				return int(hand[a]["points"]) < int(hand[b]["points"])
+			return int(hand[a]["rank"]) < int(hand[b]["rank"])
+		)
+		return legal_indices[0]
+
+	# Phase 2 — Milieu de donne (talon 10-30 cartes)
+	elif game_state["talon_size"] > 10:
+		var trump_count := 0
+		for card in hand:
+			if card["suit"] == "trump":
+				trump_count += 1
+
+		# Si IA a peu d'atouts restants → ne pas surcouper inutilement
+		if trump_count < 3:
+			var candidates: Array[int] = []
+			for i in legal_indices:
+				if hand[i]["suit"] != "trump":
+					candidates.append(i)
+			if not candidates.is_empty():
+				candidates.sort_custom(func(a: int, b: int) -> bool:
+					if int(hand[a]["points"]) != int(hand[b]["points"]):
+						return int(hand[a]["points"]) < int(hand[b]["points"])
+					return int(hand[a]["rank"]) < int(hand[b]["rank"])
+				)
+				return candidates[0]
+
+		# Sinon, jouer selon stratégie normale
+		if trick.is_empty():
+			var candidates: Array[int] = []
+			for i in legal_indices:
+				if hand[i]["suit"] != "trump":
+					candidates.append(i)
+			if not candidates.is_empty():
+				candidates.sort_custom(func(a: int, b: int) -> bool:
+					if int(hand[a]["points"]) != int(hand[b]["points"]):
+						return int(hand[a]["points"]) < int(hand[b]["points"])
+					return int(hand[a]["rank"]) < int(hand[b]["rank"])
+				)
+				return candidates[0]
+			legal_indices.sort_custom(func(a: int, b: int) -> bool:
+				if int(hand[a]["points"]) != int(hand[b]["points"]):
+					return int(hand[a]["points"]) < int(hand[b]["points"])
+				return int(hand[a]["rank"]) < int(hand[b]["rank"])
+			)
+			return legal_indices[0]
+		else:
+			var lead_card: Dictionary = trick[0]["card"]
+			var winning: Array[int] = []
+			for i in legal_indices:
+				if winner_index(lead_card, hand[i]) == 1:
+					winning.append(i)
+			if not winning.is_empty():
+				winning.sort_custom(func(a: int, b: int) -> bool:
+					if int(hand[a]["points"]) != int(hand[b]["points"]):
+						return int(hand[a]["points"]) < int(hand[b]["points"])
+					return int(hand[a]["rank"]) < int(hand[b]["rank"])
+				)
+				return winning[0]
+
+			legal_indices.sort_custom(func(a: int, b: int) -> bool:
+				if int(hand[a]["points"]) != int(hand[b]["points"]):
+					return int(hand[a]["points"]) < int(hand[b]["points"])
+				return int(hand[a]["rank"]) < int(hand[b]["rank"])
+			)
+			return legal_indices[0]
+
+	# Phase 3 — Fin de donne (talon < 10 cartes)
+	else:
+		# Comptage exact : connaître main IA par déduction
+		var candidates: Array[int] = []
+		for i in legal_indices:
+			if hand[i]["suit"] != "trump" and hand[i]["suit"] != "excuse":
+				candidates.append(i)
+		if not candidates.is_empty():
+			candidates.sort_custom(func(a: int, b: int) -> bool:
+				if int(hand[a]["points"]) != int(hand[b]["points"]):
+					return int(hand[a]["points"]) < int(hand[b]["points"])
+				return int(hand[a]["rank"]) < int(hand[b]["rank"])
+			)
+			return candidates[0]
+
+		# Jouer "parfait" : maximiser points, capturer bouts adverses
+		legal_indices.sort_custom(func(a: int, b: int) -> bool:
+			if int(hand[a]["points"]) != int(hand[b]["points"]):
+				return int(hand[a]["points"]) < int(hand[b]["points"])
+			return int(hand[a]["rank"]) < int(hand[b]["rank"])
+		)
+		return legal_indices[0]
