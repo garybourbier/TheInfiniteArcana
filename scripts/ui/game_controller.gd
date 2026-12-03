@@ -11,6 +11,7 @@ var hand_row: HBoxContainer
 var draw_label: Label
 var mode_label: Label
 var seed_input: LineEdit
+var difficulty_selector: OptionButton
 var play_buttons: Array[Button] = []
 var busy := false
 var seed_rng := RandomNumberGenerator.new()
@@ -55,6 +56,13 @@ func _build_interface() -> void:
 		button.custom_minimum_size = Vector2(118, 42)
 		button.pressed.connect(_start_mode.bind(mode))
 		mode_row.add_child(button)
+	difficulty_selector = OptionButton.new()
+	for label in ["IA facile", "IA normale", "IA difficile"]:
+		difficulty_selector.add_item(label)
+	difficulty_selector.select(1)
+	difficulty_selector.item_selected.connect(_on_difficulty_selected)
+	mode_row.add_child(difficulty_selector)
+	game.set_difficulty("normal")
 
 	var seed_row := HBoxContainer.new()
 	seed_row.add_theme_constant_override("separation", 10)
@@ -139,9 +147,20 @@ func _start_mode(selected_mode: String, randomize_seed: bool = false) -> void:
 			current_seed = seed_rng.randi_range(1, 2147483647)
 	seed_input.text = str(current_seed)
 	game.start_game_with_seed(selected_mode, current_seed)
-	mode_label.text = "%s  ·  Graine : %d" % [_mode_description(), current_seed]
+	mode_label.text = "%s  ·  Graine : %d  ·  %s" % [_mode_description(), current_seed, _difficulty_label()]
 	busy = false
 	_refresh()
+
+func _on_difficulty_selected(index: int) -> void:
+	var levels := ["easy", "normal", "hard"]
+	game.set_difficulty(levels[index])
+	mode_label.text = "%s  ·  Graine : %d  ·  %s" % [_mode_description(), current_seed, _difficulty_label()]
+
+func _difficulty_label() -> String:
+	match game.difficulty:
+		"easy": return "IA facile"
+		"hard": return "IA difficile"
+	return "IA normale"
 
 func _on_new_deal_pressed() -> void:
 	_start_mode(game.mode, true)

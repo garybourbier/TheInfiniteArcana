@@ -20,6 +20,7 @@ var last_result := ""
 var finished := false
 var seed := 0
 var difficulty := "normal"
+var ai_rng := RandomNumberGenerator.new()
 
 func start_game(selected_mode: String) -> void:
 	start_game_with_seed(selected_mode, 0)
@@ -27,6 +28,10 @@ func start_game(selected_mode: String) -> void:
 func start_game_with_seed(selected_mode: String, seed_value: int) -> void:
 	mode = selected_mode if MODES.has(selected_mode) else "A1"
 	seed = seed_value
+	if seed_value != 0:
+		ai_rng.seed = seed_value
+	else:
+		ai_rng.randomize()
 	var shuffled := Deck.create_deck()
 	if seed_value != 0:
 		var rng := RandomNumberGenerator.new()
@@ -97,10 +102,12 @@ func play_card(who: String, hand_index: int) -> bool:
 
 func play_ai_card() -> bool:
 	var legal := Rules.legal_indices(ai_hand, current_trick)
+	if legal.is_empty():
+		return false
 	var choice := -1
 	match difficulty:
 		"easy":
-			choice = legal[randi() % legal.size()]
+			choice = legal[ai_rng.randi_range(0, legal.size() - 1)]
 		"normal":
 			choice = Rules.ai_choose_index(ai_hand, legal, current_trick)
 		"hard":

@@ -108,49 +108,51 @@ static func ai_choose_index(hand: Array, legal: Array[int], current_trick: Array
 	return choices[0]
 
 static func ai_choose_index_hard(hand: Array[Dictionary], legal_indices: Array[int], trick: Array[Dictionary]) -> int:
-	# Stratégie difficile : évite de perdre des points, préfère les atouts quand possible.
-	var lead_suit := ""
-	if not trick.is_empty():
-		lead_suit = trick[0]["card"]["suit"]
-	
-	var trump_cards := []
-	var lead_suit_cards := []
-	var other_cards := []
-	
+	if legal_indices.is_empty():
+		return -1
+	if trick.is_empty():
+		# À l'entame, économise les atouts et les cartes hautes.
+		var candidates: Array[int] = []
+		for i in legal_indices:
+			if hand[i]["suit"] != "trump" and hand[i]["suit"] != "excuse":
+				candidates.append(i)
+		if candidates.is_empty():
+			candidates = legal_indices.duplicate()
+		candidates.sort_custom(func(a: int, b: int) -> bool:
+			if int(hand[a]["points"]) != int(hand[b]["points"]):
+				return int(hand[a]["points"]) < int(hand[b]["points"])
+			return int(hand[a]["rank"]) < int(hand[b]["rank"])
+		)
+		return candidates[0]
+
+	var lead_card: Dictionary = trick[0]["card"]
+	var winning: Array[int] = []
 	for i in legal_indices:
-		var card := hand[i]
-		if card["suit"] == "trump":
-			trump_cards.append(i)
-		elif card["suit"] == lead_suit:
-			lead_suit_cards.append(i)
-		else:
-			other_cards.append(i)
-	
-	# Si on peut gagner le pli avec un atout, on le fait
-	if not trump_cards.is_empty():
-		var best_trump_index := -1
-		var best_trump_rank := -1
-		for i in trump_cards:
-			if hand[i]["rank"] > best_trump_rank:
-				best_trump_rank = hand[i]["rank"]
-				best_trump_index = i
-		return best_trump_index
-	
-	# Sinon, on joue la carte la plus forte de la couleur demandée
-	if not lead_suit_cards.is_empty():
-		var best_lead_index := -1
-		var best_lead_rank := -1
-		for i in lead_suit_cards:
-			if hand[i]["rank"] > best_lead_rank:
-				best_lead_rank = hand[i]["rank"]
-				best_lead_index = i
-		return best_lead_index
-	
-	# Sinon, on joue la carte la plus forte parmi les autres
-	var best_other_index := -1
-	var best_other_rank := -1
-	for i in other_cards:
-		if hand[i]["rank"] > best_other_rank:
-			best_other_rank = hand[i]["rank"]
-			best_other_index = i
-	return best_other_index
+		if winner_index(lead_card, hand[i]) == 1:
+			winning.append(i)
+	if not winning.is_empty():
+		# Prends le pli avec la plus petite carte gagnante, en gardant les atouts si possible.
+		winning.sort_custom(func(a: int, b: int) -> bool:
+			var a_trump: bool = hand[a]["suit"] == "trump"
+			var b_trump: bool = hand[b]["suit"] == "trump"
+			if a_trump != b_trump:
+				return not a_trump
+			if int(hand[a]["rank"]) != int(hand[b]["rank"]):
+				return int(hand[a]["rank"]) < int(hand[b]["rank"])
+			return int(hand[a]["points"]) < int(hand[b]["points"])
+		)
+		return winning[0]
+
+	# Si le pli est perdu, défausse la carte la moins coûteuse et garde les atouts.
+	var discards: Array[int] = []
+	for i in legal_indices:
+		if hand[i]["suit"] != "trump" and hand[i]["suit"] != "excuse":
+			discards.append(i)
+	if discards.is_empty():
+		discards = legal_indices.duplicate()
+	discards.sort_custom(func(a: int, b: int) -> bool:
+		if int(hand[a]["points"]) != int(hand[b]["points"]):
+			return int(hand[a]["points"]) < int(hand[b]["points"])
+		return int(hand[a]["rank"]) < int(hand[b]["rank"])
+	)
+	return discards[0]
