@@ -85,6 +85,7 @@ Règles appliquées :
 | --- | --- |
 | Pli vide (entame) | Toute la main |
 | L'Excuse est à l'entame | Toute la main (aucune obligation) |
+| L'Excuse en main | Toujours légale : elle dispense de fournir, de couper et de surcouper |
 | Couleur demandée, joueur la possède | Uniquement cette couleur |
 | Atout demandé, atout supérieur en main | Uniquement les atouts supérieurs (surcoupe) |
 | Atout demandé, pas de surcoupe possible | Tous les atouts |
