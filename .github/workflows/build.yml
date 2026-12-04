@@ -51,9 +51,7 @@ jobs:
       - name: Import project
         run: godot --headless --path . --quit-after 1
       - name: Export ${{ matrix.preset }}
-        run: |
-          mkdir -p "$(dirname "${{ matrix.target }}")"
-          godot --headless --path . --export-release "${{ matrix.preset }}" "${{ matrix.target }}"
+        run: godot --headless --path . --export-release "${{ matrix.preset }}" "${{ matrix.target }}"
       - name: Package ${{ matrix.preset }} build
         if: matrix.preset != 'Web'
         run: |

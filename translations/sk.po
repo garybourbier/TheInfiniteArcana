@@ -1,0 +1,25 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: The Infinite Arcana 0.8.0\n"
+"Language: sk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Nouvelle donne"
+msgstr "Nové rozdanie"
+
+msgid "Rejouer cette graine"
+msgstr "Zopakovať toto semeno"
+
+msgid "Trier la main"
+msgstr "Zoradiť ruku"
+
+msgid "Journal des plis"
+msgstr "Denník zdvihov"
+
+msgid "Aide règles"
+msgstr "Pomocník pravidiel"
+
+msgid "Fermer"
+msgstr "Zavrieť"

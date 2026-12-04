@@ -1,0 +1,25 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: The Infinite Arcana 0.8.0\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Nouvelle donne"
+msgstr "Nieuwe deal"
+
+msgid "Rejouer cette graine"
+msgstr "Deze seed opnieuw"
+
+msgid "Trier la main"
+msgstr "Hand sorteren"
+
+msgid "Journal des plis"
+msgstr "Slagenlogboek"
+
+msgid "Aide règles"
+msgstr "Spelregels helpen"
+
+msgid "Fermer"
+msgstr "Sluiten"

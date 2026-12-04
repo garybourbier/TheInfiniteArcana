@@ -27,14 +27,49 @@ dans ce premier test.
    l'on a un atout supérieur ; sinon on joue un atout inférieur.
 6. Un atout bat une carte de couleur ; entre deux cartes de même famille, le
    rang le plus élevé gagne.
-7. L'Excuse ne peut pas remporter le pli. Si l'Excuse entame le pli, la réponse
-   est libre. Dans le prototype actuel, elle ne dispense pas de fournir la
-   couleur ou de couper lorsqu'une autre carte a été entamée ; elle reste
-   jouable à l'entame, en réponse à une Excuse ou lors d'une défausse libre. Si
-   les deux joueurs posent l'Excuse dans le même pli, le premier joueur gagne le
-   pli.
+7. L'Excuse ne peut pas remporter le pli. Elle est jouable à tout moment (entame, réponse, défausse).
+   Elle dispense de fournir la couleur demandée et de couper à l'atout.
+   Elle garde ses 4,5 points chez son propriétaire.
+   Si les deux joueurs posent l'Excuse dans le même pli, le premier joueur gagne le pli.
 8. La donne se termine quand les mains et, en mode B, le talon sont vides.
    Celui qui a remporté le plus de points gagne ; une égalité est possible.
+
+## Règles du Mode B
+
+1. Le talon contient 42 cartes (78 - 18 * 2).
+2. Après chaque pli, le **gagnant du pli pioche en premier**.
+3. Alternance du joueur entamant : donne 1, le joueur entame → donne 2, l'IA entame → donne 3, le joueur, etc.
+4. Pioche : 2 cartes par pli jusqu'à épuisement du talon.
+5. L'Excuse est jouable à tout moment (entame, réponse, défausse).
+   Elle dispense de fournir la couleur demandée et de couper à l'atout.
+   Elle garde ses 4,5 points chez son propriétaire.
+   Si les deux joueurs posent l'Excuse dans le même pli, le premier joueur gagne le pli.
+
+## Résumé des décisions
+
+- L'Excuse est jouable à tout moment (entame, réponse, défausse).
+  Elle dispense de fournir la couleur demandée et de couper à l'atout.
+  Elle garde ses 4,5 points chez son propriétaire.
+  Si les deux joueurs posent l'Excuse dans le même pli, le premier joueur gagne le pli.
+
+- Ordre de pioche après chaque pli : le **gagnant du pli pioche en premier**.
+
+- Premier entameur (alternance) : donne 1, le joueur entame → donne 2, l'IA entame → donne 3, le joueur, etc.
+
+- Rythme de pioche : une pioche par joueur **après chaque pli** (pas après chaque carte).
+
+## Résumé des décisions
+
+- L'Excuse est jouable à tout moment (entame, réponse, défausse).
+  Elle dispense de fournir la couleur demandée et de couper à l'atout.
+  Elle garde ses 4,5 points chez son propriétaire.
+  Si les deux joueurs posent l'Excuse dans le même pli, le premier joueur gagne le pli.
+
+- Ordre de pioche après chaque pli : le **gagnant du pli pioche en premier**.
+
+- Premier entameur (alternance) : donne 1, le joueur entame → donne 2, l'IA entame → donne 3, le joueur, etc.
+
+- Rythme de pioche : une pioche par joueur **après chaque pli** (pas après chaque carte).
 
 ## Formats testés
 

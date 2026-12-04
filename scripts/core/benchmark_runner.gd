@@ -60,13 +60,23 @@ static func generate_csv(game_count: int = 100, seed_start: int = 20261202, mode
 		])
 	return "\n".join(rows)
 
-static func _choose_index(hand: Array, legal: Array[int], trick: Array[Dictionary], _game, difficulty: String) -> int:
+static func _choose_index(hand: Array, legal: Array[int], trick: Array[Dictionary], game, difficulty: String) -> int:
 	if legal.is_empty():
 		return -1
 	match difficulty:
 		"easy":
 			return legal[0]
 		"hard":
+			if game != null and game.mode == "B":
+				var state := {
+					"talon_size": game.draw_pile.size(),
+					"trumps_played": game.trumps_played,
+					"bouts_played": game.bouts_played,
+					"excuse_played": game.excuse_played,
+					"points_by_suit": game.points_by_suit.duplicate(),
+					"trick_history": game.trick_history.duplicate(true)
+				}
+				return Rules.ai_choose_index_mode_b(hand, legal, trick, state)
 			return Rules.ai_choose_index_hard(hand, legal, trick)
 		_:
 			return Rules.ai_choose_index(hand, legal, trick)

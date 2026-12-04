@@ -1,6 +1,6 @@
 # Export — The Infinite Arcana
 
-Presets définis dans `export_presets.cfg` (Godot 4.6.3). Les binaires sont générés dans `build/`, un dossier ignoré par Git.
+Presets définis dans `export_presets.cfg` (Godot 4.6.3). Binaires générés dans `build/`, ignorés par Git.
 
 ## Presets
 

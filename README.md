@@ -63,17 +63,10 @@ public. Le simulateur de benchmark oppose deux IA « normales ».
 3. Ouvrir `project.godot` dans l'éditeur, ou lancer `godot --path .`.
 4. La scène principale est `scenes/main.tscn`.
 
-Aucun asset externe n'est requis pour ce prototype : les cartes sont dessinées
-par le code. Le dossier `assets/` ne contient que des placeholders documentés
-(atlas de cartes, sons de 0,1 s, polices DejaVu Sans, deux shaders) : chaque
-sous-dossier a un README qui décrit le format et la régénération.
-
-| Dossier | Contenu | Documentation |
-|---------|---------|---------------|
-| `assets/cards/` | `atlas_cards.png`, `card_back.png`, `card_definitions.json` | `assets/cards/README.md` |
-| `assets/sounds/` | 5 effets OGG (pioche, pli, talon vide) | `assets/sounds/README.md` |
-| `assets/fonts/` | DejaVu Sans Regular et Bold | `assets/fonts/README.md` |
-| `assets/shaders/` | `card_hover.gdshader`, `card_draw.gdshader` | `assets/shaders/README.md` |
+Aucun asset externe n'est requis : les cartes sont dessinées par le code à
+partir de `assets/cards/card_definitions.json`. Les exports locaux se
+configurent avec `export_presets.cfg` (preset Linux fourni) et sont écrits dans
+`dist/`, ignoré par Git.
 
 ## 🧪 Tests & Benchmark
 
@@ -81,7 +74,7 @@ sous-dossier a un README qui décrit le format et la régénération.
 # Tests unitaires (import headless + tests des règles et des donnes)
 ./scripts/ia-modal.sh test
 
-# Benchmark local : 100 donnes reproductibles dans A1, A2 et B (CSV, sans GPU)
+# Benchmark local : 100 donnes seedées dans A1, A2 et B (CSV, sans GPU)
 ./scripts/ia-modal.sh benchmark 100 20261202
 
 # Missions IA (Modal + Freebuff), une mission à la fois
@@ -107,16 +100,14 @@ pli. Ces mesures ne suffisent pas à conclure qu'une variante est équilibrée.
 ```text
 infinite-arcana/
 ├── scripts/core/       # Moteur (deck, règles, partie, benchmark)
-├── scripts/ui/         # Interface (contrôleur, sélection, graines)
+├── scripts/ui/         # Interface (contrôleur, cartes, animation de pioche)
 ├── scripts/tools/      # Entrée CLI du benchmark
 ├── scripts/ia-modal.sh # Tests, benchmark et missions
-├── scenes/             # Scènes Godot (main)
+├── scenes/             # Scènes Godot (main, cartes)
 ├── assets/             # Placeholders : cartes, sons, polices, shaders
 ├── tests/              # Tests (test_game.gd et tests/proofs/)
-├── docs/               # Règles, feuille de route, décisions, missions
-├── LICENSE.md          # Licence propriétaire
-├── export_presets.cfg  # Presets d'export (Linux, Windows, Web)
-└── project.godot       # Projet Godot 4.6
+├── docs/               # Règles, feuille de route, missions, décisions
+└── export_presets.cfg  # Presets d'export (Linux)
 ```
 
 ## 📚 Documentation
@@ -128,7 +119,9 @@ infinite-arcana/
 - [Missions terminées](docs/MISSIONS_TERMINEES.md) — historique des missions 01–08
   et suivi des missions Mode B ;
 - [Missions IA locales](docs/missions-ia-locale/00-lire-moi.md) — fiches jouées
-  par l'orchestrateur Modal.
+  par l'orchestrateur Modal ;
+- [Missions Freebuff](docs/missions-agents/freebuff/0000-methode.md) — fiches
+  outillage et distribution.
 
 ## 🕹️ Jouabilité actuelle
 
@@ -157,11 +150,11 @@ lit ni n'affiche les jetons ; la configuration reste dans
 
 Les 30 $ sont un crédit mensuel, pas 30 heures réservées. Le tarif Modal du
 L40S est d'environ 1,95 $/h, soit environ 15 heures GPU brutes si aucun autre
-coût n'est compté ; le CPU, la mémoire et les autres projets de l'espace de travail
+coût n'est compté ; le CPU, la mémoire et les autres projets du workspace
 consomment aussi le crédit. Les missions sont estimées à 5,2 heures GPU au
 maximum théorique (environ 10,15 $ de GPU seul) : ce sont des estimations, pas
 des limites techniques. Avant usage, vérifie le budget mensuel dur de 30 $ dans
-l'espace de travail Modal, qui couvre tous ses projets. Le déploiement demandé par le
+le workspace Modal, qui couvre tous ses projets. Le déploiement demandé par le
 script arrête un conteneur après 3 heures et réduit après 3 minutes
 d'inactivité ; aucune mission n'est lancée automatiquement.
 

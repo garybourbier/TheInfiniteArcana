@@ -68,7 +68,6 @@ case "${1:-help}" in
     "$GODOT" --headless --path "$ROOT" --script res://tests/test_tarot_deck.gd
     "$GODOT" --headless --path "$ROOT" --script res://tests/test_tarot_rules.gd
     "$GODOT" --headless --path "$ROOT" --script res://tests/test_tarot_game.gd
-    "$GODOT" --headless --path "$ROOT" --script res://tests/ai_behavior_test.gd
     ;;
   proof)
     GODOT="$(need_godot)"

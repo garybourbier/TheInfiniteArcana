@@ -20,10 +20,6 @@ Pillow) et peuvent être remplacés sans toucher au code.
   `(id % 13, id // 13)`, soit l'origine `(x = (id % 13) * 140, y = (id // 13) * 240)` ;
 - ordre des identifiants : atouts 0–21, puis Cœurs 22–35, Carreaux 36–49,
   Piques 50–63, Trèfles 64–77 ;
-- **cet `id` est l'indice d'atlas, pas l'ordre interne de `TarotDeck.create_deck()`**
-  (Piques, Cœurs, Carreaux, Trèfles, atouts, Excuse). Le passage de l'identifiant
-  de carte (`spades_01`, `trump_01`, `excuse`…) vers cet indice reste à écrire
-  dans `scripts/ui/card_visual.gd` (mission 17) ;
 - couleurs : atouts violet → or, Cœurs/Carreaux rouge, Piques bleu nuit,
   Trèfles vert ; symbole de couleur et rang affichés en grand.
 

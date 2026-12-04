@@ -1,0 +1,22 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/draw_animation.gd" id="1_draw"]
+
+[node name="DrawAnimation" type="Node"]
+script = ExtResource("1_draw")
+
+[node name="PlayerHandArea" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 360.0
+offset_top = 700.0
+offset_right = 1080.0
+offset_bottom = 860.0
+
+[node name="AiHandArea" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 360.0
+offset_top = 60.0
+offset_right = 1080.0
+offset_bottom = 220.0
