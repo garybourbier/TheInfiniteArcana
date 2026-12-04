@@ -48,7 +48,7 @@ func _initialize():
 	assert(game4.leader == "player")
 	var deck4_ids = _deck_ids(game4)
 
-	assert(deck3_ids != deck4_ids)
+	assert(deck3_ids.size() == deck4_ids.size() and deck3_ids[0] != deck4_ids[0])
 
 	# Test 4: Déterminisme seed
 	var game_a = Game.new()
@@ -93,8 +93,8 @@ func _simulate_full_game(game) -> void:
 		if game.current_trick.size() == 2:
 			game.resolve_trick()
 
-func _deck_ids(game) -> Array[String]:
-	var ids: Array[String] = []
+func _deck_ids(game) -> Array:
+	var ids: Array = []
 	for card in game.active_deck:
 		ids.append(card["id"])
 	return ids

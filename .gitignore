@@ -1,30 +1,30 @@
-# Godot generated files
+# Godot
 .godot/
-/.godot-user-data/
-/.godot-config/
-.import/
-export.cfg
+.project
+*.uid
 
-# Editors and operating systems
-.idea/
-.vscode/
+# Build outputs
+build/
+export/
+
+# Benchmark outputs
+benchmark_*.csv
+benchmark_*.translation
+*.avg.translation
+*.games.translation
+*.seed.translation
+*.ties.translation
+*.csv.import
+
+# OS
 .DS_Store
 Thumbs.db
+
+# IDE
+.vscode/
+.idea/
 *.swp
 *.swo
 
-# Local secrets and exports
-.env
-*.keystore
-*.jks
-/build/
-/dist/
-/.ai-orchestrator/
-/.tools/
-/modal/.env
-
-# Temporary files
+# Logs
 *.log
-benchmark_*.csv
-*.tmp
-*.cache
