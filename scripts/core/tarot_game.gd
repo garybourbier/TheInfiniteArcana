@@ -251,6 +251,7 @@ func resolve_trick() -> Dictionary:
 	var trick_labels: Array[String] = []
 	var played_cards: Array[Dictionary] = []
 	var excuse_keeper := ""
+	var bouts_captured := {"player": [], "ai": []}
 	for play in current_trick:
 		var card: Dictionary = play["card"]
 		trick_labels.append("%s : %s" % [_player_label(play["player"]), card["label"]])
@@ -261,32 +262,52 @@ func resolve_trick() -> Dictionary:
 		points[point_owner] += int(card["points"])
 		captured[point_owner].append(card)
 		trick_points += int(card["points"])
+		
+		# Vérifier si c'est un bout (Petit, 21, Excuse)
+		if card["suit"] == "trump" and int(card["rank"]) in [1, 21]:
+			var bout_name := "Petit" if int(card["rank"]) == 1 else "21"
+			bouts_captured[play["player"]].append(bout_name)
+		elif card["suit"] == "excuse":
+			bouts_captured[play["player"]].append("Excuse")
+	
 	last_result = "%s remporte le pli (%s pts) — %s" % [_player_label(winner), Deck.points_text(trick_points), " | ".join(trick_labels)]
 	if not excuse_keeper.is_empty():
 		last_result += " (Excuse 4,5 pts conservée par %s)" % excuse_keeper
 	leader = winner
 	trick_number += 1
+	
+	# Ajouter les cartes piochées au pli
+	var player_draw := ""
+	var ai_draw := ""
+	if mode == "B" and not draw_pile.is_empty():
+		# Le gagnant du pli pioche en premier
+		if winner == "player":
+			if not draw_pile.is_empty():
+				player_hand.append(draw_pile.pop_front())
+				player_draw = player_hand[-1]["id"]
+			if not draw_pile.is_empty():
+				ai_hand.append(draw_pile.pop_front())
+				ai_draw = ai_hand[-1]["id"]
+		else:
+			if not draw_pile.is_empty():
+				ai_hand.append(draw_pile.pop_front())
+				ai_draw = ai_hand[-1]["id"]
+			if not draw_pile.is_empty():
+				player_hand.append(draw_pile.pop_front())
+				player_draw = player_hand[-1]["id"]
+	
 	trick_history.append({
 		"number": trick_number,
 		"leader": opening_player,
 		"plays": played_cards,
 		"winner": winner,
 		"points": trick_points,
-		"score_after": {"player": points["player"], "ai": points["ai"]}
+		"score_after": {"player": points["player"], "ai": points["ai"]},
+		"player_draw": player_draw,
+		"ai_draw": ai_draw,
+		"bouts_captured": bouts_captured
 	})
 	current_trick.clear()
-	if mode == "B" and not draw_pile.is_empty():
-		# Le gagnant du pli pioche en premier
-		if winner == "player":
-			if not draw_pile.is_empty():
-				player_hand.append(draw_pile.pop_front())
-			if not draw_pile.is_empty():
-				ai_hand.append(draw_pile.pop_front())
-		else:
-			if not draw_pile.is_empty():
-				ai_hand.append(draw_pile.pop_front())
-			if not draw_pile.is_empty():
-				player_hand.append(draw_pile.pop_front())
 	if player_hand.is_empty() and ai_hand.is_empty() and draw_pile.is_empty():
 		finished = true
 		if points["player"] > points["ai"]:
@@ -357,71 +378,81 @@ func _count_bouts(cards: Array) -> int:
 	return count
 
 func export_trick_history() -> Dictionary:
-	return {"mode": mode, "seed": seed, "tricks": trick_history.duplicate(true)}
+		return {"mode": mode, "seed": seed, "tricks": trick_history.duplicate(true)}
 
-# Nouvelles fonctions pour journal et replay
 func export_replay() -> Dictionary:
-	var bouts_player := []
-	var bouts_ai := []
-	for card in captured["player"]:
-		if card["suit"] == "excuse":
-			bouts_player.append("Excuse")
-		elif card["suit"] == "trump" and int(card["rank"]) == 1:
-			bouts_player.append("Petit")
-		elif card["suit"] == "trump" and int(card["rank"]) == 21:
-			bouts_player.append("21")
-	for card in captured["ai"]:
-		if card["suit"] == "excuse":
-			bouts_ai.append("Excuse")
-		elif card["suit"] == "trump" and int(card["rank"]) == 1:
-			bouts_ai.append("Petit")
-		elif card["suit"] == "trump" and int(card["rank"]) == 21:
-			bouts_ai.append("21")
-
 	var replay_data := {
 		"seed": seed,
 		"mode": mode,
 		"first_player": leader,
-		"tricks": [],
-		"final_score": points,
-		"bouts": {"player": bouts_player, "ai": bouts_ai}
+		"tricks": trick_history.duplicate(true),
+		"final_score": {"player": points["player"], "ai": points["ai"]},
+		"bouts": {"player": _count_bouts(captured["player"]), "ai": _count_bouts(captured["ai"])},
+		"duration_ms": 0
 	}
-
-	for trick in trick_history:
-		var trick_data := {
-			"number": trick["number"],
-			"leader": trick["leader"],
-			"winner": trick["winner"],
-			"trick_points": trick["points"],
-			"player_card": null,
-			"ai_card": null,
-			"bouts_captured": {"player": [], "ai": []}
-		}
-
-		if trick["plays"].size() >= 2:
-			var p_card = null
-			var a_card = null
-			for play in trick["plays"]:
-				if play["player"] == "player":
-					p_card = play["card_id"]
-				elif play["player"] == "ai":
-					a_card = play["card_id"]
-			trick_data["player_card"] = p_card
-			trick_data["ai_card"] = a_card
-
-		# Capture des bouts pour le replay (si on veut les icônes)
-		# Note: On ne peut pas facilement savoir qui a capturé quoi sans l'historique complet, 
-		# mais on peut déduire si la carte appartient au gagnant ou à l'autre.
-		# Pour l'instant, on se contente de l'essentiel pour le replay des cartes.
-
-		replay_data["tricks"].append(trick_data)
-
 	return replay_data
 
 func load_replay(replay_data: Dictionary) -> void:
-	# Cette fonction est utilisée pour charger un fichier de replay
-	# TODO: Implémenter la logique de reconstruction de l'état du jeu à partir des données de replay
-	pass
+	seed = replay_data["seed"]
+	mode = replay_data["mode"]
+	leader = replay_data["first_player"]
+	trick_history = replay_data["tricks"].duplicate(true)
+	points = replay_data["final_score"].duplicate(true)
+	captured = {"player": [], "ai": []}
+	tricks_won = {"player": 0, "ai": 0}
+	current_trick.clear()
+	finished = false
+	# Remplir le trick_history avec les données du replay
+	for trick in trick_history:
+		for play in trick["plays"]:
+			var card_id := play["card_id"]
+			var card := Deck.find_card(card_id)
+			if play["player"] == "player":
+				player_hand.append(card)
+			else:
+				ai_hand.append(card)
+			captured[play["player"]].append(card)
+			if card["suit"] == "excuse" or (card["suit"] == "trump" and int(card["rank"]) in [1, 21]):
+				tricks_won[play["player"]] += 1
+
+# Nouvelles fonctions pour journal et replay
+func export_replay() -> Dictionary:
+	var replay_data := {
+		"seed": seed,
+		"mode": mode,
+		"first_player": leader,
+		"tricks": trick_history.duplicate(true),
+		"final_score": {"player": points["player"], "ai": points["ai"]},
+		"bouts": {"player": _count_bouts(captured["player"]), "ai": _count_bouts(captured["ai"])},
+		"duration_ms": 0
+	}
+	return replay_data
+
+func load_replay(replay_data: Dictionary) -> void:
+	# Réinitialiser l'état du jeu
+	trick_history.clear()
+	points = {"player": 0, "ai": 0}
+	tricks_won = {"player": 0, "ai": 0}
+	captured = {"player": [], "ai": []}
+	player_hand.clear()
+	ai_hand.clear()
+	draw_pile.clear()
+	current_trick.clear()
+	finished = false
+	trick_number = 0
+	
+	# Recréer l'état à partir des données du replay
+	seed = replay_data["seed"]
+	mode = replay_data["mode"]
+	leader = replay_data["first_player"]
+	
+	# Remplir le trick_history avec les données du replay
+	for trick in replay_data["tricks"]:
+		trick_history.append(trick)
+	
+	# Mettre à jour les scores et autres états
+	points["player"] = replay_data["final_score"]["player"]
+	points["ai"] = replay_data["final_score"]["ai"]
 
 # --- Synchronisation réseau (mission 0014) --------------------------------
 # L'état complet d'une donne se décrit par serialize_state() et se restaure par

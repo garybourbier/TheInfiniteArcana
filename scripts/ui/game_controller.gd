@@ -67,17 +67,17 @@ var help_overlay: ColorRect
 var help_label: Label
 var history_overlay: ColorRect
 var replay_overlay: ColorRect
-var replay_controller: ReplayController
-var replay_status_label: Label
-var replay_controls_container: VBoxContainer
-var busy := false
-var deal_generation := 0
-var seed_rng := RandomNumberGenerator.new()
-var current_seed := 0
-var player_hand: Array = []
-var ai_hand: Array = []
-var play_buttons: Array = []
-var audio_feedback: Node
+	var replay_controller: ReplayController
+	var replay_status_label: Label
+	var replay_controls_container: VBoxContainer
+	var busy := false
+	var deal_generation := 0
+	var seed_rng := RandomNumberGenerator.new()
+	var current_seed := 0
+	var player_hand: Array = []
+	var ai_hand: Array = []
+	var play_buttons: Array = []
+	var audio_feedback: Node
 
 func _ready() -> void:
 	seed_rng.randomize()
@@ -226,7 +226,7 @@ func _build_interface() -> void:
 	seed_row.add_child(new_deal_button)
 	var replay_button := Button.new()
 	replay_button.text = tr("Rejouer cette graine")
-	replay_button.pressed.connect(_on_replay_pressed)
+	replay_button.pressed.connect(_on_replay_export_pressed)
 	_a11y(replay_button, replay_button.text, "Relancer la donne avec la graine affichée")
 	seed_row.add_child(replay_button)
 
@@ -293,6 +293,20 @@ func _build_interface() -> void:
 	help_button.pressed.connect(open_rules_help)
 	_a11y(help_button, help_button.text, "Ouvrir l'aide des règles (F1 ou H)")
 	hand_header.add_child(help_button)
+	
+	# Bouton d'exportation du replay
+	var export_button := Button.new()
+	export_button.text = tr("Exporter cette donne")
+	export_button.pressed.connect(_on_export_pressed)
+	_a11y(export_button, export_button.text, "Exporter le journal de la donne actuelle")
+	hand_header.add_child(export_button)
+
+	var replay_button := Button.new()
+	replay_button.text = tr("Rejouer cette graine")
+	replay_button.pressed.connect(_on_replay_export_pressed)
+	_a11y(replay_button, replay_button.text, "Relancer la donne avec la graine affichée")
+	hand_header.add_child(replay_button)
+
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size.y = 178
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
@@ -308,6 +322,78 @@ func _build_interface() -> void:
 	footer.add_theme_color_override("font_color", _color("text_dim"))
 	_a11y(footer, footer.text)
 	page.add_child(footer)
+	
+	# Création de l'overlay de replay
+	replay_overlay = ColorRect.new()
+	replay_overlay.color = _overlay_color()
+	replay_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	replay_overlay.visible = false
+	replay_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(replay_overlay)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	replay_overlay.add_child(center)
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(600, 400)
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = _color("panel")
+	panel_style.border_color = _color("panel_border_gold")
+	panel_style.set_border_width_all(2)
+	panel_style.set_corner_radius_all(14)
+	panel.add_theme_stylebox_override("panel", panel_style)
+	center.add_child(panel)
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 14)
+	panel.add_child(content)
+	
+	replay_status_label = Label.new()
+	replay_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	replay_status_label.add_theme_font_size_override("font_size", 20)
+	replay_status_label.add_theme_color_override("font_color", _color("accent"))
+	content.add_child(replay_status_label)
+	
+	var controls := HBoxContainer.new()
+	controls.alignment = BoxContainer.ALIGNMENT_CENTER
+	controls.add_theme_constant_override("separation", 10)
+	content.add_child(controls)
+	
+	var prev_button := Button.new()
+	prev_button.text = tr("Précédent")
+	prev_button.pressed.connect(func(): replay_controller.prev_step())
+	_a11y(prev_button, prev_button.text, "Revenir à l'étape précédente")
+	controls.add_child(prev_button)
+	
+	var play_pause_button := Button.new()
+	play_pause_button.text = tr("Lecture")
+	play_pause_button.pressed.connect(func(): 
+		if replay_controller.is_replaying:
+			replay_controller.pause()
+			play_pause_button.text = tr("Lecture")
+		else:
+			replay_controller.play()
+			play_pause_button.text = tr("Pause")
+	)
+	_a11y(play_pause_button, play_pause_button.text, "Démarrer ou mettre en pause le replay")
+	controls.add_child(play_pause_button)
+	
+	var next_button := Button.new()
+	next_button.text = tr("Suivant")
+	next_button.pressed.connect(func(): replay_controller.next_step())
+	_a11y(next_button, next_button.text, "Passer à l'étape suivante")
+	controls.add_child(next_button)
+	
+	var close_button := Button.new()
+	close_button.text = tr("Fermer")
+	close_button.pressed.connect(func(): 
+		replay_overlay.visible = false
+		replay_controller.stop_replay()
+	)
+	_a11y(close_button, close_button.text, "Fermer le replay")
+	controls.add_child(close_button)
+	
+	replay_controls_container = VBoxContainer.new()
+	content.add_child(replay_controls_container)
+	
 	_build_summary_overlay()
 	_build_history_overlay()
 	_build_help_overlay()
@@ -762,6 +848,47 @@ func _suit_name(suit: String) -> String:
 		"trump": return tr("Atout")
 		"excuse": return tr("Excuse")
 	return suit
+
+func _on_export_pressed() -> void:
+	if not game.finished:
+		return
+	
+	var replay_data := game.export_replay()
+	var json_string := JSON.stringify(replay_data)
+	
+	# Créer le dossier s'il n'existe pas
+	var save_dir := "user://infinite_arcana/replays"
+	if not DirAccess.dir_exists_absolute(save_dir):
+		DirAccess.make_dir_recursive_absolute(save_dir)
+	
+	# Générer un nom de fichier basé sur la graine et le mode
+	var timestamp := Time.get_unix_time_from_system()
+	var filename := "seed_%d_%s_%d.json" % [game.seed, game.mode, timestamp]
+	var filepath := save_dir + "/" + filename
+	
+	# Écrire le fichier
+	var file := FileAccess.open(filepath, FileAccess.WRITE)
+	if file != null:
+		file.store_string(json_string)
+		file.close()
+		print("Replay exporté vers : ", filepath)
+	else:
+		print("Erreur lors de l'écriture du fichier de replay")
+
+func _on_replay_export_pressed() -> void:
+	if not game.finished:
+		return
+	
+	var replay_data := game.export_replay()
+	
+	# Créer le contrôleur de replay
+	replay_controller = ReplayController.new()
+	add_child(replay_controller)
+	replay_controller.setup_replay(replay_data)
+	
+	# Afficher l'overlay de replay
+	replay_overlay.visible = true
+	replay_controller.start_replay(replay_data)
 
 func _on_trick_ended(winner_is_player: bool) -> void:
 	# Ordre : gagnant pioche en premier

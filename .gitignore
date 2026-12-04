@@ -3,6 +3,9 @@
 .project
 *.uid
 
+# Godot binary (trop gros pour GitHub)
+.tools/
+
 # Build outputs
 build/
 export/
