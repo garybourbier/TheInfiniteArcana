@@ -14,7 +14,7 @@
 5. **Variante B — rythme et ordre de pioche** : piocher après chaque pli ou
    après chaque carte jouée ? Le gagnant du pli doit-il piocher en premier ou
    dans un ordre fixe (joueur puis IA) ?
-6. **Premier entameur** : le joueur entame-t-il toujours le premier pli de la
+6. **Entame du premier pli** : le joueur entame-t-il toujours le premier pli de la
    donne, ou faut-il alterner / tirer au sort ?
 7. **Décompte final** : compter uniquement les points, ou donner aussi une
    valeur aux plis, aux bouts et au contrôle des séries ?

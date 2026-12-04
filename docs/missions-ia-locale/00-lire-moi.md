@@ -33,7 +33,7 @@ fois avec `scripts/ia-modal.sh modal-pull` si nécessaire.
 Les missions (01-17) représentent environ **9,5 heures GPU d'estimation** si elles
 utilisent toute leur durée : à environ 1,95 $/h, environ 18,50 $ de GPU brut,
 plus CPU/mémoire. Ce ne sont pas des plafonds techniques. Modal applique le
-crédit mensuel au workspace, partagé avec tes autres projets. Règle un budget
+crédit mensuel à l'espace de travail, partagé avec tes autres projets. Règle un budget
 dur mensuel de 30 $ dans Modal ; le déploiement du script règle 3 minutes
 d'inactivité et 3 heures maximum par conteneur. Vérifie le coût après chaque
 mission.

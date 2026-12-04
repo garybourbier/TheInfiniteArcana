@@ -13,8 +13,8 @@ Le règlement fédéral couvre 3, 4 et 5 joueurs. Le 1 contre 1 d'Infinite Arcan
 est une variante créée pour explorer le duel : aucune prétention de conformité
 officielle. Les points sont simplement remportés par le gagnant du pli ; le
 joueur qui pose l'Excuse garde ses 4,5 points, mais ne gagne pas le pli avec
-cette carte. Pas d'enchères, chien, contrat, appel au Roi ni primes dans ce
-premier test.
+cette carte. Pas d'enchères, de chien, de contrat, d'appel au Roi ni de primes
+dans ce premier test.
 
 ## Règles partagées
 

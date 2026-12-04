@@ -1,8 +1,8 @@
 class_name TarotRules
 extends RefCounted
 
-## Two-player prototype rules derived from French tarot obligations.
-## Duel-specific adaptations are documented in docs/REGLES_DUEL.md.
+## Règles du prototype à deux joueurs, dérivées des obligations du tarot français.
+## Les adaptations propres au duel sont documentées dans docs/REGLES_DUEL.md.
 
 static func legal_indices(hand: Array, current_trick: Array) -> Array[int]:
 	var legal: Array[int] = []
@@ -29,8 +29,8 @@ static func legal_indices(hand: Array, current_trick: Array) -> Array[int]:
 				if int(hand[i]["rank"]) > int(lead["rank"]):
 					overtrumps.append(i)
 			if not overtrumps.is_empty():
-				return overtrumps
-		return following_suit
+				return _with_excuse(overtrumps, hand)
+		return _with_excuse(following_suit, hand)
 
 	var trumps: Array[int] = []
 	for i in hand.size():
@@ -51,8 +51,18 @@ static func legal_indices(hand: Array, current_trick: Array) -> Array[int]:
 		if int(hand[i]["rank"]) > highest_trump:
 			overtrumps.append(i)
 	if not overtrumps.is_empty():
-		return overtrumps
-	return trumps
+		return _with_excuse(overtrumps, hand)
+	return _with_excuse(trumps, hand)
+
+## L'Excuse est jouable à tout moment : elle dispense de fournir la couleur
+## demandée et de couper ou surcouper à l'atout.
+static func _with_excuse(legal: Array[int], hand: Array) -> Array[int]:
+	var result: Array[int] = legal.duplicate()
+	for i in hand.size():
+		if hand[i]["suit"] == "excuse" and not result.has(i):
+			result.append(i)
+	result.sort()
+	return result
 
 static func winner_index(card_a: Dictionary, card_b: Dictionary) -> int:
 	if card_a["suit"] == "excuse" and card_b["suit"] == "excuse":

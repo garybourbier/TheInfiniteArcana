@@ -65,6 +65,10 @@ case "${1:-help}" in
     export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$ROOT/.godot-config}"
     "$GODOT" --headless --path "$ROOT" --quit-after 1
     "$GODOT" --headless --path "$ROOT" --script res://tests/test_game.gd
+    "$GODOT" --headless --path "$ROOT" --script res://tests/test_tarot_deck.gd
+    "$GODOT" --headless --path "$ROOT" --script res://tests/test_tarot_rules.gd
+    "$GODOT" --headless --path "$ROOT" --script res://tests/test_tarot_game.gd
+    "$GODOT" --headless --path "$ROOT" --script res://tests/ai_behavior_test.gd
     ;;
   proof)
     GODOT="$(need_godot)"

@@ -157,7 +157,7 @@ func resolve_trick() -> Dictionary:
 		trick_points += int(card["points"])
 	last_result = "%s remporte le pli (%s pts) — %s" % [_player_label(winner), Deck.points_text(trick_points), " | ".join(trick_labels)]
 	if not excuse_keeper.is_empty():
-		last_result += " (Excuse 4.5 pts conservée par %s)" % excuse_keeper
+		last_result += " (Excuse 4,5 pts conservée par %s)" % excuse_keeper
 	leader = winner
 	trick_number += 1
 	trick_history.append({
