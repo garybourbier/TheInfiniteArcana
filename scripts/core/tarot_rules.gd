@@ -1,8 +1,8 @@
 class_name TarotRules
 extends RefCounted
 
-## Two-player prototype rules derived from French tarot obligations.
-## Duel-specific adaptations are documented in docs/REGLES_DUEL.md.
+## Règles du prototype à deux joueurs, dérivées des obligations du tarot français.
+## Les adaptations propres au duel sont documentées dans docs/REGLES_DUEL.md.
 
 static func legal_indices(hand: Array, current_trick: Array) -> Array[int]:
 	var legal: Array[int] = []
