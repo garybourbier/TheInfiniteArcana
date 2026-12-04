@@ -1,39 +1,44 @@
-; Infinite Arcana prototype project
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
 config_version=5
 
+[accessibility]
+
+reduced_motion=false
+
 [application]
+
 config/name="The Infinite Arcana — Duel prototype"
 config/description="Prototype 2D jouable de duel de tarot contre une IA"
+config/version="0.8.0-prototype"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.png"
-config/version="0.8.0-prototype"
 
 [display]
+
 window/size/viewport_width=1440
 window/size/viewport_height=900
 window/size/window_width_override=1280
 window/size/window_height_override=800
 window/stretch/mode="canvas_items"
 
-[rendering]
-renderer/rendering_method="gl_compatibility"
-renderer/rendering_method.mobile="gl_compatibility"
-textures/default_filters/use_nearest_mipmap_filter=false
-textures/canvas_textures/default_texture_filter=0
-textures/vram_compression/import_etc2_astc=true
-environment/defaults/default_clear_color=Color(0.025, 0.02, 0.035, 1)
-
 [internationalization]
 
+locale/translations=PackedStringArray("res://translations/en.po", "res://translations/fr.po", "res://translations/es.po", "res://translations/de.po", "res://translations/it.po", "res://translations/pt.po", "res://translations/ru.po", "res://translations/zh.po", "res://translations/ja.po", "res://translations/ko.po", "res://translations/ar.po", "res://translations/hi.po", "res://translations/bn.po", "res://translations/pa.po", "res://translations/jv.po", "res://translations/ms.po", "res://translations/tl.po", "res://translations/vi.po", "res://translations/th.po", "res://translations/id.po", "res://translations/tr.po", "res://translations/pl.po", "res://translations/nl.po", "res://translations/el.po", "res://translations/he.po", "res://translations/fa.po", "res://translations/ur.po", "res://translations/sw.po", "res://translations/yo.po", "res://translations/ig.po", "res://translations/la.po", "res://translations/grc.po", "res://translations/non.po", "res://translations/ca.po", "res://translations/eu.po", "res://translations/gl.po", "res://translations/oc.po", "res://translations/wa.po", "res://translations/fy.po", "res://translations/br.po", "res://translations/co.po", "res://translations/sc.po", "res://translations/vec.po", "res://translations/sr.po", "res://translations/hr.po", "res://translations/bs.po", "res://translations/sl.po", "res://translations/mk.po", "res://translations/bg.po", "res://translations/ro.po", "res://translations/hu.po", "res://translations/cs.po", "res://translations/sk.po", "res://translations/et.po", "res://translations/lv.po", "res://translations/lt.po", "res://translations/fi.po", "res://translations/sv.po", "res://translations/da.po", "res://translations/no.po", "res://translations/nn.po", "res://translations/is.po", "res://translations/fo.po", "res://translations/sq.po", "res://translations/hy.po", "res://translations/ka.po", "res://translations/az.po", "res://translations/kk.po", "res://translations/ky.po", "res://translations/uz.po", "res://translations/tg.po", "res://translations/tk.po", "res://translations/mn.po")
 locale/fallback="fr"
 locale/list=PackedStringArray("en", "fr", "es", "de", "it", "pt", "ru", "zh", "ja", "ko", "ar", "hi", "bn", "pa", "jv", "ms", "tl", "vi", "th", "id", "tr", "pl", "nl", "el", "he", "fa", "ur", "sw", "yo", "ig", "la", "grc", "non", "ca", "eu", "gl", "oc", "wa", "fy", "br", "co", "sc", "vec", "sr", "hr", "bs", "sl", "mk", "bg", "ro", "hu", "cs", "sk", "et", "lv", "lt", "fi", "sv", "da", "no", "nn", "is", "fo", "sq", "hy", "ka", "az", "kk", "ky", "uz", "tg", "tk", "mn")
-locale/translations=PackedStringArray("res://translations/en.po", "res://translations/fr.po", "res://translations/es.po", "res://translations/de.po", "res://translations/it.po", "res://translations/pt.po", "res://translations/ru.po", "res://translations/zh.po", "res://translations/ja.po", "res://translations/ko.po", "res://translations/ar.po", "res://translations/hi.po", "res://translations/bn.po", "res://translations/pa.po", "res://translations/jv.po", "res://translations/ms.po", "res://translations/tl.po", "res://translations/vi.po", "res://translations/th.po", "res://translations/id.po", "res://translations/tr.po", "res://translations/pl.po", "res://translations/nl.po", "res://translations/el.po", "res://translations/he.po", "res://translations/fa.po", "res://translations/ur.po", "res://translations/sw.po", "res://translations/yo.po", "res://translations/ig.po", "res://translations/la.po", "res://translations/grc.po", "res://translations/non.po", "res://translations/ca.po", "res://translations/eu.po", "res://translations/gl.po", "res://translations/oc.po", "res://translations/wa.po", "res://translations/fy.po", "res://translations/br.po", "res://translations/co.po", "res://translations/sc.po", "res://translations/vec.po", "res://translations/sr.po", "res://translations/hr.po", "res://translations/bs.po", "res://translations/sl.po", "res://translations/mk.po", "res://translations/bg.po", "res://translations/ro.po", "res://translations/hu.po", "res://translations/cs.po", "res://translations/sk.po", "res://translations/et.po", "res://translations/lv.po", "res://translations/lt.po", "res://translations/fi.po", "res://translations/sv.po", "res://translations/da.po", "res://translations/no.po", "res://translations/nn.po", "res://translations/is.po", "res://translations/fo.po", "res://translations/sq.po", "res://translations/hy.po", "res://translations/ka.po", "res://translations/az.po", "res://translations/kk.po", "res://translations/ky.po", "res://translations/uz.po", "res://translations/tg.po", "res://translations/tk.po", "res://translations/mn.po")
 
-[audio]
+[rendering]
 
-buses/default_bus_layout="res://default_bus_layout.tres"
-
-[accessibility]
-
-reduced_motion=false
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.025, 0.02, 0.035, 1)
