@@ -1,21 +1,25 @@
 # AI Orchestrator TODO
 
-Updated: 2026-12-05T10:19:53
+Updated: 2026-12-05T10:21:22
 
 - [x] Mission 17 — Cartes visuelles de base (placeholder art)
+- [x] Mission 21 — Son & musique
+- [x] Mission 28 — Préparation release
+- [x] [EPINGLEE] mission 17 : sa preuve passe
+- [x] Vérification de l'intégrité des règles du Mode B
+- [x] Test manuel de 10 parties complètes en Mode B
+- [x] Validation de tous les tests unitaires
+- [x] Revue finale des documents et code
+- [x] Mise à jour de la roadmap
 - [x] Mission 18 — Révision finale
 - [x] Mission 19 — Amélioration gameplay
-- [x] Mission 20 — Graphismes cartes
-- [x] Mission 21 — Son & musique
 - [x] Mission 22 — UI/UX polish
 - [x] Mission 23 — Performance optimisation
 - [x] Mission 24 — Modding API
 - [x] Mission 25 — Localisation i18n
 - [x] Mission 26 — Accessibilité complète
 - [x] Mission 27 — Sauvegarde cloud
-- [x] Mission 28 — Préparation release
 - [x] scripts/ia-modal.sh test
-- [x] Tous tests passent, nouvelles règles Mode B couvertes, validation manuelle
 - [x] Vérifier que le contenu de l'aide est correct
 - [x] Vérifier le fonctionnement du bouton "Règles complètes"
 - [x] Mission 14 — Aide règles contextuelle in-game
@@ -33,4 +37,3 @@ Updated: 2026-12-05T10:19:53
 - [x] help_overlay.gd: keyboard shortcuts
 - [x] Vérifier la navigation entre onglets
 - [x] Vérifier que H/F1 ouvre l'overlay
-- [x] [EPINGLEE] mission 17 : sa preuve passe
