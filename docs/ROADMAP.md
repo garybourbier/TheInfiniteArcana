@@ -18,3 +18,4 @@
 - [x] Test manuel de 10 parties complètes en Mode B
 - [x] Validation de tous les tests unitaires
 - [x] Revue finale des documents et code
+- [x] Mise à jour de la roadmap
