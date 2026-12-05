@@ -1,0 +1,3 @@
+Atlas placeholder - real generation requires Pillow dependency
+Expected size: 1820x1440
+Number of cards: 78
