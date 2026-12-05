@@ -1,0 +1,120 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+=== Visual Regression Tests ===
+[PASS] Atlas : grille de 13 x 6 cellules
+[PASS] Atlas : image 1820 x 1440 conforme au JSON
+[PASS] Atlas : cellules de 140 x 240
+[PASS] Définitions : 78 cartes
+[PASS] 78 sprites chargés
+[PASS] Régions de sprite non vides
+[PASS] Carte 00 : 140 x 240
+[PASS] Carte 01 : 140 x 240
+[PASS] Carte 02 : 140 x 240
+[PASS] Carte 03 : 140 x 240
+[PASS] Carte 04 : 140 x 240
+[PASS] Carte 05 : 140 x 240
+[PASS] Carte 06 : 140 x 240
+[PASS] Carte 07 : 140 x 240
+[PASS] Carte 08 : 140 x 240
+[PASS] Carte 09 : 140 x 240
+[PASS] Carte 10 : 140 x 240
+[PASS] Carte 11 : 140 x 240
+[PASS] Carte 12 : 140 x 240
+[PASS] Carte 13 : 140 x 240
+[PASS] Carte 14 : 140 x 240
+[PASS] Carte 15 : 140 x 240
+[PASS] Carte 16 : 140 x 240
+[PASS] Carte 17 : 140 x 240
+[PASS] Carte 18 : 140 x 240
+[PASS] Carte 19 : 140 x 240
+[PASS] Carte 20 : 140 x 240
+[PASS] Carte 21 : 140 x 240
+[PASS] Carte 22 : 140 x 240
+[PASS] Carte 23 : 140 x 240
+[PASS] Carte 24 : 140 x 240
+[PASS] Carte 25 : 140 x 240
+[PASS] Carte 26 : 140 x 240
+[PASS] Carte 27 : 140 x 240
+[PASS] Carte 28 : 140 x 240
+[PASS] Carte 29 : 140 x 240
+[PASS] Carte 30 : 140 x 240
+[PASS] Carte 31 : 140 x 240
+[PASS] Carte 32 : 140 x 240
+[PASS] Carte 33 : 140 x 240
+[PASS] Carte 34 : 140 x 240
+[PASS] Carte 35 : 140 x 240
+[PASS] Carte 36 : 140 x 240
+[PASS] Carte 37 : 140 x 240
+[PASS] Carte 38 : 140 x 240
+[PASS] Carte 39 : 140 x 240
+[PASS] Carte 40 : 140 x 240
+[PASS] Carte 41 : 140 x 240
+[PASS] Carte 42 : 140 x 240
+[PASS] Carte 43 : 140 x 240
+[PASS] Carte 44 : 140 x 240
+[PASS] Carte 45 : 140 x 240
+[PASS] Carte 46 : 140 x 240
+[PASS] Carte 47 : 140 x 240
+[PASS] Carte 48 : 140 x 240
+[PASS] Carte 49 : 140 x 240
+[PASS] Carte 50 : 140 x 240
+[PASS] Carte 51 : 140 x 240
+[PASS] Carte 52 : 140 x 240
+[PASS] Carte 53 : 140 x 240
+[PASS] Carte 54 : 140 x 240
+[PASS] Carte 55 : 140 x 240
+[PASS] Carte 56 : 140 x 240
+[PASS] Carte 57 : 140 x 240
+[PASS] Carte 58 : 140 x 240
+[PASS] Carte 59 : 140 x 240
+[PASS] Carte 60 : 140 x 240
+[PASS] Carte 61 : 140 x 240
+[PASS] Carte 62 : 140 x 240
+[PASS] Carte 63 : 140 x 240
+[PASS] Carte 64 : 140 x 240
+[PASS] Carte 65 : 140 x 240
+[PASS] Carte 66 : 140 x 240
+[PASS] Carte 67 : 140 x 240
+[PASS] Carte 68 : 140 x 240
+[PASS] Carte 69 : 140 x 240
+[PASS] Carte 70 : 140 x 240
+[PASS] Carte 71 : 140 x 240
+[PASS] Carte 72 : 140 x 240
+[PASS] Carte 73 : 140 x 240
+[PASS] Carte 74 : 140 x 240
+[PASS] Carte 75 : 140 x 240
+[PASS] Carte 76 : 140 x 240
+[PASS] Carte 77 : 140 x 240
+[PASS] 78 cartes visuellement distinctes
+[PASS] Dos de carte : 140 x 240
+[PASS] Dos de carte : motif non vide
+[PASS] Dos distinct des 78 faces
+[PASS] Positions : chaque carte sur sa cellule de grille
+[PASS] Positions : 78 cellules sans chevauchement
+[PASS] Positions : toutes les régions dans l'atlas
+[PASS] Familles : 22 atouts et 14 cartes par couleur
+[PASS] Types : 22 majeurs, 16 honneurs, 40 nombres
+[PASS] Noms : chaque carte est nommée
+[PASS] Correspondance avec TarotDeck
+[PASS] Rendus : 78 cartes comparées aux références (1 % de tolérance)
+[PASS] Main : 18 cartes alignées comparées
+[PASS] Scène carte : card_placeholder.tscn présente
+[PASS] Scène carte : scène chargeable
+[PASS] Scène carte : TextureRect trouvé
+[PASS] Scène carte : texture plein cadre
+[PASS] Scène carte : étirement complet
+[PASS] Scène carte : région de la carte 00 appliquée
+[PASS] Écran 1440 x 900 : 18 cartes de 75.9 x 130.1 px
+[PASS] Écran 1440 x 900 : rendu de la main comparé
+[PASS] Écran 1280 x 800 : 18 cartes de 67.5 x 115.7 px
+[PASS] Écran 1280 x 800 : rendu de la main comparé
+[PASS] Écran 800 x 600 : 18 cartes de 42.2 x 72.3 px
+[PASS] Écran 800 x 600 : rendu de la main comparé
+[PASS] Shader card_draw.gdshader chargé
+[PASS] Shader card_draw.gdshader cible les cartes 2D
+[PASS] Shader card_hover.gdshader chargé
+[PASS] Shader card_hover.gdshader cible les cartes 2D
+[PASS] Animation de pioche : uniforme progress
+[PASS] Animation de pioche : liseré doré
+[PASS] Survol : uniforme hover_amount
+=== Results: 116 passed, 0 failed ===

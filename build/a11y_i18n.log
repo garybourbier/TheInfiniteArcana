@@ -1,0 +1,115 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+=== Accessibility & Localization Tests ===
+[INFO] Godot 4.6.3-stable (official) — locale fr_FR — 73 langues attendues
+[PASS] Action ui_accept mappée
+[PASS] Action ui_cancel mappée
+[PASS] Action ui_up mappée
+[PASS] Action ui_down mappée
+[PASS] Action ui_left mappée
+[PASS] Action ui_right mappée
+[PASS] Raccourci sort_hand (1 touche(s))
+[PASS] Raccourci toggle_help (2 touche(s))
+[PASS] Raccourci toggle_log (1 touche(s))
+[PASS] F1 ouvre l'aide
+[PASS] Échap ferme l'aide
+[PASS] J ouvre le journal des plis
+[PASS] Échap ferme le journal
+[PASS] Des contrôles focusables existent
+[PASS] Tous les contrôles interactifs sont focusables
+[PASS] Contrôles visibles focusables
+[PASS] Ordre de tabulation complet
+[PASS] Chaque contrôle focusable a un accessibility_name
+[PASS] Des descriptions complètent les libellés
+[PASS] La main est construite (18 cartes)
+[PASS] Chaque carte a un nom et un tooltip
+[PASS] Contraste text/background >= 4.5
+[PASS] Contraste text/panel >= 4.5
+[PASS] Contraste text_dim/background >= 4.5
+[PASS] Contraste text_dim/panel >= 4.5
+[PASS] Contraste status/panel >= 4.5
+[PASS] Contraste accent/background >= 3.0
+[PASS] Contraste card_text/card_face >= 4.5
+[PASS] Le fond des surcouches est opaque
+[PASS] Aucune couleur littérale hors palette
+[PASS] La palette couvre fond, panneau, texte et accent
+[PASS] Chaque contrôle a un indicateur de focus visible
+[PASS] Réglage accessibility/reduced_motion déclaré
+[PASS] Animation de pioche normale (0,6 s)
+[PASS] Animation coupée quand reduced_motion
+[PASS] locale/list déclare 73 langues
+[PASS] locale/list correspond au catalogue attendu
+[PASS] Direction d'écriture correcte pour chaque langue
+[PASS] La langue de repli est le français
+[PASS] Les 73 fichiers .po existent
+[PASS] Complétude >= 90 %% pour chaque langue
+[PASS] Aucune traduction vide
+[PASS] Chaque catalogue porte les 6 clés d'interface
+[PASS] tr("Fermer") est traduit en en
+[PASS] tr("Fermer") est traduit en fr
+[PASS] tr("Fermer") est traduit en de
+[PASS] tr("Fermer") est traduit en ru
+[PASS] tr("Fermer") est traduit en ar
+[PASS] tr("Fermer") est traduit en ja
+[PASS] Formes plurielles en : 2
+[PASS] En-tête Plural-Forms en (nplurals=2)
+[PASS] Formes plurielles fr : 2
+[PASS] En-tête Plural-Forms fr (nplurals=2)
+[PASS] Formes plurielles ru : 4
+[PASS] En-tête Plural-Forms ru (nplurals=4)
+[PASS] Formes plurielles ar : 6
+[PASS] En-tête Plural-Forms ar (nplurals=6)
+[PASS] Formes plurielles pl : 4
+[PASS] En-tête Plural-Forms pl (nplurals=4)
+[PASS] Anglais : 1 et 5 diffèrent
+[PASS] Français : 1 et 5 diffèrent
+[PASS] Russe : one/few/many distincts
+[PASS] Arabe : au moins 4 catégories distinctes
+[PASS] Polonais : 1/2/5 distincts
+[PASS] Police chargée pour LATN
+[PASS] Glyphe é rendu en LATN
+[PASS] Police chargée pour CYRL
+[PASS] Glyphe Ж rendu en CYRL
+[PASS] Police chargée pour GREK
+[PASS] Glyphe Ω rendu en GREK
+[PASS] Police chargée pour ARAB
+[PASS] Glyphe ع rendu en ARAB
+[PASS] Police chargée pour HEBR
+[PASS] Glyphe א rendu en HEBR
+[PASS] Police chargée pour THAI
+[PASS] Glyphe ก rendu en THAI
+[PASS] Police chargée pour DEVA
+[PASS] Glyphe अ rendu en DEVA
+[PASS] Police chargée pour BENG
+[PASS] Glyphe ব rendu en BENG
+[PASS] Police chargée pour GURU
+[PASS] Glyphe ਅ rendu en GURU
+[PASS] Police chargée pour ARM
+[PASS] Glyphe Ա rendu en ARM
+[PASS] Police chargée pour GEOR
+[PASS] Glyphe ქ rendu en GEOR
+[PASS] Police chargée pour HAN
+[PASS] Glyphe 漢 rendu en HAN
+[PASS] Police chargée pour HANG
+[PASS] Glyphe 한 rendu en HANG
+[PASS] Tous les glyphes du catalogue sont couverts
+[PASS] Langue ar reconnue RTL
+[PASS] Mise en page RTL en ar
+[PASS] Titre aligné à droite en ar
+[PASS] Police de l'écriture appliquée en ar
+[PASS] Langue he reconnue RTL
+[PASS] Mise en page RTL en he
+[PASS] Titre aligné à droite en he
+[PASS] Police de l'écriture appliquée en he
+[PASS] Langue fa reconnue RTL
+[PASS] Mise en page RTL en fa
+[PASS] Titre aligné à droite en fa
+[PASS] Police de l'écriture appliquée en fa
+[PASS] Langue ur reconnue RTL
+[PASS] Mise en page RTL en ur
+[PASS] Titre aligné à droite en ur
+[PASS] Police de l'écriture appliquée en ur
+[PASS] Mise en page LTR en français
+[PASS] Titre aligné à gauche en français
+[PASS] Aucun texte d'interface écrit hors tr()
+=== Results: 110 passed, 0 failed ===

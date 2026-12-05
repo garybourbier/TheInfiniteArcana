@@ -1,0 +1,142 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+=== Modding API Tests ===
+[PASS] Mod loader: discovers dir
+[PASS] Mod loader: returns array
+[PASS] Mod loader: no error on fresh dir
+[PASS] Mod loader: finds manifest.json
+[PASS] Mod loader: keeps manifest dir
+[PASS] Mod loader: reads fields
+[PASS] Mod loader: finds flat .json
+[PASS] Deck mod: loads
+[PASS] Deck mod: 78 cards
+[PASS] Deck mod: major arcana 22
+[PASS] Deck mod: minor arcana 56
+[PASS] Deck mod: suits complete
+[PASS] Deck mod: type and id
+[PASS] Deck mod: Le Mat is the excuse
+[PASS] Deck mod: 21 is a trump
+[PASS] Deck mod: majors score 9
+[PASS] Deck mod: minor court points
+[PASS] Custom deck: game accepts mod
+[PASS] Custom deck: game deck size 78
+[PASS] Custom deck: hands 18/18
+[PASS] Custom deck: talon 42
+[PASS] Custom deck: dealt from mod
+[PASS] Custom deck: hand completes
+[PASS] Custom deck: score conserved
+[PASS] Custom deck: refuses empty mod
+[PASS] Custom deck: cleared
+[PASS] Rules mod: loads
+[PASS] Rules mod: 3 players
+[PASS] Rules mod: hand size 24
+[PASS] Rules mod: talon size 6
+[PASS] Rules mod: scoring accessible
+[PASS] Rules mod: declarations
+[PASS] Rules mod: excuse rule
+[PASS] Rules mod: not a duel
+[PASS] Rules mod: applied to game
+[PASS] Rules mod: declared players exposed
+[PASS] Rules mod: engine keeps 2 seats
+[PASS] Rules mod: game keeps the variant
+[PASS] Rules mod: 3p variant leaves the duel deal
+[PASS] Rules mod: duel variant loads
+[PASS] Rules mod: duel hand 24
+[PASS] Rules mod: duel talon 30
+[PASS] Rules mod: duel deal keeps 78
+[PASS] Rules mod: duel completes
+[PASS] Rules mod: refuses null
+[PASS] AI mod: loads
+[PASS] AI mod: source kept
+[PASS] AI mod: marked safe
+[PASS] AI mod: instantiates
+[PASS] AI mod: has choose_move
+[PASS] AI mod: name and version
+[PASS] AI mod: extends AIBase
+[PASS] AI mod: returns valid move
+[PASS] AI mod: plays lowest trump
+[PASS] AI mod: falls back to first legal
+[PASS] AI mod: real legal move
+[PASS] AI mod: without choose_move refused
+[PASS] AI mod: refusal explained
+[PASS] Theme mod: loads
+[PASS] Theme mod: 4 colors
+[PASS] Theme mod: colors
+[PASS] Theme mod: assets
+[PASS] Theme mod: sounds
+[PASS] Theme mod: font
+[PASS] Theme mod: applied globally
+[PASS] Theme mod: global palette
+[PASS] Theme mod: global asset
+[PASS] Theme mod: global sound
+[PASS] Theme mod: global font
+[PASS] Theme mod: reset
+WARNING: thème theme_partial : couleur invalide pour bad (pas-une-couleur)
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] get_colors (res://scripts/modding/theme_mod.gd:17)
+         [1] test_theme_mod (res://tests/modding_api_test.gd:395)
+         [2] _initialize (res://tests/modding_api_test.gd:530)
+[PASS] Theme mod: invalid color skipped
+WARNING: thème theme_partial : couleur invalide pour bad (pas-une-couleur)
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] get_colors (res://scripts/modding/theme_mod.gd:17)
+         [1] test_theme_mod (res://tests/modding_api_test.gd:396)
+         [2] _initialize (res://tests/modding_api_test.gd:530)
+[PASS] Theme mod: right color kept
+WARNING: ThemeManager : rules_3players n'est pas un thème
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] apply_theme (res://scripts/modding/theme_manager.gd:20)
+         [1] test_theme_mod (res://tests/modding_api_test.gd:400)
+         [2] _initialize (res://tests/modding_api_test.gd:530)
+[PASS] Theme mod: refuses other types
+[PASS] Dep resolution: 3 mods ordered
+[PASS] Dep resolution: base_deck first
+[PASS] Dep resolution: halloween_skin after base
+[PASS] Dep resolution: ai_pack independent
+[PASS] Dep resolution: no error
+[PASS] Missing dep: refused
+[PASS] Missing dep: explained
+[PASS] Dependency cycle: refused
+[PASS] Dependency cycle: explained
+[PASS] Dep resolution: unknown id refused
+[PASS] Sandbox: blocks file access
+[PASS] Sandbox: no mod object
+[PASS] Sandbox: error names the sandbox
+[PASS] Sandbox: scan reports unsafe
+[PASS] Sandbox: scan gives a reason
+[PASS] Sandbox: OS access refused
+[PASS] Sandbox: path escape refused
+[PASS] Sandbox: preload refused
+[PASS] Sandbox: clean script accepted
+[PASS] Sandbox: extends normalized
+[PASS] Versioning: latest 2.0.0-beta
+[PASS] Versioning: compatible range
+[PASS] Versioning: prerelease excluded
+[PASS] Versioning: prerelease when named
+[PASS] Versioning: exact match
+[PASS] Versioning: upper bound
+[PASS] Versioning: no match
+[PASS] Versioning: unknown id
+[PASS] Versioning: duplicate version ignored
+[PASS] Versioning: no duplicate stored
+[PASS] Versioning: bad semver refused
+[PASS] Semver: 1.10.0 after 1.9.0
+[PASS] Semver: release after prerelease
+[PASS] Semver: prerelease numeric order
+[PASS] Semver: short version accepted
+[PASS] Versioning: 1.10 latest over 1.9
+[PASS] Export: mod loaded
+[PASS] Export: creates zip
+[PASS] Export: zip exists
+[PASS] Export: readable archive
+[PASS] Export: has manifest.json
+[PASS] Export: has assets
+[PASS] Export: asset bytes intact
+[PASS] Export: manifest valid
+[PASS] Export: manifest keeps id
+[PASS] Export: manifest keeps cards
+[PASS] Export: refuses null mod
+=== Results: 120 passed, 0 failed ===

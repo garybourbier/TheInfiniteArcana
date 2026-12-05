@@ -1,0 +1,81 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+=== Multiplayer Sync Tests ===
+[INFO] Godot 4.6.3-stable (official) — graines [12345, 42, 999999, -1] — mode B, difficulté hard
+[PASS] Deterministic seed 12345: same moves
+[PASS] Deterministic seed 12345: same final state
+[PASS] Deterministic seed 12345: full hand
+[PASS] Deterministic seed 42: same moves
+[PASS] Deterministic seed 42: same final state
+[PASS] Deterministic seed 42: full hand
+[PASS] Deterministic seed 999999: same moves
+[PASS] Deterministic seed 999999: same final state
+[PASS] Deterministic seed 999999: full hand
+[PASS] Deterministic seed -1: same moves
+[PASS] Deterministic seed -1: same final state
+[PASS] Deterministic seed -1: full hand
+[PASS] Different seeds: different games
+[PASS] Seed 0 stored as-is (random hand)
+[PASS] State serialized
+[PASS] State: 78 cards accounted for
+[PASS] Deserialized: same seed
+[PASS] Deserialized: same trick
+[PASS] Deserialized: same scores
+[PASS] Deserialized: same hands
+[PASS] Deserialized: same memory
+[PASS] Deserialized: same trick history
+[PASS] Deserialized: same checksum
+[PASS] State JSON: parses
+[PASS] State JSON roundtrip: same checksum
+[PASS] After one more trick: clone and remote agree
+[PASS] Message join: valid JSON
+[PASS] Message join: roundtrip
+[PASS] Message join: compact
+[PASS] Message ready: valid JSON
+[PASS] Message ready: roundtrip
+[PASS] Message ready: compact
+[PASS] Message play_card: valid JSON
+[PASS] Message play_card: roundtrip
+[PASS] Message play_card: compact
+[PASS] Message trick_end: valid JSON
+[PASS] Message trick_end: roundtrip
+[PASS] Message trick_end: compact
+[PASS] Message hand_end: valid JSON
+[PASS] Message hand_end: roundtrip
+[PASS] Message hand_end: compact
+[PASS] Message game_end: valid JSON
+[PASS] Message game_end: roundtrip
+[PASS] Message game_end: compact
+[PASS] Message sync_request: valid JSON
+[PASS] Message sync_request: roundtrip
+[PASS] Message sync_request: compact
+[PASS] Message sync_response: valid JSON
+[PASS] Message sync_response: roundtrip
+[PASS] Message sync_response: compact
+[PASS] Message sync_response+state: valid JSON
+[PASS] Message sync_response+state: checksum survives
+[PASS] Latency: every trick delivered late
+[PASS] Latency: each delayed trick converged
+[PASS] Latency sim: scores match
+[PASS] Latency sim: hands empty
+[PASS] Latency sim: final states converge
+[PASS] Latency sim: client really progressed
+[PASS] Reconciliation: identical before divergence
+[PASS] Divergence detected
+[PASS] Reconciliation works
+[PASS] Reconciliation: same scores
+[PASS] Reconciliation: same hands
+[PASS] Reconciliation over JSON
+[PASS] Post-reconciliation: next trick identical
+[PASS] Spectators: 15/15 tricks synced
+[PASS] Spectators did not play for the server
+[PASS] Spectator 0 synced
+[PASS] Spectator 1 synced
+[PASS] Spectator 2 synced
+[PASS] Replay: every trick exported
+[PASS] Replay moves match
+[PASS] Replay states match trick by trick
+[PASS] Replay export cards match
+[PASS] Replay final state matches
+[PASS] Replay: export carries the seed
+=== Results: 76 passed, 0 failed ===

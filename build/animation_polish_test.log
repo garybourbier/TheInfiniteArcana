@@ -1,0 +1,123 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+=== Card Animation Polish Tests ===
+[INFO] Godot 4.6.3-stable (official) — 4 scènes d'effets, 6 sons
+[PASS] Draw tween exists
+[PASS] Draw anim: has position track
+[PASS] Draw anim: has scale track
+[PASS] Draw anim: has rotation track
+[PASS] Draw anim: ease-out back
+[PASS] Draw tween: ease out
+[PASS] Draw tween: transition back or elastic
+[PASS] Draw anim: duration 0.4-0.6 s
+[PASS] Card glow shader loads
+[PASS] Draw anim: completes
+[PASS] Flip: starts face down
+[PASS] Flip: rotation Y ~180°
+[PASS] Flip: scale X positive
+[PASS] Flip: duration 0.3-0.5 s
+[PASS] Flip: face revealed
+[PASS] Flip: no animation left
+[PASS] Card reached target
+[PASS] Card arc: rises above start
+[PASS] Card arc: peak stays bounded
+[PASS] Card arc: no animation left
+[PASS] Hand: five cards
+[PASS] Hand: card leaves
+[PASS] Hand: card reached target
+[PASS] Hand: arc above start
+[PASS] Hand: neighbours untouched
+[PASS] Trick: four cards
+[PASS] Trick: first card already moving
+[PASS] Trick: last card waits (stagger)
+[PASS] Trick: stagger delay > 0
+[PASS] Trick: ease in quart
+[PASS] Trick: all cards collected
+[PASS] Trick: converge on winner
+[PASS] Four effects declared
+[PASS] Particles trick_win: scene exists
+[PASS] Particles trick_win: emits >= 20
+[PASS] Particles trick_win: lifetime > 0.5 s
+[PASS] Particles trick_win: one-shot
+[PASS] Particles trick_win: replayable
+[PASS] Particles card_draw: scene exists
+[PASS] Particles card_draw: emits >= 8
+[PASS] Particles card_draw: lifetime > 0.5 s
+[PASS] Particles card_draw: one-shot
+[PASS] Particles card_draw: replayable
+[PASS] Particles trump_play: scene exists
+[PASS] Particles trump_play: emits >= 15
+[PASS] Particles trump_play: lifetime > 0.5 s
+[PASS] Particles trump_play: one-shot
+[PASS] Particles trump_play: replayable
+[PASS] Particles excuse_play: scene exists
+[PASS] Particles excuse_play: emits >= 30
+[PASS] Particles excuse_play: lifetime > 0.5 s
+[PASS] Particles excuse_play: one-shot
+[PASS] Particles excuse_play: replayable
+[PASS] Shake: three presets
+[PASS] Shake excuse: started
+[PASS] Shake excuse: intensity
+[PASS] Shake excuse: decays
+[PASS] Shake excuse: stopped
+[PASS] Shake petit_bout: started
+[PASS] Shake petit_bout: intensity
+[PASS] Shake petit_bout: decays
+[PASS] Shake petit_bout: stopped
+[PASS] Shake chelem: started
+[PASS] Shake chelem: intensity
+[PASS] Shake chelem: decays
+[PASS] Shake chelem: stopped
+[PASS] Bus SFX déclaré
+[PASS] Bus UI déclaré
+[PASS] Bus Music déclaré
+[PASS] Audio draw: file exists
+[PASS] Audio draw: length 0.28 in [0.10, 0.50]
+[PASS] Audio draw: bus SFX
+[PASS] Audio draw: plays on SFX
+[PASS] Audio play_card: file exists
+[PASS] Audio play_card: length 0.14 in [0.05, 0.30]
+[PASS] Audio play_card: bus SFX
+[PASS] Audio play_card: plays on SFX
+[PASS] Audio win_trick: file exists
+[PASS] Audio win_trick: length 0.55 in [0.30, 1.00]
+[PASS] Audio win_trick: bus SFX
+[PASS] Audio win_trick: plays on SFX
+[PASS] Audio illegal_move: file exists
+[PASS] Audio illegal_move: length 0.16 in [0.10, 0.20]
+[PASS] Audio illegal_move: bus UI
+[PASS] Audio illegal_move: plays on UI
+[PASS] Audio game_end_win: file exists
+[PASS] Audio game_end_win: length 2.60 in [2.00, 5.00]
+[PASS] Audio game_end_win: bus Music
+[PASS] Audio game_end_win: plays on Music
+[PASS] Audio game_end_lose: file exists
+[PASS] Audio game_end_lose: length 1.60 in [1.00, 3.00]
+[PASS] Audio game_end_lose: bus Music
+[PASS] Audio game_end_lose: plays on Music
+[PASS] Hover: scale up
+[PASS] Hover: glow on
+[PASS] Hover: glow shader wired
+[PASS] Hover exit: back to normal
+[PASS] Hover exit: glow off
+[PASS] Press: scale down
+[PASS] Release: scale back up
+[PASS] Focus: visible glow
+[PASS] Focus exit: glow off
+[PASS] Drag: ghost created
+[PASS] Drag: ghost offset zero
+[PASS] Drag: ghost follows
+[PASS] Drag end: ghost removed
+[PASS] Cancel: flip running
+[PASS] Cancel: only travel remains
+[PASS] Cancel: new target reached
+[PASS] Cancel: no leaked animation
+[PASS] Cancel: flip settled face up
+[PASS] Cancel: scale restored
+[PASS] Reduced motion: flip instant
+[PASS] Reduced motion: travel instant
+=== Results: 114 passed, 0 failed ===
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2663)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:810)

@@ -1,0 +1,119 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+=== Integration & Release Validation ===
+[INFO] Godot 4.6.3-stable (official) — 16 cœurs
+[PASS] Fresh: detects first run
+[PASS] Fresh: profile created
+[PASS] Fresh: defaults set
+[PASS] Fresh: profile v2 written
+[PASS] Fresh: profile file on disk
+[PASS] Fresh: Mode A1 completes
+[PASS] Fresh: A1 plays its 18 tricks
+[PASS] Fresh: auto-save works
+[PASS] Fresh: auto-save keeps the game
+[PASS] Fresh: slot listed
+[PASS] Fresh: Mode B hard completes
+[PASS] Fresh: B plays fewer tricks than its talon
+[PASS] Fresh: stats updated
+[PASS] Fresh: stats coherent
+[PASS] Fresh: best score is the better game
+[PASS] Save/Load: mid-game reached
+[PASS] Save/Load: written
+[PASS] Save/Load: read back
+[PASS] Save/Load: seed preserved
+[PASS] Save/Load: mode preserved
+[PASS] Save/Load: trick preserved
+[PASS] Save/Load: scores preserved
+[PASS] Save/Load: AI memory preserved
+[PASS] Save/Load: difficulty preserved
+[PASS] Save/Load: state checksum preserved
+[PASS] Save/Load: completable
+[PASS] Save/Load: same final checksum as an uninterrupted replay
+[PASS] Replay: recorded
+[PASS] Replay: has moves
+[PASS] Replay: one snapshot per move
+[PASS] Replay: seed recorded
+[PASS] Replay: mode recorded
+[PASS] Replay: moves carry card ids
+[PASS] Replay: moves carry state checksums
+[PASS] Replay: saved
+[PASS] Replay: loaded
+[PASS] Replay over JSON: same move count
+[PASS] Replay over JSON: same cards
+[PASS] Replay over JSON: same seed and mode
+[PASS] Replay: every step reproduces the state
+[PASS] Replay: final state matches
+[PASS] Replay: final scores match
+[PASS] Settings: written
+[PASS] Settings: video fs
+[PASS] Settings: video res
+[PASS] Settings: video vsync
+[PASS] Settings: audio master
+[PASS] Settings: audio sfx
+[PASS] Settings: gameplay hints
+[PASS] Settings: gameplay confirm
+[PASS] Settings: a11y reduced
+[PASS] Settings: a11y contrast
+[PASS] Settings: a11y font
+[PASS] Settings: missing sections fall back to defaults
+[PASS] i18n: 8 languages have a translation
+[PASS] i18n: each language uses its own translation
+[PASS] i18n: switching back to French
+[PASS] A11y: reduced motion declared
+[PASS] A11y: draw animation lasts 0.6 s
+[PASS] A11y: reduced motion active
+[PASS] A11y: reduced motion cuts every animation
+[PASS] A11y: setting restored for the next run
+[PASS] Export: presets file exists
+[PASS] Export: has Linux preset
+[PASS] Export: Linux runnable
+[PASS] Export: Linux writes its artifact
+[PASS] Export: has Windows preset
+[PASS] Export: Windows runnable
+[PASS] Export: Windows writes its artifact
+[PASS] Export: has macOS preset
+[PASS] Export: macOS runnable
+[PASS] Export: macOS writes its artifact
+[PASS] Export: has Web preset
+[PASS] Export: Web runnable
+[PASS] Export: Web writes its artifact
+[PASS] Export: 4 runnable presets
+[PASS] Build: main scene exists
+[PASS] Build: project.godot exists
+[PASS] Build: export_presets.cfg exists
+[PASS] Build: main scene is declared
+[PASS] Build: Linux artifact readable
+[INFO] Build: Linux — 67.8 Mo — sha256 2c78919325d7f29fa7607287c7c1eeac367ea4c94e7b8b6f5f4c6b20492f73d0
+[PASS] Build: Windows artifact readable
+[INFO] Build: Windows — 99.8 Mo — sha256 bc626fef558bbe737c70cb21f6e3b7168c62f1831df64ebffa3d4359b356ceef
+[PASS] Build: macOS artifact readable
+[INFO] Build: macOS — 61.4 Mo — sha256 75258a4925bd6cb577519f1503b609030995746bd4e0f16ce02998aebe864e50
+[PASS] Build: Web artifact readable
+[INFO] Build: Web — 0.0 Mo — sha256 f0c1ef6512c70a5f31540a7d215d299877ff8a014afcb276d8d6a38fdbce15ff
+[INFO] Build: 4/4 artefacts présents sur ce poste
+[PASS] Determinism: seed 1 computed
+[PASS] Determinism: seed 1, two runs agree
+[PASS] Determinism: seed 42 computed
+[PASS] Determinism: seed 42, two runs agree
+[PASS] Determinism: seed 12345 computed
+[PASS] Determinism: seed 12345, two runs agree
+[PASS] Determinism: seed 999999 computed
+[PASS] Determinism: seed 999999, two runs agree
+[PASS] Determinism: cloud round trip accepted
+[PASS] Determinism: cloud round trip reproduces the state
+[PASS] Determinism: cloud export checksum is text
+[INFO] Perf: 7800 coups, 100 donnes — coup médian 0.11 ms, p99 0.19 ms — donne médiane 8.8 ms, p99 9.7 ms
+[PASS] Perf: median move < 16 ms (60 FPS)
+[PASS] Perf: p99 move < 50 ms
+[PASS] Perf: median Mode B hard game < 50 ms
+[PASS] Perf: p99 Mode B hard game < 200 ms
+[INFO] Memory: 500 donnes Mode B — delta +0.0 Mo
+[PASS] Memory: delta < 100 MB
+[PASS] Paths: user:// works
+[PASS] Paths: data intact
+[PASS] Paths: written under user://
+[PASS] Paths: profile survives accents
+[PASS] Paths: replay saved
+[PASS] Paths: replay intact across sessions
+[PASS] Paths: preset export paths are relative
+=== Results: 107 passed, 0 failed ===

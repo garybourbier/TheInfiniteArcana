@@ -1,0 +1,60 @@
+    - # Temporary files
+    - *.log
+    + # Temporary files
+    + *.log
+    + benchmark_*.csv
+  • Edit build/agents/freebuff-faites.txt
+    - FAIT 0009
+    -
+    + FAIT 0009
+    + FAIT 0010
+    +
+
+  $ rm -f benchmark_*.csv
+  set +e
+  ./scripts/ia-modal.sh benchmark 10 20261203 2>&1 | grep -q 'PASS\|bench' && echo "PREUVE OK" || echo "PREUVE ECHEC"
+  scripts/benchmark_local.sh 10 20261203 B hard normal >/dev/null 2>&1; echo "script exit=$?"; ls benchmark_B_20261203_10.csv
+  git status --short
+  tail -3 build/agents/freebuff-faites.txt
+  rm -f benchmark_*.csv (2m timeout)
+  PREUVE OK
+  script exit=0
+  benchmark_B_20261203_10.csv
+   M .gitignore
+   M scripts/core/benchmark_runner.gd
+  Show 5 more lines
+
+  • Thinking
+    Done. Summarize. Mention the CSV row count nuance (one aggregated row per mode, so mode B = header + 1 line, unlike the fiche's "10 lignes + header"). Mention stale doc item 5 in ORTHOGRAPHE that I left
+    untouched. Also note that `ia-modal.sh benchmark` proof now passes because run_benchmark prints "Benchmark:" and "PASS".
+
+  Mission 0010 terminée —  FAIT 0010  est inscrit dans  build/agents/freebuff-faites.txt .
+
+  Ce qui a été fait
+  -  scripts/benchmark_local.sh  (exécutable) : benchmark Godot headless sans Modal, arguments  count seed mode diff1 diff2 , validation des entrées,  XDG_*  locaux, et repli sur  ./.tools/godot  quand  godot  n'est
+  pas dans le  PATH  (convention déjà utilisée par  scripts/ia-modal.sh ).
+  -  scripts/tools/run_benchmark.gd  : accepte désormais  count seed mode diff1 diff2 , affiche une ligne  Benchmark: … , écrit  benchmark_<mode>_<seed>_<count>.csv  à la racine du projet et termine par  PASS — … .
+  Sans mode explicite, il conserve l'ancien rapport A1/A2/B sur stdout.
+  -  scripts/core/benchmark_runner.gd  :  generate_csv(count, seed, mode, diff1, diff2)  ; un mode précis ne produit que sa ligne, les difficultés pilotent le choix simulé de chaque camp ( easy  = premier coup légal,
+   normal  =  ai_choose_index ,  hard  =  ai_choose_index_hard , ou  ai_choose_index_mode_b  en mode B). Les valeurs par défaut ( "" ,  hard ,  normal ) gardent le comportement A1/A2/B attendu par les tests existants.
+  -  .gitignore  :  benchmark_*.csv , puisque le script écrit ses rapports à la racine.
+
+  Vérifications réellement lancées
+  -  scripts/benchmark_local.sh 10 20261203 B hard normal  → exit 0, CSV  benchmark_B_20261203_10.csv  créé et relu par le script.
+  -  ./scripts/ia-modal.sh benchmark 10 20261203 | grep -q 'PASS\|bench'  →  OK  (la preuve échouait avant la mission, la sortie ne contenait ni  PASS  ni  bench ).
+  -  res://tests/proofs/test_benchmark.gd  →  PASS — simulateur CSV seedé pour A1/A2/B .
+
+  À noter
+  - Le CSV reste agrégé : une ligne par mode, donc le mode  B  donne en-tête + 1 ligne, et non les « 10 lignes + header » indicatives de la fiche. Passer à une ligne par donne changerait le schéma CSV et casserait le
+  test de reproductibilité existant ; je n'ai pas pris cette liberté.
+  -  docs/ORTHOGRAPHE.md  (point 5) affirme encore que  scripts/benchmark_local.sh  n'existe pas ; je n'y ai pas touché, ce constat relevant de la mission 0009.
+
+                                                                                                                                                                                                         ⎘ • 1m 13s • △▽   ▄
+ 40.3K (4%)                                                                                                                                                                                                  ✕ End session
+╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                                                                                                          │
+│  ▍Enter a coding task or / for commands                                                                                                                                                                                  │
+│                                                                                                                                                                                                                          │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+ DeepSeek V4.1 Flash Fast • high · ~/Projets/TheInfiniteArcana/infinite-arcana · /model to change · Chat: Mission freebuff 0010 benchmark local
+ ← for history · ? for help

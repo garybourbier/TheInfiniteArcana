@@ -1,0 +1,102 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+=== AI Tournament/Ladder Tests ===
+[PASS] Registry: 6 AIs registered
+[PASS] Registry: get by id
+[PASS] Registry: unknown id
+[PASS] Registry: metadata
+[PASS] Registry: list all
+[PASS] Registry: ids order kept
+[PASS] Registry: duplicate id refused
+[PASS] Registry: null agent refused
+[PASS] Registry: create from spec
+[PASS] Registry: create keeps params
+[PASS] Registry: unregister
+[PASS] Match: returns result
+[PASS] Match: has winner
+[PASS] Match: winner is 0, 1 or draw
+[PASS] Match: has scores
+[PASS] Match: has moves
+[PASS] Match: moves carry card ids
+[PASS] Match: has seed
+[PASS] Match: duration recorded
+[PASS] Match: completed legally
+[PASS] Match: score conserved
+[PASS] Match: same seed replays the same game
+[PASS] Match: explicit seed kept
+[PASS] Match: modes agree
+[PASS] Round-robin: 24 matches
+[PASS] Round-robin: standings
+[PASS] Round-robin: progress complete
+[PASS] Standing has fields
+[PASS] Standing counts all matches
+[PASS] Standing records are coherent
+[PASS] Standing has fields
+[PASS] Standing counts all matches
+[PASS] Standing records are coherent
+[PASS] Standing has fields
+[PASS] Standing counts all matches
+[PASS] Standing records are coherent
+[PASS] Standing has fields
+[PASS] Standing counts all matches
+[PASS] Standing records are coherent
+[PASS] Standings sorted by points
+[PASS] Round-robin: 6 matches per AI per seat
+[PASS] Elimination: 8 → 4 → 2 → 1
+[PASS] Elimination: round 1 has 4 matches
+[PASS] Elimination: round 2 has 2 matches
+[PASS] Elimination: final has 1 match
+[PASS] Elimination: champion crowned
+[PASS] Elimination: champion won the final
+[PASS] Elimination: 3rd place match
+[PASS] Elimination: 3rd place decided
+[PASS] Elimination: 8 matches (7 + 3rd place)
+[PASS] ELO: ratings initialised
+[PASS] ELO: unknown id defaults
+[PASS] ELO: winner gains
+[PASS] ELO: loser loses
+[PASS] ELO: sum conserved
+[PASS] ELO: draw adjusts both
+[PASS] ELO: draw is symmetric
+[PASS] ELO: history tracked
+[PASS] ELO: history has delta
+[PASS] ELO: history names the opponent
+[PASS] ELO: upsets raise the underdog
+[PASS] Series: 100 matches
+[PASS] Series: 100 results kept
+[PASS] Series: winrate recorded
+[PASS] Series: every match accounted
+[PASS] Series: confidence interval
+[PASS] CI: lower < winrate < upper
+[PASS] Significance: p-value computed
+[PASS] Significance: p-value is exact for 100/100
+[PASS] Significance: strong beats weak
+[PASS] Series: winrate favours the strong AI
+[PASS] Tournament: 24 matches scheduled
+[PASS] Tournament save: has progress
+[PASS] Tournament save: has results
+[PASS] Tournament save: keeps agents
+[PASS] Tournament save: not complete
+[PASS] Tournament resume: same progress
+[PASS] Tournament resume: same results
+[PASS] Tournament completed after resume
+[PASS] Tournament completed: 24 results
+[PASS] Tournament completed: progress 1.0
+[PASS] Export CSV: has header
+[PASS] Export CSV: has data rows
+[PASS] Export CSV: one row per match
+[PASS] Export JSON: valid
+[PASS] Export JSON: has metadata
+[PASS] Export JSON: has matches
+[PASS] Export JSON: has standings
+[PASS] Export JSON: metadata has agents
+[PASS] Export JSON: metadata has mode
+[PASS] Export JSON: standings coherent
+[PASS] Config: mode B
+[PASS] Config: scoring
+[PASS] Config: tiebreakers
+[PASS] Config: matches_per_pairing honoured
+[PASS] Config: custom points scored
+[PASS] Config: draws refused leaves a decisive winner
+[PASS] Config: custom seed policy
+=== Results: 98 passed, 0 failed ===

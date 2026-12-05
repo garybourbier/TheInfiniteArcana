@@ -1,0 +1,96 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+=== Save/Load System Tests ===
+[INFO] Godot 4.6.3-stable (official) — dossier user://saves/test/
+[PASS] Save game: game in progress
+[PASS] Save game: returns data
+[PASS] Save game: versioned
+[PASS] Save game: file write
+[PASS] Load game: file parses
+[PASS] Load game: accepted
+[PASS] Load game: seed match
+[PASS] Load game: trick match
+[PASS] Load game: current player match
+[PASS] Load game: scores match
+[PASS] Load game: hands match
+[PASS] Load game: AI memory match
+[PASS] Load game: difficulty match
+[PASS] Load game: mode match
+[PASS] Load game: state checksum match
+[PASS] Load game: next trick identical
+[PASS] Load game: empty data refused
+[PASS] Load game: future version refused
+[PASS] Profile: saved
+[PASS] Profile: loads
+[PASS] Profile: name match
+[PASS] Profile: stats match
+[PASS] Profile: prefs match
+[PASS] Profile: unlocks match
+[PASS] Profile: version saved
+[PASS] Profile: last save stamped
+[PASS] Migration: profile loads
+[PASS] Migration: version added
+[PASS] Migration: stats converted
+[PASS] Migration: games played summed
+[PASS] Migration: prefs mapped
+[PASS] Migration: volume carried
+[PASS] Migration: defaults for new fields
+[PASS] Migration: unlocks defaulted
+[PASS] Migration: name kept
+[PASS] Replay: file write
+[PASS] Replay: loads
+[PASS] Replay: seed match
+[PASS] Replay: moves count
+[PASS] Replay: moves count matches tricks
+[PASS] Replay: final scores
+[PASS] Replay: winner
+[PASS] Replay verification: every move applied
+[PASS] Replay verification: final state
+[PASS] Replay verification: final scores
+[PASS] Settings: saved
+[PASS] Settings: video
+[PASS] Settings: audio
+[PASS] Settings: gameplay
+[PASS] Settings: a11y
+[PASS] Settings: defaults when missing
+[PASS] Corrupted JSON: returns null
+[PASS] Missing file: returns null
+[PASS] Non-object JSON: returns null
+[PASS] Future version: handled gracefully
+[PASS] Slot 0: saved
+[PASS] Slot 0: seed stored
+[PASS] Slot 1: saved
+[PASS] Slot 1: seed stored
+[PASS] Slot 2: saved
+[PASS] Slot 2: seed stored
+[PASS] Slots: 3 saved
+[PASS] Slot 0: loads
+[PASS] Slot 0: seed 100
+[PASS] Slot 1: loads
+[PASS] Slot 1: seed 101
+[PASS] Slot 2: loads
+[PASS] Slot 2: seed 102
+[PASS] Slots: only slot files listed
+[PASS] Delete slot: removed
+[PASS] Delete slot: 2 remain
+[PASS] Delete slot: slot 1 gone
+[PASS] Delete slot: slot 2 kept
+[PASS] Delete slot: missing is a no-op
+[PASS] Cloud export: no absolute paths
+[PASS] Cloud export: has seed
+[PASS] Cloud export: has moves
+[PASS] Cloud export: has timestamp
+[PASS] Cloud export: moves played
+[PASS] Cloud export: JSON portable
+[PASS] Cloud import: accepted
+[PASS] Cloud import: seed match
+[PASS] Cloud import: same mode
+[PASS] Cloud import: same scores
+[PASS] Cloud import: same state
+[PASS] Cloud import over JSON: accepted
+[PASS] Cloud import over JSON: same state
+[PASS] Cloud import: empty refused
+[PASS] Saves dir created
+[PASS] Replays dir created
+[PASS] Manager keeps default dir
+=== Results: 91 passed, 0 failed ===
