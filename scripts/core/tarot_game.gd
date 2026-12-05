@@ -135,7 +135,7 @@ func get_game_mode() -> String:
 
 func set_announcement(player_level: int) -> void:
 	player_announcement = player_level
-	announced_bouts = Annonces._get_expected_bouts(player_level, 0)
+	announced_bouts = Annonces.get_expected_bouts(player_level)
 
 func get_announcement() -> int:
 	return player_announcement
