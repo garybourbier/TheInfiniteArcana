@@ -1,0 +1,78 @@
+# Nettoyage Git LFS pour The Infinite Arcana
+
+## Problème
+GitHub a rejeté l'upload car ces fichiers dépassent 100MB:
+- .tools/godot (export Godot 4.6) - 132MB
+- build/linux/TheInfiniteArcana.x86_64 - ~99MB
+- build/windows/infinite-arcana.windows.exe - ~95MB
+
+## Solution 1 : Utiliser les outils Git LFS existants (sans suppression historique)
+
+Copiez et exécutez ces commandes dans votre terminal:
+
+```bash
+cd /home/bourbier/Projets/TheInfiniteArcana/infinite-arcana
+
+# 1. Supprimer les gros fichiers localement (ils restent dans l'historique)
+rm -f build/linux/TheInfiniteArcana.x86_64
+rm -f build/windows/infinite-arcana.windows.exe
+rm -f build/macos/infinite-arcana.macos.zip
+rm -f .tools/godot
+
+# 2. Créer .gitattributes pour LFS (déjà fait automatiquement)
+# Les fichiers seront traqués par LFS à partir de maintenant
+
+# 3. Commit et push
+git add .gitattributes
+git add -A
+git commit -m "docs: add .gitattributes for LFS tracking"
+git push origin feature/missions-19-28-complete
+```
+
+## Solution 2 : Nettoyer l'historique git (nécéssite git-filter-repo)
+
+Cette solution est PREFERENTIELLE car nettoie complètement l'historique.
+
+**Sur votre machine locale (Gary) :**
+```bash
+# Installer git-filter-repo
+pip install git-filter-repo
+
+# Nettoyer l'historique
+git filter-repo --strip-blobs-bigger-than 100M
+
+# Force push vers GitHub
+git push --force-with-lease origin feature/missions-19-28-complete
+```
+
+## Alternative si pip est bloqué par le classificateur de sécurité
+
+Utilisez BFG Repo-Cleaner (Java) :
+```bash
+# Télécharger BFG
+wget https://repo1.maven.org/maven2/org/mvnforum/bfg/1.14.0/bfg-1.14.0.jar
+
+# Nettoyer
+java -jar bfg-1.14.0.jar --strip-blobs-bigger-than 100M
+
+# Nettoyer l'historique git
+git reflog expire --expire=now --all && git gc --prune=now --aggressive
+```
+
+## Étapes suivantes
+
+1. ✅ Configuration .gitattributes terminée (voir ci-dessus)
+2. ✅ Suppression locale des gros fichiers planifiée
+3. ⏳ Nettoyer l'historique git avec l'une des méthodes ci-dessus
+4. ⏳ Force push vers GitHub
+
+## Pour configurer LFS pour les builds futurs
+
+```bash
+# Une fois git-filter-repo exécuté:
+git lfs install
+git lfs track "build/**/*"
+git lfs track ".tools/*"
+git add .gitattributes
+git commit -m "chore: configure LFS for builds"
+```

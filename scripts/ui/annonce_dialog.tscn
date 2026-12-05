@@ -1,0 +1,122 @@
+[gd_scene load_steps=2 format=3 uid://b3q9v7f1k2m3p]
+
+[ext_resource type="Script" path="res://scripts/ui/annonce_dialog.gd" id="1_sc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.1, 0.1, 0.15, 0.95)
+border_color = Color(0.8, 0.6, 0.2, 1)
+border_width_bottom = 2
+border_width_left = 2
+border_width_right = 2
+border_width_top = 2
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(0.2, 0.15, 0.05, 0.9)
+border_color = Color(0.9, 0.7, 0.3, 1)
+border_width_bottom = 2
+border_width_left = 2
+border_width_right = 2
+border_width_top = 2
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(0.15, 0.1, 0.05, 0.9)
+border_color = Color(0.7, 0.5, 0.2, 1)
+border_width_bottom = 1
+border_width_left = 1
+border_width_right = 1
+border_width_top = 1
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+
+[node name="AnnonceDialog" type="WindowDialog" instance=InstancePlaceholder_1]
+layout_mode = 3
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -100
+offset_bottom = -100
+title = "Annonce"
+hide_on_close = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 3
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20
+offset_top = 20
+offset_right = -20
+offset_bottom = -20
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer"]
+text = "Choisissez votre annonce"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.95, 0.85, 0.5, 1)
+
+[node name="InfoLabel" type="Label" parent="VBoxContainer"]
+text = "PETITE: 1x  |  GARDE: 2x  |  GARDE SANS: 4x  |  GARDE CONTRE: 6x"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.7, 0.6, 0.4, 1)
+
+[node name="ButtonContainer" type="HBoxContainer" parent="VBoxContainer"]
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="PetiteBtn" type="Button" parent="ButtonContainer"]
+text = "PETITE"
+theme_override_styleboxes/normal = SubResource("StyleBoxFlat_2")
+theme_override_styleboxes/hover = SubResource("StyleBoxFlat_2")
+theme_override_styleboxes/pressed = SubResource("StyleBoxFlat_3")
+theme_override_font_sizes/font_size = 16
+custom_minimum_size = Vector2(120, 50)
+
+[node name="GardeBtn" type="Button" parent="ButtonContainer"]
+text = "GARDE"
+theme_override_styleboxes/normal = SubResource("StyleBoxFlat_2")
+theme_override_styleboxes/hover = SubResource("StyleBoxFlat_2")
+theme_override_styleboxes/pressed = SubResource("StyleBoxFlat_3")
+theme_override_font_sizes/font_size = 16
+custom_minimum_size = Vector2(120, 50)
+
+[node name="GardeSansBtn" type="Button" parent="ButtonContainer"]
+text = "GARDE SANS"
+theme_override_styleboxes/normal = SubResource("StyleBoxFlat_2")
+theme_override_styleboxes/hover = SubResource("StyleBoxFlat_2")
+theme_override_styleboxes/pressed = SubResource("StyleBoxFlat_3")
+theme_override_font_sizes/font_size = 16
+custom_minimum_size = Vector2(140, 50)
+
+[node name="GardeContreBtn" type="Button" parent="ButtonContainer"]
+text = "GARDE CONTRE"
+theme_override_styleboxes/normal = SubResource("StyleBoxFlat_2")
+theme_override_styleboxes/hover = SubResource("StyleBoxFlat_2")
+theme_override_styleboxes/pressed = SubResource("StyleBoxFlat_3")
+theme_override_font_sizes/font_size = 16
+custom_minimum_size = Vector2(160, 50)
+
+[node name="PassBtn" type="Button" parent="ButtonContainer"]
+text = "PASSE"
+theme_override_styleboxes/normal = SubResource("StyleBoxFlat_1")
+theme_override_styleboxes/hover = SubResource("StyleBoxFlat_1")
+theme_override_styleboxes/pressed = SubResource("StyleBoxFlat_3")
+theme_override_font_sizes/font_size = 16
+custom_minimum_size = Vector2(100, 50)
+
+[node name="CancelBtn" type="Button" parent="VBoxContainer"]
+text = "Annuler"
+theme_override_styleboxes/normal = SubResource("StyleBoxFlat_1")
+theme_override_styleboxes/hover = SubResource("StyleBoxFlat_1")
+theme_override_styleboxes/pressed = SubResource("StyleBoxFlat_3")
+theme_override_font_sizes/font_size = 16
+custom_minimum_size = Vector2(200, 40)

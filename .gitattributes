@@ -1,0 +1,4 @@
+*.exe filter=lfs diff=lfs merge=lfs -text
+*.zip filter=lfs diff=lfs merge=lfs -text
+*.x86_64 filter=lfs diff=lfs merge=lfs -text
+.tools/godot filter=lfs diff=lfs merge=lfs -text
