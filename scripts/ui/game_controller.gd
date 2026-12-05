@@ -5,6 +5,8 @@ const Deck = preload("res://scripts/core/tarot_deck.gd")
 const ReplayController = preload("res://scripts/ui/replay_controller.gd")
 const LocalizationFonts = preload("res://scripts/ui/fonts.gd")
 const AudioFeedback = preload("res://scripts/ui/audio_feedback.gd")
+const AnnonceDialog = preload("res://scripts/ui/annonce_dialog.gd")
+const Annonces = preload("res://scripts/core/annonces.gd")
 
 # Mission 0015 : la palette est la seule source de couleurs de l'interface
 # (tests/a11y_i18n_test.gd vérifie les ratios WCAG et qu'aucune couleur
@@ -50,6 +52,7 @@ func _overlay_color() -> Color:
 	return color
 
 var game: TarotGame = Game.new()
+var annonce_dialog: AnnonceDialog
 var status_label: Label
 var trick_label: Label
 var score_label: Label
@@ -84,6 +87,10 @@ func _ready() -> void:
 	audio_feedback = AudioFeedback.new()
 	audio_feedback.name = "AudioFeedback"
 	add_child(audio_feedback)
+	# Créer le dialogue d'annonce
+	annonce_dialog = AnnonceDialog.new()
+	annonce_dialog.name = "AnnonceDialog"
+	add_child(annonce_dialog)
 	theme = _build_theme()
 	_register_shortcuts()
 	_build_interface()
@@ -482,6 +489,17 @@ func _start_mode(selected_mode: String, randomize_seed: bool = false) -> void:
 	mode_label.text = tr("%s  ·  Graine : %d  ·  %s") % [_mode_description(), current_seed, _difficulty_label()]
 	busy = false
 	_refresh()
+
+	# Mode B : afficher le dialogue d'annonce si possible
+	if selected_mode == "B" and game.can_announce():
+		_show_announcement_dialog()
+
+func _show_announcement_dialog() -> void:
+	if annonce_dialog == null:
+		return
+	annonce_dialog.set_game(game)
+	annonce_dialog.show()
+	annonce_dialog.popup_centered()
 
 func _on_difficulty_selected(index: int) -> void:
 	var levels := ["easy", "normal", "hard"]

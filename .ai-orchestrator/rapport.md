@@ -1,22 +1,23 @@
-# Rapport de session (2026-12-05 10:20)
+# Rapport de session (2026-12-05 11:20)
 
-- Statut checkpoint : completed  (cycle 1)
-- Cycles termines : 55
-- TODO : 32 faites / 0 restantes
-- Appels d'outils : 3574 (erreurs : 110)  {'execute_command': 1835, 'todo': 601, 'read_file': 556, 'edit_file': 315, 'verify_fact': 56, 'write_file': 49}
+- Statut checkpoint : completed  (cycle 34)
+- Cycles termines : 89
+- TODO : 43 faites / 0 restantes
+- Appels d'outils : 4723 (erreurs : 122)  {'execute_command': 2614, 'todo': 733, 'read_file': 713, 'edit_file': 361, 'verify_fact': 66, 'grep': 50}
 - Builds : 0 dont 0 reussis
 - Tests : 0 dont 0 reussis
 - Interventions anti-boucle : 0
-- Memoire : {'architecture': 0, 'decision': 0, 'verified_fact': 0, 'hypothesis': 0, 'rejected_idea': 0, 'bug': 0, 'discovery': 0}
-- Mailbox : [('2026-12-03-0843-le-script-gdscript-ne-compile-pa', 'waiting'), ('2026-12-03-0850-dans-le-code-godot-comment-s-ass', 'waiting'), ('2026-12-03-0853-le-test-de-l-aide-aux-r-gles-cho', 'waiting'), ('2026-12-03-0856-le-test-de-l-aide-aux-r-gles-cho', 'waiting'), ('2026-12-03-0911-quelle-est-la-prochaine-t-che-ef', 'waiting'), ('2026-12-03-1549-dans-gdscript-4-6-comment-d-clar', 'waiting'), ('2026-12-03-1609-dans-le-code-gdscript-comment-ac', 'waiting'), ('2026-12-04-2353-le-script-test-trick-log-gd-chou', 'waiting')]
+- Memoire : {'architecture': 0, 'decision': 0, 'verified_fact': 10, 'hypothesis': 0, 'rejected_idea': 0, 'bug': 0, 'discovery': 3}
+- Mailbox : [('2026-12-03-0843-le-script-gdscript-ne-compile-pa', 'waiting'), ('2026-12-03-0850-dans-le-code-godot-comment-s-ass', 'waiting'), ('2026-12-03-0853-le-test-de-l-aide-aux-r-gles-cho', 'waiting'), ('2026-12-03-0856-le-test-de-l-aide-aux-r-gles-cho', 'waiting'), ('2026-12-03-0911-quelle-est-la-prochaine-t-che-ef', 'waiting'), ('2026-12-03-1549-dans-gdscript-4-6-comment-d-clar', 'waiting'), ('2026-12-03-1609-dans-le-code-gdscript-comment-ac', 'waiting'), ('2026-12-04-2353-le-script-test-trick-log-gd-chou', 'waiting'), ('2026-12-05-1049-pourquoi-les-variables-player-an', 'waiting'), ('2026-12-05-1050-le-projet-ne-d-marre-pas-cause-d', 'waiting'), ('2026-12-05-1107-le-script-gdscript-scripts-ui-an', 'waiting'), ('2026-12-05-1111-pourquoi-godot-ne-parvient-pas-c', 'waiting'), ('2026-12-05-1112-il-y-a-une-erreur-de-compilation', 'waiting')]
 
 ## Fichiers (git status)
 ```
 M .ai-orchestrator/TODO.md
+ M .ai-orchestrator/memory/discoveries.md
  D .ai-orchestrator/metrics/current.json
- M .ai-orchestrator/rapport.md
-?? .ai-orchestrator/metrics/session-1205-1020.json
-?? .ai-orchestrator/sessions/session-1205-1020.md
+ M scripts/ui/game_controller.gd
+?? .ai-orchestrator/metrics/session-1205-1120.json
+?? .ai-orchestrator/sessions/session-1205-1120.md
 ```
 
 ## Quotas providers
@@ -42,5 +43,3 @@ M .ai-orchestrator/TODO.md
   Non compiles (absents de target_sources) : aucun
   Compiles mais sans test (header non inclus par tests/) : aucun
   Listes dans CMake mais inexistants : aucun
-Mission 18 — Révision finale terminée
-Mission 18 — Révision finale terminée
