@@ -47,6 +47,9 @@ var points_by_suit: Dictionary = {"spades": 0, "hearts": 0, "diamonds": 0, "club
 var player_announcement := 0
 var ai_announcement := 0
 var announced_bouts := 0
+var player_announcement_result := {}
+var ai_announcement_result := {}
+var ai_can_announce := false
 
 # Modes de jeu
 var game_mode := "normal"
@@ -119,9 +122,9 @@ func start_game_with_seed(selected_mode: String, seed_value: int) -> void:
 	player_announcement = 0
 	ai_announcement = 0
 	announced_bouts = 0
-	player_announcement_result = {}
-	ai_announcement_result = {}
- ai_can_announce = false
+	var player_announcement_result := {}
+	var ai_announcement_result := {}
+	var ai_can_announce := false
 
 	# Afficher qui entame
 	if leader == "player":
@@ -161,6 +164,20 @@ func get_announcement_points() -> int:
 	if player_announcement != 0:
 		points = Annonces.get_announcement_bonus(player_announcement)
 	return points
+
+# --- Méthodes pour annonce de l'IA (Mission 19) ---
+
+func ai_can_make_announcement() -> bool:
+	## Vérifie si l'IA peut faire une annonce en mode B
+	if mode != "B":
+		return false
+	var can_announce := Annonces.can_announce(ai_hand, 0)
+	return can_announce
+
+func make_ai_announcement(ai_level: int) -> void:
+	## Lance l'annonce de l'IA à un niveau donné
+	ai_announcement = ai_level
+	# L'IA utilise les bouts capturés jusqu'à présent pour validation future
 
 # --- Modding (mission 0019) ------------------------------------------------
 # Un paquet de mod remplace le jeu de cartes ; une variante de règles à deux
@@ -370,24 +387,86 @@ func summary() -> Dictionary:
 	var ai_suit_points := _points_by_suit(captured["ai"])
 	var player_excuse := _owns_excuse(captured["player"])
 	var ai_excuse := _owns_excuse(captured["ai"])
+
+	# Mission 19 - Validation des annonces et pénalités
+	var player_bouts_count := _count_bouts(captured["player"])
+	var ai_bouts_count := _count_bouts(captured["ai"])
+
+	var player_announcement_valid := true
+	var ai_announcement_valid := true
+	var announcement_penalty := 0
+
+	# Validation des annonces du joueur
+	if player_announcement != Annonces.Announcement.NOT_SET:
+		player_announcement_result = Annonces.validate_announcement(captured["player"], tricks_won["player"], player_announcement)
+		player_announcement_valid = player_announcement_result["valid"]
+		if not player_announcement_valid:
+			announcement_penalty += player_announcement_result["penalty_points"]
+
+	# Validation des annonces de l'IA
+	if ai_announcement != Annonces.Announcement.NOT_SET:
+		ai_announcement_result = Annonces.validate_announcement(captured["ai"], tricks_won["ai"], ai_announcement)
+		ai_announcement_valid = ai_announcement_result["valid"]
+		if not ai_announcement_valid:
+			announcement_penalty += ai_announcement_result["penalty_points"]
+
+	# Score final après pénalités (Mission 19)
+	# Si l'annonce est respectée : bonus ajouté au score
+	# Si l'annonce n'est pas respectée : perdre le bonus et subir pénalité
+	var player_announcement_bonus := get_announcement_points() if player_announcement != Annonces.Announcement.NOT_SET else 0
+	var ai_announcement_bonus := Annonces.get_announcement_bonus(ai_announcement) if ai_announcement != Annonces.Announcement.NOT_SET else 0
+
+	var final_player_score: int = points["player"]
+	var final_ai_score: int = points["ai"]
+
+	# Appliquer les bonus/pénalités selon la validation
+	if player_announcement != Annonces.Announcement.NOT_SET:
+		if player_announcement_valid:
+			final_player_score += player_announcement_bonus
+		else:
+			# Perdre le bonus et subir la pénalité
+			final_player_score -= player_announcement_bonus + player_announcement_result["penalty_points"]
+			announcement_penalty += player_announcement_result["penalty_points"]
+
+	if ai_announcement != Annonces.Announcement.NOT_SET:
+		if ai_announcement_valid:
+			final_ai_score += ai_announcement_bonus
+		else:
+			final_ai_score -= ai_announcement_bonus + ai_announcement_result["penalty_points"]
+			announcement_penalty += ai_announcement_result["penalty_points"]
+
+	var final_player_points := final_player_score
+	var final_ai_points := final_ai_score
+
 	var result := {
 		"mode": mode,
 		"seed": seed,
 		"player_points": points["player"],
 		"ai_points": points["ai"],
+		"final_player_points": final_player_points,
+		"final_ai_points": final_ai_points,
 		"player_tricks": tricks_won["player"],
 		"ai_tricks": tricks_won["ai"],
-		"player_bouts": _count_bouts(captured["player"]),
-		"ai_bouts": _count_bouts(captured["ai"]),
+		"player_bouts": player_bouts_count,
+		"ai_bouts": ai_bouts_count,
 		"winner": "player" if points["player"] > points["ai"] else ("ai" if points["ai"] > points["player"] else "draw"),
+		"winner_final": "player" if final_player_points > final_ai_points else ("ai" if final_ai_points > final_player_points else "draw"),
 		"player_excuse": player_excuse,
 		"ai_excuse": ai_excuse,
 		"points_by_suit": {"player": player_suit_points, "ai": ai_suit_points},
 		"total_points": total_points(),
 		"score_conserved": points["player"] + points["ai"] == total_points(),
+		"announcement_penalty": announcement_penalty,
+		"player_announcement_valid": player_announcement_valid,
+		"ai_announcement_valid": ai_announcement_valid,
+		"player_announcement_result": player_announcement_result,
+		"ai_announcement_result": ai_announcement_result,
 		"trick_log": trick_history.duplicate(true)
 	}
 	return result
+
+func get_game_result() -> Dictionary:
+	return summary()
 
 func _points_by_suit(cards: Array) -> Dictionary:
 	var suit_points := {"spades": 0, "hearts": 0, "diamonds": 0, "clubs": 0, "trump": 0}

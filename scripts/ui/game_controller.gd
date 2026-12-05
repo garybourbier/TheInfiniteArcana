@@ -49,7 +49,7 @@ func _overlay_color() -> Color:
 	color.a = 0.92
 	return color
 
-var game = Game.new()
+var game: TarotGame = Game.new()
 var status_label: Label
 var trick_label: Label
 var score_label: Label
