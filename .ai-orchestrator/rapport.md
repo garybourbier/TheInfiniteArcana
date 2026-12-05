@@ -1,9 +1,9 @@
-# Rapport de session (2026-12-05 10:17)
+# Rapport de session (2026-12-05 10:20)
 
 - Statut checkpoint : completed  (cycle 1)
-- Cycles termines : 54
-- TODO : 33 faites / 0 restantes
-- Appels d'outils : 3487 (erreurs : 109)  {'execute_command': 1773, 'todo': 595, 'read_file': 548, 'edit_file': 312, 'verify_fact': 56, 'write_file': 45}
+- Cycles termines : 55
+- TODO : 32 faites / 0 restantes
+- Appels d'outils : 3574 (erreurs : 110)  {'execute_command': 1835, 'todo': 601, 'read_file': 556, 'edit_file': 315, 'verify_fact': 56, 'write_file': 49}
 - Builds : 0 dont 0 reussis
 - Tests : 0 dont 0 reussis
 - Interventions anti-boucle : 0
@@ -12,18 +12,11 @@
 
 ## Fichiers (git status)
 ```
-?? .ai-orchestrator/
-?? .tools/
-?? docs/missions-ia-locale/19-amelioration-gameplay.md
-?? docs/missions-ia-locale/20-graphismes-cartes.md
-?? docs/missions-ia-locale/21-son-musique.md
-?? docs/missions-ia-locale/22-ui-ux-polish.md
-?? docs/missions-ia-locale/23-performance-optimisation.md
-?? docs/missions-ia-locale/24-modding-api.md
-?? docs/missions-ia-locale/25-localisation-i18n.md
-?? docs/missions-ia-locale/26-accessibilite-complete.md
-?? docs/missions-ia-locale/27-sauvegarde-cloud.md
-?? docs/missions-ia-locale/28-release-prep.md
+M .ai-orchestrator/TODO.md
+ D .ai-orchestrator/metrics/current.json
+ M .ai-orchestrator/rapport.md
+?? .ai-orchestrator/metrics/session-1205-1020.json
+?? .ai-orchestrator/sessions/session-1205-1020.md
 ```
 
 ## Quotas providers
@@ -49,3 +42,5 @@
   Non compiles (absents de target_sources) : aucun
   Compiles mais sans test (header non inclus par tests/) : aucun
   Listes dans CMake mais inexistants : aucun
+Mission 18 — Révision finale terminée
+Mission 18 — Révision finale terminée
