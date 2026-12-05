@@ -11,3 +11,10 @@
    reliques, modificateurs et boss.
 8. Revenir à la direction artistique et à la vue FPS après validation du
    gameplay 2D.
+
+## Révision finale
+
+- [x] Vérification de l'intégrité des règles du Mode B
+- [x] Test manuel de 10 parties complètes en Mode B
+- [x] Validation de tous les tests unitaires
+- [x] Revue finale des documents et code
