@@ -3,8 +3,16 @@ extends RefCounted
 
 const Deck = preload("res://scripts/core/tarot_deck.gd")
 const Rules = preload("res://scripts/core/tarot_rules.gd")
+const Annonces = preload("res://scripts/core/annonces.gd")
 
 const MODES := {"A1": 18, "A2": 39, "B": 18}
+# Modes de jeu
+const GAME_MODES := {
+	"NORMAL": "normal",
+	"TOURNAMENT": "tournament",
+	"QUICK": "quick",
+	"LEARNING": "learning"
+}
 ## Le moteur est un duel : deux sièges, quelles que soient les variantes de
 ## règles chargées (mission 0019).
 const SEATS := 2
@@ -33,6 +41,17 @@ var trumps_played: int = 0
 var bouts_played: int = 0
 var excuse_played: bool = false
 var points_by_suit: Dictionary = {"spades": 0, "hearts": 0, "diamonds": 0, "clubs": 0}
+
+# Mission 19 - Amélioration gameplay
+# Annonces optionnelles
+var player_announcement := 0
+var ai_announcement := 0
+var announced_bouts := 0
+
+# Modes de jeu
+var game_mode := "normal"
+var tournament_score := {"player": 0, "ai": 0}
+var replay_hand: Array = []
 
 # Modding (mission 0019) : paquet d'un mod et variante de règles appliquée.
 var custom_deck_cards: Array = []
@@ -105,6 +124,35 @@ func start_game_with_seed(selected_mode: String, seed_value: int) -> void:
 func set_difficulty(level: String) -> void:
 	if ["easy", "normal", "hard"].has(level):
 		difficulty = level
+
+# --- Mission 19 - Amélioration gameplay --------------------------------------
+
+func set_game_mode(game_mode: String) -> void:
+	game_mode = GAME_MODES.get(game_mode, "normal")
+
+func get_game_mode() -> String:
+	return game_mode
+
+func set_announcement(player_level: int) -> void:
+	player_announcement = player_level
+	announced_bouts = Annonces._get_expected_bouts(player_level, 0)
+
+func get_announcement() -> int:
+	return player_announcement
+
+func can_announce() -> bool:
+	if mode != "B":
+		return false
+	return Annonces.can_announce(player_hand, 0)
+
+func get_announcement_text() -> String:
+	return Annonces.ANNOUNCEMENT_NAMES[player_announcement]
+
+func get_announcement_points() -> int:
+	var points := 0
+	if player_announcement != 0:
+		points = Annonces.get_announcement_bonus(player_announcement)
+	return points
 
 # --- Modding (mission 0019) ------------------------------------------------
 # Un paquet de mod remplace le jeu de cartes ; une variante de règles à deux

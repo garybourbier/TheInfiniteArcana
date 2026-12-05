@@ -1,21 +1,19 @@
 # AI Orchestrator TODO
 
-Updated: 2026-12-05T10:45:48
+Updated: 2026-12-05T10:46:17
 
 - [x] Mission 17 — Cartes visuelles de base (placeholder art)
 - [x] Mission 21 — Son & musique
 - [x] Mission 28 — Préparation release
 - [x] [EPINGLEE] mission 17 : sa preuve passe
-- [x] PASS — règles : coups légaux, fourniture, coupe, surcoupe, Excuse, gagnant du pli
-- [x] PASS — donne tarot : distributions A1/A2/B, graine reproductible, parties complè
-- [x] Tous les tests unitaires passent avec succès
-- [x] Validation de tous les tests unitaires
 - [x] Vérification de l'intégrité des règles du Mode B
 - [x] Test manuel de 10 parties complètes en Mode B
+- [x] Validation de tous les tests unitaires
 - [x] Revue finale des documents et code
 - [x] Mise à jour de la roadmap
 - [x] Vérification finale du projet
-- [x] Mission 18 — Révision finale
+- [x] PASS — règles : coups légaux, fourniture, coupe, surcoupe, Excuse, gagnant du pli
+- [x] PASS — donne tarot : distributions A1/A2/B, graine reproductible, parties complè
 - [x] Mission 19 — Amélioration gameplay
 - [x] Mission 22 — UI/UX polish
 - [x] Mission 23 — Performance optimisation
