@@ -82,3 +82,14 @@ Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
 
 PASS — donne tarot : distributions A1/A2/B, graine reproductible, parties complètes
 
+## [ver-12051114-0d774e] 2026-12-05T11:14:26 | source=test verified=true
+All tasks for Mission 18 — Révision finale are completed and verified
+- preuve: `scripts/ia-modal.sh test && echo "All tests passed"` -> exit 0
+- sortie: fficial.7d41c59c4 - https://godotengine.org
+
+PASS — règles : coups légaux, fourniture, coupe, surcoupe, Excuse, gagnant du pli
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS — donne tarot : distributions A1/A2/B, graine reproductible, parties complètes
+All tests passed
+
