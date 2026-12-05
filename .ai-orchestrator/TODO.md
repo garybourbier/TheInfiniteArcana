@@ -1,11 +1,16 @@
 # AI Orchestrator TODO
 
-Updated: 2026-12-05T10:52:57
+Updated: 2026-12-05T10:53:30
 
 - [x] Mission 17 — Cartes visuelles de base (placeholder art)
 - [x] Mission 21 — Son & musique
 - [x] Mission 28 — Préparation release
 - [x] [EPINGLEE] mission 17 : sa preuve passe
+- [x] Vérification de l'intégrité des règles du Mode B
+- [x] Test manuel de 10 parties complètes en Mode B
+- [x] Validation de tous les tests unitaires
+- [x] Revue finale des documents et code
+- [x] Mise à jour de la roadmap
 - [x] Vérification de l'intégrité des règles du Mode B
 - [x] Test manuel de 10 parties complètes en Mode B
 - [x] Validation de tous les tests unitaires
