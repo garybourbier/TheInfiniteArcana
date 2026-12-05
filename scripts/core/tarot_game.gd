@@ -115,6 +115,14 @@ func start_game_with_seed(selected_mode: String, seed_value: int) -> void:
 	excuse_played = false
 	points_by_suit = {"spades": 0, "hearts": 0, "diamonds": 0, "clubs": 0}
 
+	# Réinitialiser les variables de validation des annonces (Mission 19)
+	player_announcement = 0
+	ai_announcement = 0
+	announced_bouts = 0
+	player_announcement_result = {}
+	ai_announcement_result = {}
+ ai_can_announce = false
+
 	# Afficher qui entame
 	if leader == "player":
 		last_result = "Tu entames. Fournis la couleur demandée si tu peux."
