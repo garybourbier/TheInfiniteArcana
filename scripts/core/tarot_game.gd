@@ -435,6 +435,16 @@ func summary() -> Dictionary:
 			final_ai_score -= ai_announcement_bonus + ai_announcement_result["penalty_points"]
 			announcement_penalty += ai_announcement_result["penalty_points"]
 
+		### CHELEM (Mission 19) — 400 pts bonus pour 4 bouts
+		var CHELEM_BONUS := 400
+		var player_chelem := player_bouts_count == 4 and player_announcement != Annonces.Announcement.NOT_SET
+		var ai_chelem := ai_bouts_count == 4 and ai_announcement != Annonces.Announcement.NOT_SET
+
+		if player_chelem:
+			final_player_score += CHELEM_BONUS
+		if ai_chelem:
+			final_ai_score += CHELEM_BONUS
+
 	var final_player_points := final_player_score
 	var final_ai_points := final_ai_score
 

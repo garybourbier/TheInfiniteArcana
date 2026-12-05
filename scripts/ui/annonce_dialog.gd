@@ -1,87 +1,55 @@
-class_name AnnonceDialog
 extends WindowDialog
 
-## Dialogue d'annonce pour le Tarot (mission 19)
-## Gère les annonces: Petite, Garde, Garde Sans, Garde Contre
+class_name AnnonceDialog
 
-const Annonces = preload("res://scripts/core/annonces.gd")
-
-signal announcement_selected(level)
-signal cancelled
-
-var announced_level := 0
-var can_announce := true
-
-const LEVEL_NAMES = {
-	1: "Petite",
-	2: "Garde",
-	3: "Garde Sans",
-	4: "Garde Contre"
-}
+var game: TarotGame = null
+var announcement_made: bool = false
+var announcement_level: int = 0
 
 func _ready() -> void:
-	_update_buttons()
+	# Connecter les boutons
+	$VBoxContainer/ButtonContainer/PetiteBtn.pressed.connect(announce_petite)
+	$VBoxContainer/ButtonContainer/GardeBtn.pressed.connect(announce_garde)
+	$VBoxContainer/ButtonContainer/GardeSansBtn.pressed.connect(announce_garde_sans)
+	$VBoxContainer/ButtonContainer/GardeContreBtn.pressed.connect(announce_garde_contre)
+	$VBoxContainer/ButtonContainer/PassBtn.pressed.connect(pass_announcement)
+	$VBoxContainer/CancelBtn.pressed.connect(cancel)
 
-func set_hand(player_hand: Array) -> void:
-	## Met à jour le dialogue avec la main du joueur pour détecter l'annonce automatique
-	var detected := Annonces.detect_announcement(player_hand, 0)
-	_update_buttons_with_hand(player_hand, detected)
-
-func _update_buttons_with_hand(hand: Array, auto_detected: int) -> void:
-	## Met à jour l'état des boutons selon les cartes en main
-	# Le joueur peut changer d'avis tant que le dialogue est ouvert
-	# Les boutons sont activés selon ce qui est possible
-	pass
-
-func _update_buttons() -> void:
-	# Méthode de compatibilité
-	pass
-
-func get_announced_level() -> int:
-	return announced_level
-
-func get_can_announce() -> bool:
-	return can_announce
+func set_game(game_ref: TarotGame) -> void:
+	game = game_ref
 
 func announce_petite() -> void:
-	announced_level = 1
-	emit_signal("announcement_selected", 1)
-	hide()
+	_set_announcement(Annonces.Announcement.PETITE)
 
 func announce_garde() -> void:
-	announced_level = 2
-	emit_signal("announcement_selected", 2)
-	hide()
+	_set_announcement(Annonces.Announcement.GARDE)
 
 func announce_garde_sans() -> void:
-	announced_level = 3
-	emit_signal("announcement_selected", 3)
-	hide()
+	_set_announcement(Annonces.Announcement.GARDE_SANS)
 
 func announce_garde_contre() -> void:
-	announced_level = 4
-	emit_signal("announcement_selected", 4)
+	_set_announcement(Annonces.Announcement.GARDE_CONTRE)
+
+func _set_announcement(level: int) -> void:
+	if game == null:
+		return
+	announcement_made = true
+	announcement_level = level
+	game.set_announcement(level)
 	hide()
 
 func pass_announcement() -> void:
-	announced_level = 0
-	emit_signal("announcement_selected", 0)
-	hide()
+	_set_announcement(Annonces.Announcement.NOT_SET)
 
 func cancel() -> void:
-	announced_level = 0
-	emit_signal("cancelled")
+	announcement_made = false
+	announcement_level = 0
 	hide()
 
-func get_announcement_name(level: int) -> String:
-	if LEVEL_NAMES.has(level):
-		return LEVEL_NAMES[level]
-	return "Non annoncé"
+func can_announce() -> bool:
+	if game == null:
+		return false
+	return game.can_announce()
 
-func get_announcement_points(level: int) -> int:
-	match level:
-		1: return 18
-		2: return 22
-		3: return 25
-		4: return 31
-	return 0
+func show() -> void:
+	super.show()

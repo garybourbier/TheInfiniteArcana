@@ -2,9 +2,11 @@
 [gd_scene load_steps=10 format=3]
 
 [ext_resource path="res://scripts/core/annonces.gd" type="Script" id=1]
-[ext_resource path="res://assets/fonts/EBGaramond-Regular.ttf" type="Font" id=2]
+[ext_resource path="res://scripts/ui/annonce_dialog.gd" type="Script" id=2]
+[ext_resource path="res://assets/fonts/EBGaramond-Regular.ttf" type="Font" id=3]
 
 [node name="AnnonceDialog" type="WindowDialog"]
+script = ExtResource( 2 )
 anchor_right = 1.0
 anchor_bottom = 1.0
 margin_left = 150.0
@@ -13,6 +15,7 @@ margin_right = -150.0
 margin_bottom = -120.0
 disable_resize = true
 popup_closed = true
+visible = false
 
 [node name="Panel" type="PanelContainer" parent="."]
 anchor_right = 1.0
